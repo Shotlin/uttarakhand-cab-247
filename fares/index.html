@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- @include head.html -->
+  <title>Fixed taxi fares in Uttarakhand · Airport, one-way and Char Dham · Uttarakhand Cab 24/7</title>
+  <meta name="description" content="Published fixed fares for 38 routes: Jolly Grant airport, Dehradun, Rishikesh, Haridwar, Mussoorie, Nainital, Kedarnath, Badrinath and Delhi. Fuel, tolls, driver allowance and taxes included." />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body data-page="fares">
+  <!-- @include chrome.html -->
+  <main id="main">
+    <section class="ph ph--fares">
+      <div class="dz" data-doodles="sign,pin,squig,spark,car,loop"></div>
+      <div class="wrap fh">
+        <div class="ph__in">
+          <p class="kicker" data-up>Fixed fares · 38 published routes</p>
+          <h1 class="h1" data-h1>The price you see is the price you <em>pay.</em></h1>
+          <p class="lead" data-up>Agreed before you book, in writing. No surge pricing, no meter running in a traffic jam on the Mussoorie road.</p>
+        </div>
+        <div class="receipt" data-receipt aria-label="What every fare includes">
+          <div class="receipt__paper" data-receipt-paper>
+            <p class="receipt__h">UTTARAKHAND CAB 24/7<br /><small>every fixed fare includes</small></p>
+            <ul>
+              <li><span>Fuel</span><b>✓ included</b></li>
+              <li><span>Toll taxes</span><b>✓ included</b></li>
+              <li><span>Driver charges / allowance</span><b>✓ included</b></li>
+              <li><span>Applicable taxes</span><b>✓ included</b></li>
+              <li class="is-x"><span>Parking</span><b>at actuals</b></li>
+            </ul>
+            <p class="receipt__t"><span>Surprises</span><b>₹0</b></p>
+            <p class="receipt__bar" aria-hidden="true"></p>
+          </div>
+          <span class="receipt__stamp" data-receipt-stamp>FIXED</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec finder-sec torn" style="--bg:var(--saffron)" id="finder" aria-labelledby="fd-h">
+      <div class="dz" data-doodles="eyes,sun,heart,squig"></div>
+      <div class="wrap">
+        <div class="sec__head">
+          <p class="kicker">Fare finder</p>
+          <h2 class="h2 split" id="fd-h">Where to, <em>boss?</em></h2>
+        </div>
+        <div class="finder" data-finder>
+          <div class="finder__form">
+            <label>From<select data-from></select></label>
+            <button class="finder__swap" type="button" data-swap aria-label="Swap from and to">⇄</button>
+            <label>To<select data-to></select></label>
+            <div class="finder__veh" role="radiogroup" aria-label="Vehicle" data-veh>
+              <button type="button" role="radio" aria-checked="true" data-v="0"><img src="/img/gen/st-sedan.webp" alt="" />Sedan</button>
+              <button type="button" role="radio" aria-checked="false" data-v="1"><img src="/img/gen/st-innova.webp" alt="" />Ertiga / SUV</button>
+              <button type="button" role="radio" aria-checked="false" data-v="2"><img src="/img/gen/st-innova.webp" alt="" />Innova Crysta</button>
+            </div>
+          </div>
+          <div class="finder__out">
+            <p class="finder__route" data-route-name>Dehradun → Mussoorie</p>
+            <p class="finder__fare" data-fare-out>₹2,000</p>
+            <div class="finder__road" aria-hidden="true"><svg viewBox="0 0 600 70" preserveAspectRatio="none"><path d="M10 50 C 150 10, 250 70, 350 40 S 520 20, 590 36" class="fr-road" /><path d="M10 50 C 150 10, 250 70, 350 40 S 520 20, 590 36" class="fr-dash" id="fr-path" /><g data-fcar><rect x="-14" y="-9" width="28" height="12" rx="4" fill="#fff" stroke="#16120e" stroke-width="2.5"/><rect x="-8" y="-15" width="15" height="7" rx="2" fill="#a9d6e5" stroke="#16120e" stroke-width="2"/><circle cx="-7" cy="4" r="3.5" fill="#16120e"/><circle cx="7" cy="4" r="3.5" fill="#16120e"/></g></svg></div>
+            <p class="finder__meta"><span data-km>35 km</span><span data-time>1.5 hours</span><span>one way</span></p>
+            <a class="btn btn--ink btn--big magnetic" data-book href="#" target="_blank" rel="noopener" data-cursor="Book">Book this fare on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec all-routes" aria-labelledby="ar-h">
+      <div class="dz" data-doodles="pin,peak,bird,compass"></div>
+      <div class="wrap">
+        <div class="sec__head">
+          <p class="kicker">Every published route</p>
+          <h2 class="h2 split" id="ar-h">The whole <span class="hl">rate card.</span></h2>
+        </div>
+        <div class="chips" data-chips role="tablist" aria-label="Filter by pickup"></div>
+        <div class="routes" data-routes></div>
+        <p class="fine">One-way fares in INR per vehicle. SUV column is Ertiga/SUV. Multi-day trips, Char Dham packages and seasonal daily rentals are quoted separately; peak and special-demand dates may be quoted live. Extra stops, waiting, route changes or extra days are agreed before they are added.</p>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer.html -->
+</body>
+</html>

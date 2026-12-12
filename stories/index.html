@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- @include head.html -->
+  <title>Guest stories, photos and reviews · Uttarakhand Cab 24/7</title>
+  <meta name="description" content="Real guests, real roads. Photos from our travellers across Uttarakhand, our Instagram, and verified Google reviews (4.9★)." />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body data-page="stories">
+  <!-- @include chrome.html -->
+  <main id="main">
+    <section class="ph ph--stories" data-explode>
+      <div class="explode" data-explode-zone data-drag-zone aria-hidden="true"></div>
+      <div class="wrap ph__in ph__in--c">
+        <p class="kicker" data-up>Stories · photos · reviews</p>
+        <h1 class="h1" data-h1>Journeys that <em>stay.</em></h1>
+        <p class="lead" data-up>Every photo here is a real guest standing next to a real Uttarakhand Cab. Go on, throw them around.</p>
+      </div>
+    </section>
+
+    <section class="sec igwall torn" style="--bg:#efe2c9" aria-labelledby="ig-h">
+      <div class="dz" data-doodles="camera,heart,spark,eyes"></div>
+      <div class="wrap">
+        <div class="sec__head">
+          <p class="kicker">@uttarakhand.cab</p>
+          <h2 class="h2 split" id="ig-h">Straight off our <span class="hl hl--o">Instagram.</span></h2>
+        </div>
+        <div class="igwall__grid">
+          <div class="igwall__reel">
+            <div class="phone"><video src="/media/kedarnath-heli.mp4" poster="/media/kedarnath-heli.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Helicopter lifting off at Kedarnath"></video><div class="phone__ui"><b>@uttarakhand.cab</b><span>Kedarnath Yatra by helicopter 🚁</span><span class="phone__views">959,505 plays · 2,540 likes</span></div></div>
+            <a class="btn magnetic" href="{{ig}}" target="_blank" rel="noopener">Follow @uttarakhand.cab</a>
+          </div>
+          <div class="igwall__posts" data-ig></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec gallery" aria-labelledby="gal-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <p class="kicker">The guest book</p>
+          <h2 class="h2 split" id="gal-h">Smiles per <em>kilometre.</em></h2>
+          <p class="lead">Tap any photo to open it.</p>
+        </div>
+        <div class="masonry" data-masonry></div>
+      </div>
+      <div class="lightbox" data-lightbox hidden><button class="lightbox__x" data-lb-close aria-label="Close">✕</button><div class="lightbox__stage" data-lb-stage></div></div>
+    </section>
+
+    <section class="sec reviews torn" style="--bg:var(--glacier)" aria-labelledby="rv-h">
+      <div class="dz" data-doodles="heart,spark,squig,sun"></div>
+      <div class="wrap">
+        <div class="sec__head sec__head--c">
+          <p class="kicker">Google reviews · 4.9★</p>
+          <h2 class="h2 split" id="rv-h">In their <em>own</em> words.</h2>
+        </div>
+        <div class="wall" data-wall></div>
+        <div class="trust__foot"><a class="btn btn--ink magnetic" href="{{maps}}" target="_blank" rel="noopener">Read all reviews on Google</a></div>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer.html -->
+</body>
+</html>

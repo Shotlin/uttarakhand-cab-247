@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- @include head.html -->
+  <title>Our fleet · Sedan, Ertiga, Innova Crysta, Tempo Traveller · Uttarakhand Cab 24/7</title>
+  <meta name="description" content="Pick the right cab for the hills: Sedan for up to 4, Ertiga for 6, Innova Crysta 7S/8S, Tempo Traveller and Force Urbania for groups. Clean, insured commercial vehicles with local drivers." />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body data-page="fleet">
+  <!-- @include chrome.html -->
+  <main id="main">
+    <section class="ph ph--fleet">
+      <div class="dz" data-doodles="car,wheel,sign,spark,squig,bag"></div>
+      <div class="wrap ph__in">
+        <p class="kicker" data-up>The fleet · 5 vehicle types</p>
+        <h1 class="h1" data-h1>How many of you are <em>coming?</em></h1>
+        <p class="lead" data-up>Slide the seats. We'll park the right car for your group. Then scroll for a proper look around each one.</p>
+      </div>
+
+      <div class="picker wrap" data-picker>
+        <div class="picker__ctl" data-up>
+          <label class="picker__lab" for="pax">Passengers <b data-pax-out>4</b></label>
+          <input id="pax" type="range" min="1" max="12" value="4" data-pax />
+          <div class="picker__seats" data-seats aria-hidden="true"></div>
+          <label class="tick"><input type="checkbox" data-bags /> <span>Lots of luggage / roof carrier</span></label>
+        </div>
+        <div class="picker__out" data-pick-card aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div data-vehicles></div>
+
+    <section class="sec compare torn" style="--bg:#efe2c9">
+      <div class="dz" data-doodles="eyes,peak,pin,loop"></div>
+      <div class="wrap">
+        <div class="sec__head">
+          <p class="kicker">Side by side</p>
+          <h2 class="h2 split">Which one <span class="hl">fits?</span></h2>
+        </div>
+        <div class="bars" data-bars></div>
+        <p class="fine">Vehicles are assigned subject to availability. Tell us your passenger count and luggage, and we'll confirm the exact vehicle before you book. All vehicles carry valid commercial insurance and are checked before assignment.</p>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer.html -->
+</body>
+</html>

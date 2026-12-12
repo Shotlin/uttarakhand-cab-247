@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- @include head.html -->
+  <title>Book a cab · Uttarakhand Cab 24/7</title>
+  <meta name="description" content="Plan your ride in four quick steps and send it to us on WhatsApp. We reply with a fixed fare before anything is booked." />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body data-page="book">
+  <!-- @include chrome.html -->
+  <main id="main">
+    <section class="bk">
+      <div class="dz" data-doodles="car,sign,pin,sun,spark,loop,peak,bag"></div>
+      <div class="wrap bk__in">
+        <div class="bk__head">
+          <p class="kicker" data-up>Book a ride · 4 quick steps</p>
+          <h1 class="h1 bk__h" data-h1>Keys in the <em>ignition.</em></h1>
+          <p class="lead" data-up>Fill this in, hit send, and it lands on our WhatsApp. We reply with a fixed fare. Nothing is booked until you say yes.</p>
+        </div>
+
+        <div class="bk__road" aria-hidden="true">
+          <svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M20 30 H980" class="bk__asph" /><path d="M20 30 H980" class="bk__dash" /></svg>
+          <span class="bk__stop" style="left:2%">1</span><span class="bk__stop" style="left:34%">2</span><span class="bk__stop" style="left:66%">3</span><span class="bk__stop" style="left:98%">4</span>
+          <img class="bk__car" data-bk-car src="/img/gen/st-sedan.webp" alt="" />
+        </div>
+
+        <form class="wiz" data-wiz novalidate>
+          <fieldset class="step is-on" data-step="0">
+            <legend class="h3">What kind of trip?</legend>
+            <div class="types">
+              <label class="type"><input type="radio" name="type" value="Airport transfer" checked /><img src="/img/gen/st-pin.webp" alt="" /><span>Airport transfer</span></label>
+              <label class="type"><input type="radio" name="type" value="One-way taxi" /><img src="/img/gen/st-sedan.webp" alt="" /><span>One-way taxi</span></label>
+              <label class="type"><input type="radio" name="type" value="Local sightseeing" /><img src="/img/gen/st-camera.webp" alt="" /><span>Sightseeing</span></label>
+              <label class="type"><input type="radio" name="type" value="Char Dham yatra" /><img src="/img/gen/st-kedarnath.webp" alt="" /><span>Char Dham</span></label>
+              <label class="type"><input type="radio" name="type" value="Multi-day tour" /><img src="/img/gen/st-backpack.webp" alt="" /><span>Multi-day tour</span></label>
+              <label class="type"><input type="radio" name="type" value="Kedarnath heli assistance" /><img src="/img/gen/st-heli.webp" alt="" /><span>Heli help</span></label>
+              <label class="type"><input type="radio" name="type" value="Wedding / corporate" /><img src="/img/gen/st-tempo.webp" alt="" /><span>Wedding / corporate</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="1">
+            <legend class="h3">Where and when?</legend>
+            <div class="fields">
+              <label>Pickup<input name="from" list="places" placeholder="e.g. Jolly Grant Airport" autocomplete="off" /></label>
+              <label>Drop / destination<input name="to" list="places" placeholder="e.g. Rishikesh" autocomplete="off" /></label>
+              <label>Date<input name="date" type="date" /></label>
+              <label>Pickup time<input name="time" type="time" /></label>
+            </div>
+            <datalist id="places" data-places></datalist>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend class="h3">How many of you?</legend>
+            <div class="pax">
+              <button type="button" class="pax__b" data-pax-dn aria-label="Fewer passengers">−</button>
+              <output class="pax__n" data-pax-n>2</output>
+              <button type="button" class="pax__b" data-pax-up aria-label="More passengers">+</button>
+              <span class="pax__l">passengers</span>
+            </div>
+            <label class="tick"><input type="checkbox" name="bags" /> <span>Lots of luggage</span></label>
+            <div class="vehs" data-vehs role="radiogroup" aria-label="Vehicle"></div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3">
+            <legend class="h3">Last bit: who's travelling?</legend>
+            <div class="fields">
+              <label>Your name<input name="name" autocomplete="name" placeholder="So we know who to reply to" /></label>
+              <label class="fields__wide">Anything else?<textarea name="notes" rows="3" placeholder="Flight number, seniors travelling, extra stops…"></textarea></label>
+            </div>
+            <div class="ticket" data-ticket aria-live="polite"></div>
+          </fieldset>
+
+          <p class="wiz__err" data-err role="alert"></p>
+          <div class="wiz__nav">
+            <button type="button" class="btn btn--ghost" data-back>← Back</button>
+            <button type="button" class="btn magnetic" data-next>Next stop →</button>
+            <button type="submit" class="btn btn--wa btn--big magnetic" data-send hidden>Send on WhatsApp</button>
+          </div>
+          <p class="fine">Prefer to talk? Call <a href="tel:{{tel}}">{{phone}}</a>, any time.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer.html -->
+</body>
+</html>

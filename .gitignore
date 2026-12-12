@@ -1,0 +1,11 @@
+node_modules
+dist
+.firecrawl
+.vercel
+.env*
+
+# local only: original-site archive, image backups, reference boards, editor config
+*.zip
+research/
+.claude/
+

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F4EBDC" />
+    <title>Road closed · Uttarakhand Cab 24/7</title>
+    <meta name="description" content="This page took a wrong turn. Head back home or message us on WhatsApp." />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <script type="module" src="/src/notfound.ts"></script>
+    <style>
+      :root { --ink: #16120e; --paper: #f4ebdc; --card: #fffaf1; --saffron: #ffb21a; --orange: #f2661b; --forest: #1f4d3a; }
+      * { box-sizing: border-box; margin: 0; }
+      body { min-height: 100svh; display: grid; place-items: center; padding: 32px 20px; background: var(--paper); color: var(--ink); font: 17px/1.5 "Bricolage Grotesque Variable", system-ui, sans-serif; overflow-x: clip; }
+      main { width: min(720px, 100%); display: grid; justify-items: center; gap: 18px; text-align: center; }
+      .scene { width: min(560px, 100%); height: auto; overflow: visible; }
+      .kicker { font: 600 26px/1 Caveat, cursive; color: var(--orange); rotate: -3deg; }
+      h1 { font-size: clamp(38px, 7vw, 64px); font-weight: 800; line-height: 0.98; letter-spacing: -0.04em; }
+      p { max-width: 460px; color: #3b3229; }
+      .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
+      .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border: 3px solid var(--ink); border-radius: 999px; background: var(--saffron); color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); transition: transform 0.15s, box-shadow 0.15s; }
+      .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+      .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+      .btn--ghost { background: var(--card); }
+      .cab { animation: idle 0.5s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
+      .puff { animation: puff 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+      .puff:nth-of-type(2) { animation-delay: 0.55s; } .puff:nth-of-type(3) { animation-delay: 1.1s; }
+      .sign { animation: sway 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+      .dash { stroke-dasharray: 18 16; animation: road 1.2s linear infinite; }
+      @keyframes idle { to { transform: translateY(-2px) rotate(-0.6deg); } }
+      @keyframes puff { 0% { opacity: 0.7; transform: translate(0, 0) scale(0.5); } 100% { opacity: 0; transform: translate(-46px, -18px) scale(1.6); } }
+      @keyframes sway { from { rotate: -2deg; } to { rotate: 2deg; } }
+      @keyframes road { to { stroke-dashoffset: -34; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg class="scene" viewBox="0 0 560 250" aria-hidden="true">
+        <path d="M0 175 L95 92 L150 132 L232 48 L318 140 L380 96 L470 160 L560 120 L560 250 L0 250 Z" fill="#cfe3ea" stroke="#16120e" stroke-width="3" stroke-linejoin="round" />
+        <path d="M232 48 L258 75 L246 72 L232 84 L218 72 L208 74 Z M95 92 L113 108 L95 104 L80 106 Z" fill="#fff" stroke="#16120e" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M0 196 Q140 170 280 190 T560 182 L560 250 L0 250 Z" fill="#1f4d3a" stroke="#16120e" stroke-width="3" />
+        <path d="M-10 236 C 120 214, 260 214, 400 224" fill="none" stroke="#16120e" stroke-width="38" stroke-linecap="round" />
+        <path class="dash" d="M-10 236 C 120 214, 260 214, 400 224" fill="none" stroke="#ffb21a" stroke-width="4" />
+        <g class="sign">
+          <rect x="414" y="180" width="8" height="58" fill="#16120e" /><rect x="486" y="180" width="8" height="58" fill="#16120e" />
+          <rect x="398" y="164" width="112" height="34" rx="6" fill="#fff" stroke="#16120e" stroke-width="3" />
+          <path d="M408 166 l18 30 M436 166 l18 30 M464 166 l18 30 M492 166 l16 27" stroke="#f2661b" stroke-width="9" />
+          <rect x="420" y="128" width="68" height="30" rx="6" fill="#ffb21a" stroke="#16120e" stroke-width="3" />
+          <text x="454" y="149" text-anchor="middle" font-family="Bricolage Grotesque Variable, sans-serif" font-weight="800" font-size="19" fill="#16120e">404</text>
+        </g>
+        <circle class="puff" cx="236" cy="216" r="8" fill="#e8dfd0" stroke="#16120e" stroke-width="2" />
+        <circle class="puff" cx="236" cy="216" r="8" fill="#e8dfd0" stroke="#16120e" stroke-width="2" />
+        <circle class="puff" cx="236" cy="216" r="8" fill="#e8dfd0" stroke="#16120e" stroke-width="2" />
+        <g class="cab">
+          <path d="M248 214 Q248 200 262 197 L284 180 Q289 176 297 176 L344 176 Q352 176 357 183 L371 197 Q390 199 390 214 L390 222 L248 222 Z" fill="#ffb21a" stroke="#16120e" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M290 183 L306 183 L306 197 L276 197 Z M313 183 L341 183 Q346 183 349 187 L358 197 L313 197 Z" fill="#a9d6e5" stroke="#16120e" stroke-width="3" />
+          <rect x="302" y="165" width="30" height="11" rx="2" fill="#fff" stroke="#16120e" stroke-width="2.5" />
+          <circle cx="278" cy="223" r="12" fill="#16120e" /><circle cx="278" cy="223" r="4.5" fill="#f4ebdc" />
+          <circle cx="360" cy="223" r="12" fill="#16120e" /><circle cx="360" cy="223" r="4.5" fill="#f4ebdc" />
+          <circle cx="386" cy="206" r="4" fill="#fff6c9" stroke="#16120e" stroke-width="2" />
+        </g>
+      </svg>
+      <span class="kicker">wrong turn, ji!</span>
+      <h1>This road doesn't go anywhere.</h1>
+      <p>The page you're looking for has moved or never existed. Your cab is still ready, though: head back home or message us and we'll take it from here.</p>
+      <div class="row">
+        <a class="btn" href="/">Take me home →</a>
+        <a class="btn btn--ghost" href="{{wa}}" target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn btn--ghost" href="/fares/">See fares</a>
+      </div>
+    </main>
+  </body>
+</html>

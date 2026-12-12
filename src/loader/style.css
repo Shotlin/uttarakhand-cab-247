@@ -1,0 +1,94 @@
+/* A moving paper landscape, on a sheet with a torn lower edge. */
+.veil.is-gone { display: none; }
+.veil.is-running { background: transparent; animation: none; }
+.veil .veil__sheet { position: absolute; inset: 0; display: block; }
+.veil__sheet::after {
+  content: ""; position: absolute; inset: 100% 0 auto; height: 26px;
+  background: var(--paper); transform: rotate(180deg); mask: var(--torn) 0 0 / 550px 26px repeat-x;
+}
+.veil__trip {
+  position: absolute; inset: 0; overflow: hidden; color: #fff9e9;
+  background: linear-gradient(#09142d, #3e5272 55%, #182639 56%, #0c111b);
+}
+.veil__camera, .veil__view, .veil__light, .veil__paper { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Start on the luggage and rear lights. The compositor can pull back during page initialization. */
+.veil.is-running:not(.is-carried) .veil__camera { animation: veil-ignite 1.32s cubic-bezier(.2,.65,.2,1) backwards; }
+.veil__camera { transform-origin: 50% 76%; }
+@keyframes veil-ignite { from { scale: 1.24; } }
+.veil__cab {
+  position: absolute; top: 0; left: 0; width: 300px; max-width: none; overflow: visible;
+  transform-origin: 0 0; transform: translate(-100%, 0); will-change: transform;
+  filter: brightness(var(--cab-light, .88));
+}
+.veil__cab [data-veil-body] { transform-origin: 50% 86%; }
+.veil__light {
+  background: radial-gradient(ellipse at 50% 42%, transparent 44%, #03102624 75%, #02091477),
+    linear-gradient(#00072238, transparent 28%, transparent 76%, #040913cb);
+}
+.veil__paper { background: url(/img/grain.webp) 0 0 / 160px; opacity: .22; }
+.veil__brand, .veil__meter {
+  position: absolute; left: 0; right: 0; display: grid; justify-items: center;
+  text-align: center; text-shadow: 0 2px 12px #08152b66;
+}
+.veil__brand { top: 6.5%; gap: 1vh; }
+.veil__crest { width: min(19vh, 30vw); }
+.veil__crest > path { animation: veil-draw .85s var(--ease) both; }
+@keyframes veil-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+.veil__name {
+  display: flex; align-items: center; white-space: nowrap; font: 800 min(8.1vh, 8vw, 112px)/1.08 var(--display);
+  letter-spacing: -.056em; animation: veil-rise .72s var(--ease) both;
+}
+.veil__name em { font-size: 1.13em; margin: 0 .23em 0 .16em; line-height: .96; }
+.veil__plate {
+  position: relative; margin-top: .08em; background: linear-gradient(#ffcf58, var(--saffron));
+  border: .07em solid var(--ink); border-radius: .22em; color: var(--ink); text-shadow: none;
+  padding: .17em .49em; font: 800 .43em/1.1 var(--mono); letter-spacing: -.055em;
+  box-shadow: 0 .08em 0 #0e101de6, inset 0 0 0 .055em #ffe4a8; rotate: -6deg;
+  animation: veil-stamp .52s .26s cubic-bezier(.22,1.55,.5,1) both;
+}
+.veil__plate::before, .veil__plate::after {
+  content: ""; position: absolute; top: 46%; left: .15em; width: .14em; height: .14em; background: #50310f; border-radius: 50%;
+}
+.veil__plate::after { left: auto; right: .15em; }
+@keyframes veil-rise { from { transform: translateY(.38em); opacity: 0; } }
+@keyframes veil-stamp { from { opacity: 0; transform: scale(1.55) rotate(16deg); } }
+.veil__meter { bottom: max(4.5%, env(safe-area-inset-bottom)); gap: .8vh; }
+.veil__gauge { display: flex; align-items: center; gap: min(1.6vw, 20px); }
+.veil__ticks {
+  width: min(17vw, 174px); height: 12px; background: #fff4d75c;
+  mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 8px) center / 100% 43% no-repeat,
+    repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 40px);
+}
+.veil__ticks i { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: #ffc151; }
+.veil__odo {
+  display: flex; align-items: center; gap: .09em; font: 650 clamp(19px, 3.8vh, 44px)/1.14 var(--mono);
+  color: #ffda85; font-variant-numeric: tabular-nums;
+}
+.veil__odo i {
+  display: block; width: .78em; height: 1.14em; overflow: hidden; border-radius: .11em;
+  background: linear-gradient(#090e18, #2e323a 48%, #232630 50%, #0a0e17);
+  box-shadow: 0 1px #ffffff40, 0 -1px #0007; font-style: normal;
+}
+.veil__odo b {
+  display: block; width: 100%; word-break: break-all; font-weight: inherit; line-height: 1.14em;
+  will-change: transform; text-shadow: 0 0 .33em #ffa64650;
+}
+.veil__odo small { margin: .35em 0 0 .45em; color: #fff6e6; font-size: .46em; letter-spacing: .09em; text-transform: uppercase; }
+.veil__label { font: 600 clamp(17px, 3.1vh, 32px)/1 var(--hand); color: #fff7e5; }
+.veil.is-carried .veil__brand * { animation: none; }
+@media (max-aspect-ratio: 4/5) {
+  .veil__brand { top: 8%; gap: 1.2vh; }
+  .veil__meter { bottom: max(6%, env(safe-area-inset-bottom)); }
+  .veil__ticks { width: 19vw; }
+  .veil__odo { font-size: min(7.5vw, 3.9vh); }
+  .veil__label { font-size: min(6vw, 2.9vh); }
+}
+@media (max-aspect-ratio: 3/5) {
+  .veil__brand { top: 11%; }
+}
+@media (max-height: 520px) {
+  .veil__meter { bottom: 3%; }
+  .veil__label { font: 600 min(4vh, 19px)/1 var(--hand); }
+  .veil__odo { font-size: 4.6vh; }
+  .veil__brand { top: 5%; }
+}

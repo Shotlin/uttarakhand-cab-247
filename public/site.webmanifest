@@ -1,0 +1,13 @@
+{
+  "name": "Uttarakhand Cab 24/7",
+  "short_name": "UK Cab 24/7",
+  "description": "Private cabs, Char Dham yatra and hill tours from Dehradun. Fixed fares, 24/7.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F4EBDC",
+  "theme_color": "#F4EBDC",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon-32x32.png", "sizes": "32x32", "type": "image/png" }
+  ]
+}
