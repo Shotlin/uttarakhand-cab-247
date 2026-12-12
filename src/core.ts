@@ -168,6 +168,16 @@ if (!finePointer && "vibrate" in navigator) {
   document.addEventListener("click", (e) => { if ((e.target as Element).closest?.(".btn, .magnetic, button, [data-dcard]")) navigator.vibrate(8); }, { passive: true });
 }
 
+/* ---------------- photo sections: fade the paper grain while they fill the screen ---------------- */
+{
+  const clean = new Set<Element>();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? clean.add(e.target) : clean.delete(e.target)));
+    document.documentElement.classList.toggle("is-clean", clean.size > 0);
+  }, { rootMargin: "-30% 0px -30% 0px" });
+  document.querySelectorAll("[data-clean]").forEach((el) => io.observe(el));
+}
+
 /* ---------------- text reveals ---------------- */
 export function heroHeadline(delay = 0) {
   const h = $("[data-h1]");

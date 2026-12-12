@@ -21,6 +21,9 @@ const shared = () => {
   initNight();
   initDoodles();
   bindCursor();
+  // opening an FAQ changes the page height: re-measure scroll scenes below it once it settles
+  let t = 0;
+  $$("details.faq").forEach((d) => d.addEventListener("toggle", () => { clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 120); }));
   ScrollTrigger.refresh();
 };
 

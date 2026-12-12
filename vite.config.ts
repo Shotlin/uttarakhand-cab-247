@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { renderSeo, schemaFor, llmsTxt } from "./src/seo/content";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const SKIP = new Set(["node_modules", "dist", "public", "partials", "src", "research"]);
@@ -55,6 +56,7 @@ function seo(): Plugin {
       const title = attr(html, /<title>([^<]*)<\/title>/);
       const desc = attr(html, /<meta name="description" content="([^"]*)"/);
       const tags = [
+        schemaFor(route, SITE, title, desc),
         `<link rel="canonical" href="${url}" />`,
         `<meta property="og:url" content="${url}" />`,
         `<meta property="og:locale" content="en_IN" />`,
@@ -66,6 +68,7 @@ function seo(): Plugin {
         `<meta name="twitter:image" content="${SITE}/img/gen/paper-himalaya-og.jpg" />`,
       ].filter(Boolean).join("\n");
       return html
+        .replace("<!-- @seo -->", renderSeo(route))
         .replace(/(property="og:image" content=")\//, `$1${SITE}/`)
         .replace("</head>", `${tags}\n</head>`);
     },
@@ -74,6 +77,7 @@ function seo(): Plugin {
       const day = new Date().toISOString().slice(0, 10);
       const urls = routes.map((r) => `  <url><loc>${SITE}${r}</loc><lastmod>${day}</lastmod><priority>${r === "/" ? "1.0" : "0.8"}</priority></url>`).join("\n");
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
+      this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxt(SITE) });
       this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` });
     },
   };
