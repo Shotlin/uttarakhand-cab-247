@@ -1,28 +1,30 @@
 <!-- night CTA: paper-cut night valley, headlight beams follow the pointer, stars twinkle -->
 <section class="night" data-night>
-  <div class="night__bg" data-night-bg aria-hidden="true">
-    <!-- the art is sized like object-fit: cover, so glows can sit on the moon, windows and stars painted in it -->
-    <div class="night__art" data-night-art>
-      <img src="/img/gen/paper-night.webp" alt="" loading="lazy" />
-      <i class="nx nx--moon" style="--x:21%;--y:19.2%"></i>
-      <i class="nx nx--carbeam" style="--x:21.4%;--y:83.6%"></i>
-      <span class="nx-win" style="--x:87.8%;--y:49.5%"></span><span class="nx-win" style="--x:89.4%;--y:49.4%"></span><span class="nx-win" style="--x:91.6%;--y:49.4%"></span>
-      <span class="nx-win" style="--x:80.9%;--y:54%"></span><span class="nx-win" style="--x:82.1%;--y:54.1%"></span><span class="nx-win" style="--x:83.9%;--y:54%"></span>
-      <span class="nx-win" style="--x:75.9%;--y:58.1%"></span><span class="nx-win" style="--x:77.1%;--y:58.1%"></span><span class="nx-win" style="--x:79%;--y:58.1%"></span>
-      <span class="nx-win" style="--x:69.8%;--y:59.6%"></span><span class="nx-win" style="--x:71%;--y:59.5%"></span>
-      <div class="nx-smoke" style="--x:90.4%;--y:46.4%"><i></i><i></i><i></i><i></i></div>
-      <div class="nx-smoke" style="--x:80.2%;--y:51.6%"><i></i><i></i><i></i><i></i></div>
-      <span class="nx-glint" style="--x:3.1%;--y:20.8%"></span><span class="nx-glint" style="--x:7%;--y:26.2%"></span><span class="nx-glint" style="--x:10.4%;--y:15.3%"></span>
-      <span class="nx-glint" style="--x:37.6%;--y:18.6%"></span><span class="nx-glint" style="--x:41.9%;--y:11.7%"></span><span class="nx-glint" style="--x:45.6%;--y:8%"></span>
-      <span class="nx-glint" style="--x:51.4%;--y:13.2%"></span><span class="nx-glint" style="--x:62.2%;--y:12.5%"></span><span class="nx-glint" style="--x:70%;--y:15.9%"></span>
-      <span class="nx-glint" style="--x:77.6%;--y:19.2%"></span><span class="nx-glint" style="--x:84.4%;--y:14.2%"></span><span class="nx-glint" style="--x:93.9%;--y:20.8%"></span>
+  <div class="night__scene" data-night-scene aria-hidden="true">
+    <div class="night__bg" data-night-bg aria-hidden="true">
+      <!-- Effects share the artwork’s coordinates in both full-width and cropped layouts. -->
+      <div class="night__art" data-night-art>
+        <img src="/img/gen/paper-night.webp" width="1536" height="1024" decoding="async" alt="" loading="lazy" />
+        <i class="nx nx--moon" style="--x:21%;--y:19.2%"></i>
+        <i class="nx nx--carbeam" style="--x:21.4%;--y:83.6%"></i>
+        <span class="nx-win" style="--x:87.8%;--y:49.5%"></span><span class="nx-win" style="--x:89.4%;--y:49.4%"></span><span class="nx-win" style="--x:91.6%;--y:49.4%"></span>
+        <span class="nx-win" style="--x:80.9%;--y:54%"></span><span class="nx-win" style="--x:82.1%;--y:54.1%"></span><span class="nx-win" style="--x:83.9%;--y:54%"></span>
+        <span class="nx-win" style="--x:75.9%;--y:58.1%"></span><span class="nx-win" style="--x:77.1%;--y:58.1%"></span><span class="nx-win" style="--x:79%;--y:58.1%"></span>
+        <span class="nx-win" style="--x:69.8%;--y:59.6%"></span><span class="nx-win" style="--x:71%;--y:59.5%"></span>
+        <div class="nx-smoke" style="--x:90.4%;--y:46.4%"><i></i><i></i><i></i><i></i></div>
+        <div class="nx-smoke" style="--x:80.2%;--y:51.6%"><i></i><i></i><i></i><i></i></div>
+        <span class="nx-glint" style="--x:3.1%;--y:20.8%"></span><span class="nx-glint" style="--x:7%;--y:26.2%"></span><span class="nx-glint" style="--x:10.4%;--y:15.3%"></span>
+        <span class="nx-glint" style="--x:37.6%;--y:18.6%"></span><span class="nx-glint" style="--x:41.9%;--y:11.7%"></span><span class="nx-glint" style="--x:45.6%;--y:8%"></span>
+        <span class="nx-glint" style="--x:51.4%;--y:13.2%"></span><span class="nx-glint" style="--x:62.2%;--y:12.5%"></span><span class="nx-glint" style="--x:70%;--y:15.9%"></span>
+        <span class="nx-glint" style="--x:77.6%;--y:19.2%"></span><span class="nx-glint" style="--x:84.4%;--y:14.2%"></span><span class="nx-glint" style="--x:93.9%;--y:20.8%"></span>
+      </div>
     </div>
+    <div class="night__mist" data-mist aria-hidden="true"><i style="--y:46%;--h:12%;--d:70s;--o:.42"></i><i style="--y:62%;--h:14%;--d:95s;--o:.36"></i><i style="--y:80%;--h:16%;--d:55s;--o:.3"></i></div>
+    <canvas class="night__stars" data-stars aria-hidden="true"></canvas>
+    <svg class="night__near" data-near viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <canvas class="night__snow" data-snow aria-hidden="true"></canvas>
+    <div class="night__beam" data-beam aria-hidden="true"></div>
   </div>
-  <div class="night__mist" data-mist aria-hidden="true"><i style="--y:46%;--h:12%;--d:70s;--o:.42"></i><i style="--y:62%;--h:14%;--d:95s;--o:.36"></i><i style="--y:80%;--h:16%;--d:55s;--o:.3"></i></div>
-  <canvas class="night__stars" data-stars aria-hidden="true"></canvas>
-  <svg class="night__near" data-near viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <canvas class="night__snow" data-snow aria-hidden="true"></canvas>
-  <div class="night__beam" data-beam aria-hidden="true"></div>
   <div class="night__copy wrap">
     <p class="kicker kicker--light">Day or night · 24/7</p>
     <h2 class="night__h split">Your driver is one <em>WhatsApp</em> away.</h2>

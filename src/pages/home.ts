@@ -1,7 +1,8 @@
-import { gsap, ScrollTrigger, $, $$, reduced, finePointer, mobile, lite, slap, odometer, heroHeadline, openVeil, lenis, onceVisible, onTilt } from "../core";
+import { gsap, ScrollTrigger, $, $$, reduced, finePointer, mobile, lite, slap, odometer, nextPaint, lenis, onceVisible, onTilt } from "../core";
 import { FLEET, DHAMS, PLACES, REVIEWS, inr, wa } from "../data";
 
-const NS = "http://www.w3.org/2000/svg";
+import { buildClimb } from "./climb";
+import { clamp, ease, sampler } from "./routeMotion";
 type Pt = [number, number];
 
 /* ================= paper landscape generator ================= */
@@ -54,27 +55,15 @@ function pines(pts: Pt[], seed: number, count: number, size: number, fill: strin
   return s;
 }
 
-/* road: switchbacks that narrow as they climb (perspective), drawn as separate segments */
-const ROAD_SEG = [
-  "M1020 960 C 760 930, 400 905, 440 862",
-  "M440 862 C 480 822, 1180 832, 1150 792",
-  "M1150 792 C 1120 754, 650 772, 628 738",
-  "M628 738 C 606 706, 1000 716, 986 692",
-  "M986 692 C 972 672, 770 678, 770 660",
-  "M770 660 C 770 645, 860 648, 884 638",
-];
-const ROAD = ROAD_SEG.map((s, i) => (i ? s.replace(/^M[\d.]+ [\d.]+ /, "") : s)).join(" ");
-const ROAD_W = [46, 34, 24, 17, 12, 8];
-
 function layerSVG(inner: string, cls = "") { return `<svg class="hl-svg ${cls}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${inner}</svg>`; }
 
 function buildHero() {
   const host = $("[data-layers]");
   const far = ridge(3, 560, 330, 16, 0.5);
   const far2 = ridge(11, 610, 240, 18, 0.45);
-  const mist = ridge(19, 655, 120, 12, 0.3);
-  const hills = ridge(29, 700, 90, 10, 0.25, false);
-  const near = ridge(41, 648, 40, 8, 0.15, false).map((p) => [p[0], p[1] + Math.abs(p[0] - 880) * 0.05] as Pt);
+  const mist = ridge(19, 605, 125, 12, 0.3);
+  const hills = ridge(29, 617, 112, 10, 0.25, false);
+  const near = ridge(41, 610, 46, 8, 0.15, false).map((p) => [p[0], p[1] + Math.abs(p[0] - 880) * 0.05] as Pt);
   const flagsY = 120;
   // paper-cut depth: each layer casts a crisp offset shadow onto the one behind (baked into the SVG, no CSS filters)
   const sh = (d: string, dy: number, op: number) => `<path d="${d}" transform="translate(0 ${-dy})" fill="#0b1d15" opacity="${op}"/>`;
@@ -83,19 +72,7 @@ function buildHero() {
     { d: 0.12, html: layerSVG(`${sh(poly(far2), 7, 0.12)}<path d="${poly(far2)}" fill="#a3c8d6"/><path d="${snow(far2, 520)}" fill="#f6fbfd"/>`) },
     { d: 0.2, html: layerSVG(`${sh(soft(mist), 7, 0.12)}<path d="${soft(mist)}" fill="#7aa6b5"/>${pines(mist, 5, 26, 30, "#5d8c9c")}`) },
     { d: 0.32, html: layerSVG(`${sh(soft(hills), 9, 0.16)}<path d="${soft(hills)}" fill="#3f7d5e"/>${pines(hills, 9, 40, 46, "#2c6249")}`) },
-    { d: 0.5, html: layerSVG(`${sh(soft(near), 10, 0.2)}<path d="${soft(near)}" fill="#1e4a38"/>${pines(near, 13, 24, 58, "#173a2c", -100, 360)}${pines(near, 17, 22, 58, "#173a2c", 1300, 1700)}
-        ${ROAD_SEG.map((s, i) => `<path d="${s}" fill="none" stroke="#3b342c" stroke-width="${ROAD_W[i]}" stroke-linecap="round"/>`).join("")}
-        ${ROAD_SEG.map((s, i) => `<path d="${s}" fill="none" stroke="#ffd36b" stroke-width="${Math.max(1, ROAD_W[i] / 12)}" stroke-dasharray="${ROAD_W[i] / 1.4} ${ROAD_W[i] / 1.1}" stroke-linecap="round"/>`).join("")}
-`) + layerSVG(`<path id="hero-road" d="${ROAD}" fill="none" stroke="none"/>
-        <g class="hero-goal" data-goal transform="translate(884 630)"><path d="M0 0V-46" stroke="#16120e" stroke-width="3"/><path d="M0-46l26 7-26 8z" fill="#d9432b" stroke="#16120e" stroke-width="2"/><text x="10" y="-52" class="hero-goal__t">Kedarnath</text></g>
-        <g data-dust></g>
-        <g data-hcar><g data-hcar-in>
-          <path d="M-30 -2v-9l9-4 10-12h30l10 12 11 3v10z" fill="#fff" stroke="#16120e" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M-8 -25h10v9h-19zM5 -25h11l8 9H5z" fill="#a9d6e5" stroke="#16120e" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M-29 -7h59" stroke="#f2661b" stroke-width="3.5"/><rect x="-14" y="-33" width="26" height="7" rx="2" fill="#f2661b" stroke="#16120e" stroke-width="2"/>
-          <circle cx="-17" cy="0" r="6.5" fill="#16120e"/><circle cx="17" cy="0" r="6.5" fill="#16120e"/><circle cx="-17" cy="0" r="2.4" fill="#fff"/><circle cx="17" cy="0" r="2.4" fill="#fff"/>
-          <path d="M31 -8l26 -6v14z" fill="#ffd76a" opacity=".55"/>
-        </g></g>`, "hl-dyn") },
+    { d: 0.5, html: layerSVG(`${sh(soft(near), 10, 0.2)}<path d="${soft(near)}" fill="#1e4a38"/>${pines(near, 13, 24, 58, "#173a2c", -100, 360)}${pines(near, 17, 22, 58, "#173a2c", 1300, 1700)}`) },
     { d: 0.75, html: layerSVG(`<path d="M-140 960 L-140 750 C 40 710, 160 790, 300 820 C 360 835, 380 890, 420 960Z" fill="#000" opacity=".22"/><path d="M1760 960 L1760 690 C 1600 680, 1480 770, 1380 830 C 1320 860, 1300 910, 1290 960Z" fill="#000" opacity=".22"/><path d="M-140 960 L-140 760 C 40 720, 160 800, 300 830 C 360 845, 380 900, 420 960Z" fill="#132e22"/><path d="M1760 960 L1760 700 C 1600 690, 1480 780, 1380 840 C 1320 870, 1300 920, 1290 960Z" fill="#132e22"/>
         ${pines([[-140, 790], [300, 840], [420, 960]], 23, 6, 110, "#0e2219", -120, 260)}${pines([[1290, 900], [1500, 760], [1760, 700]], 29, 7, 120, "#0e2219", 1360, 1700)}
         <g data-flags><path d="M1080 ${flagsY} Q 1340 ${flagsY + 120} 1640 ${flagsY - 10}" fill="none" stroke="#16120e" stroke-width="2.5"/>
@@ -108,30 +85,8 @@ function buildHero() {
   const cl = [[50, 9, 170], [66, 22, 230], [88, 13, 150], [42, 27, 100], [93, 40, 120]];
   clouds.innerHTML = cl.map(([x, y, w]) => `<svg class="pcloud" style="left:${x}%;top:${y}%;width:${w}px" viewBox="0 0 120 56"><path class="pc-sh" transform="translate(0 6)" d="M14 46h88c9 0 14-6 14-12s-5-12-13-12c-2-9-10-16-20-16-8 0-14 4-17 10-3-3-7-4-11-4-9 0-15 6-16 13C10 25 4 30 4 37s4 9 10 9z"/><path d="M14 46h88c9 0 14-6 14-12s-5-12-13-12c-2-9-10-16-20-16-8 0-14 4-17 10-3-3-7-4-11-4-9 0-15 6-16 13C10 25 4 30 4 37s4 9 10 9z" fill="#fffaf1" stroke="#16120e" stroke-width="2.5"/></svg>`).join("");
 
-  const road = $<SVGPathElement>("#hero-road");
-  const len = road.getTotalLength();
-  const car = $("[data-hcar]"), carIn = $("[data-hcar-in]"), dust = $("[data-dust]");
-  let lastPuff = 0;
-  const placeCar = (p: number) => {
-    const l = Math.max(0.5, Math.min(len - 1, p * len));
-    const a = road.getPointAtLength(l), b = road.getPointAtLength(Math.min(len, l + 3));
-    const dx = b.x - a.x, dy = b.y - a.y, flip = dx < 0 ? -1 : 1;
-    const ang = (Math.atan2(dy, Math.abs(dx)) * 180) / Math.PI;
-    const sc = 1.55 - p * 1.15;
-    car.setAttribute("transform", `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) scale(${(sc * flip).toFixed(3)} ${sc.toFixed(3)}) rotate(${(ang * flip).toFixed(1)})`);
-    if (!reduced && Math.abs(p - lastPuff) > 0.012) {
-      lastPuff = p;
-      const c = document.createElementNS(NS, "circle");
-      c.setAttribute("cx", String(a.x - flip * 26 * sc)); c.setAttribute("cy", String(a.y - 2 * sc)); c.setAttribute("r", String(6 * sc)); c.setAttribute("fill", "#f4ebdc"); c.setAttribute("stroke", "#16120e"); c.setAttribute("stroke-width", "1.5");
-      dust.append(c);
-      gsap.to(c, { attr: { r: 14 * sc, cy: a.y - 16 * sc }, opacity: 0, duration: 0.9, ease: "power2.out", onComplete: () => c.remove() });
-    }
-  };
-  placeCar(0.02);
-  // engine idle: the little car bobs while parked
-  const idle = gsap.to(carIn, { y: -1.5, duration: 0.12, repeat: -1, yoyo: true, ease: "sine.inOut" });
-
   const stage = $("[data-stage]"), hero = $("[data-hero]");
+  const placeCar = buildClimb(hero, reduced);
   const layerEls = $$("[data-depth]", host);
   // pointer parallax
   if (!reduced) {
@@ -142,38 +97,36 @@ function buildHero() {
     if (finePointer) hero.addEventListener("pointermove", (e) => look(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5));
     else onTilt((x, y) => look(x * 1.3, y)); // phones: tilt the phone to look around the valley
   }
-  if (reduced) { placeCar(0.98); return; }
+  if (reduced) return;
 
-  // flags flutter, clouds drift, sun rays spin
-  gsap.to(".flag", { skewX: 12, rotate: 4, transformOrigin: "50% 0%", duration: 0.5, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: { each: 0.08, repeat: -1, yoyo: true } });
-  $$(".pcloud").forEach((c, i) => gsap.to(c, { x: i % 2 ? 90 : -90, duration: 9 + i * 2, repeat: -1, yoyo: true, ease: "sine.inOut" }));
-  gsap.to("[data-sun] i", { rotate: 360, duration: 40, repeat: -1, ease: "none" });
-  gsap.from(layerEls, { yPercent: (i) => 30 + i * 8, duration: 1.6, ease: "expo.out", stagger: 0.07, delay: 0.9 });
-  gsap.from(".pcloud", { scale: 0, duration: 1, ease: "back.out(2)", stagger: 0.1, delay: 1.4 });
-  heroLife(clouds, host);
+  // Pause ambient motion during the loader and out of view.
+  const ambience = gsap.timeline({ paused: true });
+  ambience.to(".flag", { skewX: 12, rotate: 4, transformOrigin: "50% 0%", duration: .55, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: .08 }, 0);
+  $$(".pcloud").forEach((c, i) => ambience.to(c, { x: i % 2 ? 90 : -90, duration: 9 + i * 2, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0));
+  ambience.to("[data-sun] i", { rotate: 360, duration: 40, repeat: -1, ease: "none" }, 0);
+  heroLife(clouds, host, ambience);
 
-  // the drive: pinned, scrubbed
-  const prog = { p: 0.02 };
+  // Camera movement stays behind the road, keeping the cab in frame on portrait screens.
+  const prog = { p: 0 };
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: hero, start: "top top", end: () => "+=" + innerHeight * (mobile() ? 1.6 : 2.3), pin: true, scrub: 1, anticipatePin: 1,
-      onUpdate: (s) => { s.isActive && s.getVelocity() !== 0 ? idle.pause() : idle.resume(); } },
+    scrollTrigger: { trigger: hero, start: () => hero.offsetHeight > innerHeight ? "bottom bottom" : "top top", end: () => "+=" + innerHeight * (mobile() ? 1.6 : 2.3), pin: true, scrub: .48, anticipatePin: 1, invalidateOnRefresh: true },
   });
-  tl.to(prog, { p: 0.995, duration: 1, onUpdate: () => placeCar(prog.p) }, 0)
-    .to(stage, { scale: 1.22, transformOrigin: "55% 72%", duration: 1 }, 0)
-    .to(layerEls, { yPercent: (i) => [2, 3, 5, 7, 9, 14][i], duration: 1 }, 0)
+  tl.to(prog, { p: 1, duration: .89, onUpdate: () => placeCar(prog.p) }, .055)
+    .to(stage, { scale: 1.07, transformOrigin: "55% 72%", duration: 1 }, 0)
+    .to(layerEls, { yPercent: (i) => [-6, -5, -4, -3, -1, 2][i], duration: 1 }, 0)
     .to("[data-sun]", { yPercent: -120, duration: 1 }, 0)
     .to("[data-copy1]", { yPercent: -40, autoAlpha: 0, duration: 0.28 }, 0.02)
     .to(".hero__hint", { autoAlpha: 0, duration: 0.08 }, 0)
     .to(".hero__stickers", { y: () => -innerHeight * 0.45, rotate: -6, autoAlpha: 0, duration: 0.3 }, 0.05)
-    .fromTo("[data-copy2]", { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.25 }, 0.4)
-    .fromTo("[data-goal]", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.12, ease: "back.out(3)" }, 0.86);
+    .fromTo("[data-copy2]", { yPercent: 10, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .18 }, .34);
   $("[data-copy2]").removeAttribute("aria-hidden");
+  return () => new IntersectionObserver(([entry]) => ambience.paused(!entry.isIntersecting)).observe(hero);
 }
 
 /* hero ambience: valley haze between the ridges, a shuttle helicopter heading for Kedarnath,
    a flock of birds riding the thermals, and snow blowing off the high peaks */
-function heroLife(sky: HTMLElement, layersHost: HTMLElement) {
+function heroLife(sky: HTMLElement, layersHost: HTMLElement, ambience: gsap.core.Timeline) {
   // aerial perspective: two soft haze bands slide between the far ridges
   const haze = document.createElement("div");
   haze.className = "hero__haze"; haze.innerHTML = "<i></i><i></i>";
@@ -184,13 +137,13 @@ function heroLife(sky: HTMLElement, layersHost: HTMLElement) {
   layersHost.insertBefore(drift, layersHost.children[1] || null);
   const dx = drift.getContext("2d")!;
   let w = 0, h = 0;
-  const fit = () => { const d = Math.min(devicePixelRatio, 2); w = drift.clientWidth; h = drift.clientHeight; drift.width = w * d; drift.height = h * d; dx.setTransform(d, 0, 0, d, 0, 0); };
+  const fit = () => { const d = Math.min(devicePixelRatio, lite ? 1 : 1.4); w = drift.clientWidth; h = drift.clientHeight; drift.width = w * d; drift.height = h * d; dx.setTransform(d, 0, 0, d, 0, 0); };
   fit(); new ResizeObserver(fit).observe(drift);
   const parts = Array.from({ length: mobile() ? 40 : 90 }, () => ({ x: Math.random(), y: 0.18 + Math.random() * 0.2, v: 0.02 + Math.random() * 0.05, r: Math.random() * 1.6 + 0.4, a: Math.random() }));
   let on = true;
   new IntersectionObserver(([e]) => (on = e.isIntersecting)).observe(drift);
   gsap.ticker.add((t, dt) => {
-    if (!on) return;
+    if (!on || ambience.paused() || document.hidden) return;
     dx.clearRect(0, 0, w, h);
     for (const p of parts) {
       p.x += p.v * dt / 1000; p.y += Math.sin(t * 2 + p.a * 9) * 0.0002; p.a += dt / 3000;
@@ -204,10 +157,10 @@ function heroLife(sky: HTMLElement, layersHost: HTMLElement) {
   const heli = document.createElement("img");
   heli.src = "/img/gen/st-heli.webp"; heli.alt = ""; heli.className = "hero__heli";
   sky.append(heli);
-  gsap.timeline({ repeat: -1, repeatDelay: 5, delay: 3 })
-    .fromTo(heli, { xPercent: 0, left: "104%", top: "14%", scale: 1, autoAlpha: 1 }, { left: "54%", top: "34%", scale: 0.3, duration: 11, ease: "sine.inOut" })
-    .to(heli, { autoAlpha: 0, duration: 1.2 }, "-=1.4");
-  gsap.to(heli, { y: -10, rotation: -4, duration: 1.1, repeat: -1, yoyo: true, ease: "sine.inOut" });
+  ambience.add(gsap.timeline({ repeat: -1, repeatDelay: 5 })
+    .fromTo(heli, { x: "104vw", y: "14svh", scale: 1, autoAlpha: 1 }, { x: "54vw", y: "34svh", scale: 0.3, duration: 11, ease: "sine.inOut" })
+    .to(heli, { autoAlpha: 0, duration: 1.2 }, "-=1.4"), 0);
+  ambience.to(heli, { rotation: -4, duration: 1.1, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0);
 
   // birds: each flaps on its own beat, the flock drifts across and loops
   const NS = "http://www.w3.org/2000/svg";
@@ -215,9 +168,8 @@ function heroLife(sky: HTMLElement, layersHost: HTMLElement) {
   flock.setAttribute("viewBox", "0 0 220 90"); flock.setAttribute("class", "hero__birds");
   flock.innerHTML = [[20, 40], [60, 22], [95, 50], [130, 30], [175, 46], [150, 66]].map(([x, y]) => `<g transform="translate(${x} ${y})"><path class="bird" d="M-12 0 Q-6 -8 0 0 Q6 -8 12 0" fill="none" stroke="#16120e" stroke-width="2.6" stroke-linecap="round"/></g>`).join("");
   sky.append(flock);
-  $$(".bird", flock).forEach((b, i) => gsap.to(b, { scaleY: -0.6, transformOrigin: "50% 50%", duration: 0.28 + i * 0.03, repeat: -1, yoyo: true, ease: "sine.inOut" }));
-  gsap.fromTo(flock, { left: "-18%", top: "26%" }, { left: "110%", top: "8%", duration: 26, repeat: -1, ease: "none" });
-  gsap.to(flock, { y: 30, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut" });
+  $$(".bird", flock).forEach((b, i) => ambience.to(b, { scaleY: -0.6, transformOrigin: "50% 50%", duration: 0.28 + i * 0.03, repeat: -1, yoyo: true, ease: "sine.inOut" }, 0));
+  ambience.fromTo(flock, { x: "-40vw", y: "26svh" }, { x: "110vw", y: "8svh", duration: 26, repeat: -1, ease: "none" }, 0);
 }
 
 /* ================= garage ================= */
@@ -247,7 +199,7 @@ function buildGarage() {
   const dist = () => track.scrollWidth - innerWidth;
   gsap.set("[data-needle]", { rotate: -90, svgOrigin: "60 62" });
   const needle = gsap.quickTo("[data-needle]", "rotate", { duration: 0.4, ease: "power2.out" });
-  const h = gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: sec, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+  const h = gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: sec, start: () => sec.offsetHeight > innerHeight ? "bottom bottom" : "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
     onUpdate: (s) => { needle(-90 + s.progress * 180); gsap.set("[data-gauge-fill]", { drawSVG: `0% ${s.progress * 100}%` }); } } });
   gsap.set("[data-gauge-fill]", { drawSVG: "0%" });
   bays.forEach((b, i) => {
@@ -275,7 +227,6 @@ function catmull(pts: Pt[], closed = false) {
   }
   return closed ? d + "Z" : d;
 }
-const LABEL: Record<string, string> = { Yamunotri: "l", Gangotri: "t", Kedarnath: "b", Badrinath: "r", Mussoorie: "l", Dehradun: "l", Chopta: "b", Rishikesh: "r" };
 function buildMap() {
   const host = $("[data-map-svg]");
   const outline = ([[77.75, 31.2], [78.4, 31.48], [79.0, 31.3], [79.5, 31.05], [80.1, 30.75], [80.6, 30.45], [81.05, 30.1], [80.9, 29.6], [80.4, 29.1], [80.1, 28.85], [79.6, 28.85], [79.0, 29.05], [78.5, 29.3], [78.2, 29.6], [77.9, 29.8], [77.6, 30.05], [77.7, 30.5]] as Pt[]).map((p) => proj(p[0], p[1]));
@@ -287,18 +238,43 @@ function buildMap() {
     [[78.46, 31.0], [78.2, 30.7], [77.95, 30.5], [77.7, 30.4]],
   ].map((r) => catmull((r as Pt[]).map((p) => proj(p[0], p[1]))));
   const icons = (() => { const r = rand(77); let s = ""; for (let i = 0; i < 20; i++) { const x = 380 + r() * 520, y = 60 + r() * 240; s += `<path d="M${x - 14} ${y + 10} L${x} ${y - 12} L${x + 14} ${y + 10}" class="map-peak"/>`; } for (let i = 0; i < 22; i++) { const x = 300 + r() * 600, y = 440 + r() * 250; s += `<path d="M${x} ${y - 14} L${x - 7} ${y + 4} L${x + 7} ${y + 4}Z" class="map-pine"/>`; } return s; })();
+  // Split at actual route vertices. Each stop gets a short rest regardless of leg length.
+  const stops = [0, 3, 6, 11, 16, route.length - 1];
+  const legs = stops.slice(1).map((end, i) => {
+    const d = catmull(route.slice(stops[i], end + 1));
+    return { d, sample: sampler(d) };
+  });
+  const positions: Record<string, [number, number, string]> = {
+    Haridwar: [0, 60, "middle"], Yamunotri: [-27, 4, "end"], Gangotri: [0, -32, "middle"],
+    Kedarnath: [62, -35, "middle"], Badrinath: [28, 9, "start"], Dehradun: [-16, 8, "end"],
+    Mussoorie: [-16, 6, "end"], Rishikesh: [15, 35, "start"], Chopta: [0, 45, "middle"],
+  };
   host.innerHTML = `<svg viewBox="-20 -20 1040 860" class="map" role="img" aria-label="Sketch map of the Char Dham route across Uttarakhand">
-    <path d="${catmull(outline, true)}" class="map-land" filter="url(#rough)"/>
-    <path d="${catmull(outline, true)}" class="map-edge" filter="url(#boil)"/>
-    <g opacity=".55">${icons}</g>
-    ${rivers.map((d) => `<path d="${d}" class="map-river"/>`).join("")}
-  </svg><svg viewBox="-20 -20 1040 860" class="map map--top" aria-hidden="true">
-    <path d="${catmull(route)}" class="map-route-bg"/>
-    <path d="${catmull(route)}" class="map-route" id="map-route"/>
-    ${towns.map(([n, lo, la, big]) => { const [x, y] = proj(lo, la); const pos = LABEL[n] || "r"; const t = pos === "l" ? `x="${big ? -16 : -11}" y="6" text-anchor="end"` : pos === "b" ? `x="0" y="${big ? 38 : 30}" text-anchor="middle"` : pos === "t" ? `x="0" y="${big ? -20 : -14}" text-anchor="middle"` : `x="${big ? 16 : 11}" y="6"`; return `<g class="map-town ${big ? "is-dham" : ""}" data-town="${n}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><circle r="${big ? 11 : 6}"/><text ${t}>${n}</text></g>`; }).join("")}
-    <g class="map-compass" transform="translate(905 700)"><circle r="40"/><path d="M0-30l8 30-8 30-8-30z"/><text y="-46" text-anchor="middle">N</text></g>
-    <g data-mcar><rect x="-10" y="-16" width="20" height="32" rx="7" fill="#fff" stroke="#16120e" stroke-width="3"/><rect x="-6" y="-9" width="12" height="7" rx="2" fill="#a9d6e5" stroke="#16120e" stroke-width="2"/><rect x="-10" y="1" width="20" height="3.5" fill="#f2661b"/></g>
-    <text x="-6" y="808" class="map-note">Delhi ↙ 213 km to Dehradun</text>
+    <g data-map-world>
+      <path d="${catmull(outline, true)}" class="map-land"/>
+      <path d="${catmull(outline, true)}" class="map-edge"/>
+      <g opacity=".4">${icons}</g>
+      ${rivers.map(d => `<path d="${d}" class="map-river"/>`).join("")}
+      ${legs.map(({d}) => `<path d="${d}" class="map-route-bg"/>`).join("")}
+      ${legs.map(({d}) => `<path d="${d}" class="map-route" pathLength="1" stroke-dasharray="1"/>`).join("")}
+      ${towns.map(([name, lon, lat, big]) => {
+        const [x, y] = proj(lon, lat);
+        const [dx, dy, anchor] = positions[name] || [14, 9, "start"];
+        return `<g class="map-town ${big ? "is-dham" : ""}" data-town="${name}" transform="translate(${x} ${y})">
+          ${big ? '<circle class="map-pulse" r="34"/>' : ""}
+          <circle r="${big ? 17 : 6}"/>
+          <text x="${dx}" y="${dy}" text-anchor="${anchor}">${name}</text>
+        </g>`;
+      }).join("")}
+      <g data-mcar stroke="#16120e" stroke-width="3" stroke-linejoin="round">
+        <rect x="-15" y="-24" width="30" height="48" rx="9" fill="#fffaf1"/>
+        <rect x="-11" y="-16" width="22" height="10" rx="3" fill="#98cee1"/>
+        <rect x="-11" y="10" width="22" height="8" rx="2" fill="#98cee1"/>
+        <path d="M-14 2h28" stroke="#f2661b" stroke-width="6"/>
+        <path d="M-11 21h5m12 0h5" stroke="#d9432b" stroke-width="4"/>
+      </g>
+    </g>
+    <g class="map-compass" transform="translate(965 743)"><circle r="41"/><path d="M0-30l8 30-8 30-8-30z"/><text y="-50" text-anchor="middle">N</text></g>
   </svg>`;
 
   const STOPS = [
@@ -313,35 +289,62 @@ function buildMap() {
   cards.innerHTML = STOPS.map((s, i) => `<article class="mcard" data-mcard style="--i:${i}"><span class="mcard__day">${s.day}</span><h3>${s.n}</h3><p class="mcard__alt">${s.alt === "home" ? "Back home" : "Altitude " + s.alt}</p><p>${s.note}</p></article>`).join("");
   const mcards = $$("[data-mcard]", cards);
 
-  const path = $<SVGPathElement>("#map-route");
-  const car = $("[data-mcar]");
-  // find where each stop sits along the route
-  const L = path.getTotalLength();
-  const stopAt = ["Haridwar", "Yamunotri", "Gangotri", "Kedarnath", "Badrinath"].map((n) => {
-    const t = towns.find((x) => x[0] === n)!; const [tx, ty] = proj(t[1], t[2]);
-    let best = 0, bd = 1e9; for (let l = 0; l < L * 0.95; l += 4) { const p = path.getPointAtLength(l); const d = (p.x - tx) ** 2 + (p.y - ty) ** 2; if (d < bd && (n !== "Haridwar" || l < L * 0.2)) { bd = d; best = l; } } return best / L;
-  });
-  stopAt.push(0.995);
+  cards.insertAdjacentHTML("beforeend", `<div class="map-steps" role="group" aria-label="Go to a stop">
+    ${STOPS.map((s, i) => `<button type="button" aria-label="${s.day}, ${s.n}" data-stop="${i}">${i + 1}</button>`).join("")}
+  </div>`);
+  const buttons = $$("[data-stop]", cards);
+  const world = $("[data-map-world]", host), car = $("[data-mcar]", host);
+  const lines = $$(".map-route", host);
+  const pins = STOPS.slice(0, -1).map(s => $(`[data-town="${s.n}"]`, host));
+  // The final leg comes back to the same Haridwar marker.
+  const arrival = (i: number) => pins[i % pins.length];
   let active = -1;
-  const setActive = (i: number) => {
-    if (i === active) return; active = i;
-    mcards.forEach((c, k) => c.classList.toggle("is-on", k === i));
-    gsap.fromTo(mcards[i], { rotate: gsap.utils.random(-8, 8), y: 40, scale: 0.9 }, { rotate: (i % 2 ? 2 : -2), y: 0, scale: 1, duration: 0.6, ease: "back.out(2)" });
-    $$(".map-town").forEach((t) => t.classList.toggle("is-hit", STOPS.slice(0, i + 1).some((s) => s.n.includes(t.dataset.town!))));
-  };
-  setActive(0);
-  gsap.set(car, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: 90, start: 0, end: 0.001 } });
-  if (reduced) { gsap.set(path, { drawSVG: "100%" }); return; }
-  gsap.set(path, { drawSVG: "0%" });
-  const o = { p: 0 };
-  gsap.timeline({ scrollTrigger: { trigger: "[data-map]", start: "top top", end: () => "+=" + innerHeight * 2.4, pin: ".mapsec__pin", scrub: 1, anticipatePin: 1 } })
-    .to($("svg.map", host), { attr: { viewBox: "70 20 620 520" }, duration: 0.14, ease: "power2.inOut" }, 0.03)
-    .to($("svg.map", host), { attr: { viewBox: "-20 -20 1040 860" }, duration: 0.12, ease: "power2.inOut" }, 0.84)
-    .to(o, { p: 1, duration: 1, ease: "none", onUpdate: () => {
-      gsap.set(path, { drawSVG: `0% ${o.p * 100}%` });
-      gsap.set(car, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: 90, start: 0, end: Math.max(0.001, o.p) } });
-      let i = 0; stopAt.forEach((s, k) => { if (o.p >= s - 0.01) i = k; }); setActive(i);
-    } });
+  function select(i: number) {
+    if (active === i) return;
+    active = i;
+    mcards.forEach((card, k) => {
+      card.classList.toggle("is-on", k === i);
+      buttons[k].setAttribute("aria-pressed", String(k === i));
+      buttons[k].classList.toggle("is-past", k < i);
+    });
+    if (!reduced) gsap.fromTo(mcards[i], { y: 9, opacity: .38 }, { y: 0, opacity: 1, duration: .3, ease: "power2.out", overwrite: true });
+    pins.forEach((pin, k) => {
+      pin.classList.toggle("is-hit", k <= i);
+      pin.classList.toggle("is-current", pin === arrival(i));
+    });
+  }
+  function render(p: number) {
+    const step = p * legs.length;
+    const index = Math.min(legs.length - 1, Math.floor(step));
+    const t = clamp((step - index - .13) / .76);
+    const u = .32 * t + .68 * ease(t);
+    const { x, y, angle } = legs[index].sample(u);
+    const zoom = reduced ? 0 : ease(p / .16) * ease((1 - p) / .16);
+    const scale = 1 + zoom * .08;
+    world.setAttribute("transform", `translate(${zoom * (-12 - x * .055)} ${zoom * (-8 - y * .07)}) scale(${scale})`);
+    car.setAttribute("transform", `translate(${x} ${y}) rotate(${angle + 90})`);
+    // The cab clears the pin at each stop, so its label stays legible.
+    car.style.opacity = String(ease(t / .13) * ease((1 - t) / .13));
+    lines.forEach((path, k) => path.setAttribute("stroke-dashoffset", String(reduced || k < index ? 0 : k === index ? 1 - u : 1)));
+    select(index + (t > .86 ? 1 : 0));
+  }
+  render(0);
+  new IntersectionObserver(([entry]) => host.classList.toggle("is-visible", entry.isIntersecting)).observe(host);
+  const drive = { progress: 0 };
+  let trigger: ScrollTrigger | undefined;
+  gsap.matchMedia().add("(min-height: 530px)", () => {
+    if (reduced) return;
+    trigger = gsap.to(drive, {
+      progress: 1, ease: "none", onUpdate: () => render(drive.progress),
+      scrollTrigger: { trigger: "[data-map]", start: "top top", end: () => "+=" + innerHeight * 2.65, pin: true, scrub: .42, anticipatePin: 1 },
+    }).scrollTrigger;
+    return () => { trigger = undefined; render(0); };
+  });
+  buttons.forEach((button, i) => button.addEventListener("click", () => {
+    const p = i / legs.length;
+    if (!trigger) return render(p);
+    lenis.scrollTo(trigger.start + (trigger.end - trigger.start) * p, { duration: .55 });
+  }));
 }
 
 /* ================= char dham deck ================= */
@@ -451,8 +454,10 @@ function buildComic() {
       .to("[data-cab]", { x: 0, duration: 1.2, ease: "power3.out" }, 1.6)
       .to("[data-cab]", { keyframes: { y: [0, 4, -2, 0] }, duration: 0.4 }, 2.7)
       .to(".panel__bubble", { scale: 1, rotate: (i) => [-3, 2, -2][i], duration: 0.5, stagger: 0.25, ease: "back.out(3)" }, 2.2);
-    gsap.to(".dot", { y: -4, duration: 0.35, repeat: -1, yoyo: true, stagger: 0.12, ease: "sine.inOut", delay: 1.6 });
-    gsap.to("[data-wave]", { rotate: 18, transformOrigin: "96px 122px", duration: 0.3, repeat: -1, yoyo: true, delay: 3 });
+    const loops = gsap.timeline();
+    loops.to(".dot", { y: -4, duration: 0.35, repeat: -1, yoyo: true, stagger: 0.12, ease: "sine.inOut", delay: 1.6 });
+    loops.to("[data-wave]", { rotate: 18, transformOrigin: "96px 122px", duration: 0.3, repeat: -1, yoyo: true, delay: 3 }, 0);
+    new IntersectionObserver(([e]) => loops.paused(!e.isIntersecting)).observe(sec);
   }, "0px 0px -25% 0px");
 }
 
@@ -466,7 +471,9 @@ function buildTrust() {
   const cols = ["#fff59a", "#ffd0b8", "#c9ecd8", "#cfe5f6"];
   notes.innerHTML = REVIEWS.slice(0, 4).map((r, i) => `<blockquote class="note" style="--c:${cols[i]};--r:${[-3, 2, -1.5, 3][i]}deg" data-swing><span class="tape" style="left:38%;top:-12px"></span><p>“${r.text}”</p><footer><b>${r.name}</b><span>${r.trip} · Google · ${r.date}</span></footer><span class="note__stars" aria-label="5 stars">★★★★★</span></blockquote>`).join("");
   const pol = $$(".polaroid", pile);
-  if (!reduced) {
+  if (mobile()) {
+    if (!reduced) onceVisible(pile, () => gsap.from(pol, { y: 45, opacity: 0, stagger: .06, duration: .6, ease: "power2.out" }));
+  } else if (!reduced) {
     const w = () => pile.clientWidth, h = () => pile.clientHeight;
     gsap.set(pol, { x: () => w() / 2 - 100, y: () => h() / 2 - 120, rotate: (i) => (i % 2 ? 4 : -4) * (i / 3) });
     onceVisible(pile, () => gsap.to(pol, { x: (i) => (i % 4) * (w() - 210) / 3 + gsap.utils.random(-14, 14), y: (i) => Math.floor(i / 4) * (h() - 260) / 2 + gsap.utils.random(-10, 10), rotate: () => gsap.utils.random(-14, 14), duration: 1.3, ease: "expo.out", stagger: 0.06 }), "0px 0px -20% 0px");
@@ -490,21 +497,22 @@ function buildServices() {
   });
 }
 
-export default function home() {
-  buildHero();
+export default async function home() {
+  const startAmbience = buildHero();
   buildServices();
+  await nextPaint();
   buildGarage();
+  await nextPaint();
   buildMap();
+  await nextPaint();
   buildDeck();
   buildPostcards();
+  await nextPaint();
   buildComic();
   buildTrust();
-  document.fonts.ready.then(() => {
-    if (!reduced) $$("[data-hero-st]").forEach((s) => gsap.set(s, { autoAlpha: 0 }));
-    openVeil(() => {
-      heroHeadline(0.05);
-      if (!reduced) $$("[data-hero-st]").forEach((s, i) => slap(s, 0.7 + i * 0.16));
-    }).then(() => lenis.start());
-    ScrollTrigger.refresh();
-  });
+  if (!reduced) gsap.set("[data-hero-st]", { autoAlpha: 0 });
+  return () => {
+    startAmbience?.();
+    if (!reduced) $$("[data-hero-st]").forEach((s, i) => slap(s, .7 + i * .16));
+  };
 }

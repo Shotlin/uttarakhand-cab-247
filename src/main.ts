@@ -7,29 +7,28 @@ import "./style.css";
 import "./scenes.css";
 import "./pages.css";
 
-import { $$, ScrollTrigger, initSplits, initReveals, initNumbers, marquee, bindCursor, openVeil, heroHeadline, lenis, initDrag } from "./core";
+import { $$, ScrollTrigger, initSplits, initReveals, initNumbers, marquee, bindCursor, openVeil, heroHeadline, lenis, initDrag, nextPaint } from "./core";
 import { initDoodles } from "./doodles";
 import { initNight } from "./night";
 
 const page = document.body.dataset.page || "";
 
-const shared = () => {
+const shared = async () => {
   initReveals();
   initNumbers();
   initDrag();
   $$("[data-marquee]").forEach((t) => marquee(t, Number(t.dataset.marquee) || 60));
+  await nextPaint();
   initNight();
   initDoodles();
   bindCursor();
   // opening an FAQ changes the page height: re-measure scroll scenes below it once it settles
   let t = 0;
   $$("details.faq").forEach((d) => d.addEventListener("toggle", () => { clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 120); }));
-  ScrollTrigger.refresh();
 };
 
-document.fonts.ready.then(() => { initSplits(); ScrollTrigger.refresh(); });
-
-const loaders: Record<string, () => Promise<{ default: () => void }>> = {
+type Setup = () => void | Promise<() => void>;
+const loaders: Record<string, () => Promise<{ default: Setup }>> = {
   home: () => import("./pages/home"),
   fleet: () => import("./pages/fleet"),
   tours: () => import("./pages/tours"),
@@ -39,12 +38,17 @@ const loaders: Record<string, () => Promise<{ default: () => void }>> = {
   book: () => import("./pages/book"),
 };
 
-(loaders[page] || loaders.home)().then((m) => {
-  m.default();
-  shared();
-  if (page !== "home") {
-    document.fonts.ready.then(() => {
-      openVeil(() => heroHeadline(0.05)).then(() => lenis.start());
-    });
-  }
+(loaders[page] || loaders.home)().then(async m => {
+  const onReveal = await m.default();
+  await shared();
+  await document.fonts.ready;
+  await nextPaint();
+  initSplits();
+  await nextPaint();
+  ScrollTrigger.refresh();
+  await openVeil(() => {
+    onReveal?.();
+    heroHeadline(.05);
+  });
+  lenis.start();
 });

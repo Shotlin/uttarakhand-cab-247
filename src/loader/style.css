@@ -10,7 +10,7 @@
   position: absolute; inset: 0; overflow: hidden; color: #fff9e9;
   background: linear-gradient(#09142d, #3e5272 55%, #182639 56%, #0c111b);
 }
-.veil__camera, .veil__view, .veil__light, .veil__paper { position: absolute; inset: 0; width: 100%; height: 100%; }
+.veil__camera, .veil__view, .veil__light { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Start on the luggage and rear lights. The compositor can pull back during page initialization. */
 .veil.is-running:not(.is-carried) .veil__camera { animation: veil-ignite 1.32s cubic-bezier(.2,.65,.2,1) backwards; }
 .veil__camera { transform-origin: 50% 76%; }
@@ -25,7 +25,6 @@
   background: radial-gradient(ellipse at 50% 42%, transparent 44%, #03102624 75%, #02091477),
     linear-gradient(#00072238, transparent 28%, transparent 76%, #040913cb);
 }
-.veil__paper { background: url(/img/grain.webp) 0 0 / 160px; opacity: .22; }
 .veil__brand, .veil__meter {
   position: absolute; left: 0; right: 0; display: grid; justify-items: center;
   text-align: center; text-shadow: 0 2px 12px #08152b66;

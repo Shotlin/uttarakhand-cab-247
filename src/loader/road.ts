@@ -78,10 +78,24 @@ export function roadScene(canvas: HTMLCanvasElement, cab: SVGSVGElement, lite: b
   const landscape = createLandscape();
   const trees = [pine(193, true), pine(267, false), pine(661, false), pine(137, false)];
   let w = 0, scale = 1;
+  let budget = lite ? 960000 : 2100000;
+  let frames = 0, slowFrames = 0;
+  // Measure sustained pressure, not a single slow image decode. Only resize the
+  // scenery buffer. The vector cab, typography and meter retain full resolution.
+  function regulate(dt: number) {
+    if (dt <= 0 || budget <= 600000 || document.hidden) return;
+    if (dt > 26) slowFrames++;
+    if (++frames < 16) return;
+    if (slowFrames >= 9) {
+      budget = Math.max(600000, Math.round(canvas.width * canvas.height * .68));
+      resize();
+    }
+    frames = slowFrames = 0;
+  }
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!height || !width) return;
-    const ratio = Math.min(devicePixelRatio, lite ? 1.25 : 2, Math.sqrt((lite ? 960000 : 2100000) / (width * height)));
+    const ratio = Math.min(devicePixelRatio, lite ? 1.25 : 2, Math.sqrt(budget / (width * height)));
     if (canvas.width !== Math.round(width * ratio)) canvas.width = Math.round(width * ratio);
     if (canvas.height !== Math.round(height * ratio)) canvas.height = Math.round(height * ratio);
     scale = height / 1000;
@@ -99,6 +113,7 @@ export function roadScene(canvas: HTMLCanvasElement, cab: SVGSVGElement, lite: b
 
   function draw(p: number, distance: number, dt: number, stone: string) {
     if (!w) return;
+    regulate(dt);
     const half = Math.min(767, w * 1.1);
     const cy = 782 + 40 * (1 - smooth(0, .42, p)) - 22 * smooth(.74, 1, p);
     const carDepth = (cy - horizon) / (1000 - horizon), follow = near / carDepth;
@@ -124,7 +139,9 @@ export function roadScene(canvas: HTMLCanvasElement, cab: SVGSVGElement, lite: b
     for (let x = 0; x <= w + 20; x += 20) c.lineTo(x, hill(x));
     c.lineTo(w, 670); c.fill();
     for (let i = -10; i < w / 21 + 11; i++) {
-      const x = i * 21 + pan * 1.58, h = 30 + 46 * Math.sin(i * 177) ** 2;
+      const x = i * 21 + pan * 1.58;
+      if (x < -20 || x > w + 20) continue;
+      const h = 30 + 46 * Math.sin(i * 177) ** 2;
       c.drawImage(trees[0], x - h * .24, hill(x) - h * .72, h * .48, h);
     }
     const ground = c.createLinearGradient(0, 523, 0, 1000);

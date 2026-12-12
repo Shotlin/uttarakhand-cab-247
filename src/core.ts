@@ -17,7 +17,7 @@ export const reduced = root.classList.contains("reduced") || matchMedia("(prefer
 export const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 export const mobile = () => innerWidth < 760;
 if (reduced) root.classList.add("reduced");
-/** low-power devices keep every animation but skip the costliest decoration (live SVG filters, extra particles) */
+/** low-power devices keep every animation but skip the costliest decoration (extra particles and high-DPI buffers) */
 const nav_ = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
 export const lite = (nav_.hardwareConcurrency || 8) <= 4 || (nav_.deviceMemory || 8) <= 4 || !!nav_.connection?.saveData;
 if (lite) root.classList.add("lite");
@@ -60,24 +60,18 @@ document.addEventListener("click", (e) => {
   leaveTo(url.href, lastDown.x, lastDown.y);
 });
 
-/* ---------------- boiling sketch lines (stepped noise seed) ---------------- */
-const boil = $$("[data-boil]");
-if (boil.length && !reduced && !lite) {
-  let s = 1, seen = 0, timer = 0;
-  const tick = () => { s = (s % 6) + 1; boil.forEach((b) => b.setAttribute("seed", String(s))); };
-  const io = new IntersectionObserver((es) => {
-    es.forEach((e) => (seen += e.isIntersecting ? 1 : -1));
-    seen = Math.max(0, seen);
-    if (seen && !timer) timer = window.setInterval(tick, 160);
-    if (!seen && timer) { clearInterval(timer); timer = 0; }
-  });
-  // observe lazily: doodles are injected after this runs
-  requestAnimationFrame(() => setTimeout(() => $$(".dd, .panel__art .sketch").forEach((el) => io.observe(el)), 50));
-}
-
 /* ---------------- nav ---------------- */
 const nav = $("[data-nav]");
 const fab = $(".wa-fab");
+// Leave the pinned map and the two contact buttons clear of the floating shortcut.
+if (fab) {
+  const covered = new Set<Element>();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => isIntersecting ? covered.add(target) : covered.delete(target));
+    fab.classList.toggle("is-covered", !!covered.size);
+  });
+  $$("[data-map], .night__btns").forEach(el => observer.observe(el));
+}
 let lastY = 0;
 lenis.on("scroll", ({ scroll }: { scroll: number }) => {
   if (nav) nav.classList.toggle("is-hidden", scroll > lastY && scroll > 500 && !root.classList.contains("menu-open"));
@@ -168,21 +162,17 @@ if (!finePointer && "vibrate" in navigator) {
   document.addEventListener("click", (e) => { if ((e.target as Element).closest?.(".btn, .magnetic, button, [data-dcard]")) navigator.vibrate(8); }, { passive: true });
 }
 
-/* ---------------- photo sections: fade the paper grain while they fill the screen ---------------- */
-{
-  const clean = new Set<Element>();
-  const io = new IntersectionObserver((es) => {
-    es.forEach((e) => (e.isIntersecting ? clean.add(e.target) : clean.delete(e.target)));
-    document.documentElement.classList.toggle("is-clean", clean.size > 0);
-  }, { rootMargin: "-30% 0px -30% 0px" });
-  document.querySelectorAll("[data-clean]").forEach((el) => io.observe(el));
+// Let the loader paint between groups of layout-dependent setup on the long homepage.
+export function nextPaint() {
+  if (reduced || document.hidden) return Promise.resolve();
+  return new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
 }
 
 /* ---------------- text reveals ---------------- */
 export function heroHeadline(delay = 0) {
   const h = $("[data-h1]");
   if (!h || reduced) return;
-  const s = new SplitText(h, { type: "words,chars", wordsClass: "word", mask: "words" });
+  const s = new SplitText(h, { type: "words", wordsClass: "word", mask: "words" });
   gsap.from(s.words, { yPercent: 120, rotate: 6, duration: 1.3, ease: "expo.out", stagger: 0.07, delay });
   gsap.from($$("[data-up]"), { y: 30, autoAlpha: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, delay: delay + 0.3 });
 }
@@ -245,6 +235,8 @@ export async function initDrag(scope: ParentNode = document) {
   els.forEach((el) => {
     const b = (el as HTMLElement).dataset.drag === "page" ? document.body : el.closest("[data-drag-zone]") || el.parentElement!;
     Draggable.create(el, {
+      // A tall grid of photos must still let a touch gesture scroll the page.
+      type: mobile() && el.matches(".polaroid") ? "x" : "x,y",
       bounds: b, inertia: true, edgeResistance: 0.7, zIndexBoost: true,
       onPress() { gsap.to(this.target, { scale: 1.08, rotate: "+=4", duration: 0.25, ease: "power2.out" }); },
       onRelease() { gsap.to(this.target, { scale: 1, duration: 0.6, ease: "elastic.out(1,0.4)" }); },
@@ -282,15 +274,24 @@ export function initNumbers(scope: ParentNode = document) {
 export function marquee(track: HTMLElement | null, speed = 60) {
   if (!track) return;
   [...track.children].forEach((n) => { const c = n.cloneNode(true) as HTMLElement; c.setAttribute("aria-hidden", "true"); track.append(c); });
-  const w = () => track.scrollWidth / 2;
+  // Measure on resize, never inside the frame modifier. Include the gap at the loop seam.
+  let width = 0;
+  const measure = () => {
+    width = (track.scrollWidth + (parseFloat(getComputedStyle(track).columnGap) || 0)) / 2;
+  };
+  measure();
+  const w = () => width || 1;
   const tw = gsap.to(track, { x: () => -w(), duration: () => w() / speed, ease: "none", repeat: -1, modifiers: { x: gsap.utils.unitize((x) => parseFloat(x) % w()) } });
-  if (reduced) { tw.pause(); return; }
+  tw.pause();
+  if (reduced) return;
+  new ResizeObserver(() => {
+    const previous = width;
+    measure();
+    if (width !== previous) tw.duration(w() / speed).invalidate();
+  }).observe(track);
   let dir = 1;
   const ts = gsap.quickTo(tw, "timeScale", { duration: 0.5, ease: "power2.out" });
   const calm = gsap.delayedCall(0.25, () => ts(dir)).pause();
-  ScrollTrigger.create({ trigger: track, start: "top bottom", end: "bottom top", onToggle: (s) => (s.isActive ? tw.resume() : tw.pause()),
+  ScrollTrigger.create({ trigger: track, start: "top bottom", end: "bottom top", onRefresh: s => { tw.paused(!s.isActive); }, onToggle: (s) => (s.isActive ? tw.resume() : tw.pause()),
     onUpdate: (s) => { dir = s.direction; ts(dir * (1 + Math.min(Math.abs(s.getVelocity()) / 600, 4))); calm.restart(true); } });
 }
-
-/* ---------------- night CTA: stars, beam, parallax ---------------- */
-addEventListener("load", () => ScrollTrigger.refresh());

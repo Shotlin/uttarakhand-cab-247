@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, $, $$, reduced, onceVisible, slap } from "../core";
+import { gsap, $, $$, reduced, onceVisible, slap } from "../core";
 import { FLEET, wa, inr } from "../data";
 
 function pick(pax: number, bags: boolean) {
@@ -101,5 +101,4 @@ export default function fleet() {
       });
     });
   }
-  ScrollTrigger.refresh();
 }

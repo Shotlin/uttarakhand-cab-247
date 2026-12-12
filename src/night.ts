@@ -1,7 +1,7 @@
 /* Night CTA: a living paper valley. Layers, back to front:
    painted art (moon, windows, chimneys, hanging stars get real light) → drifting valley mist →
    twinkling sky + shooting stars → blurred near pines (depth) → snow that comes and goes → headlight beam */
-import { gsap, ScrollTrigger, $, $$, reduced, finePointer, mobile, onTilt } from "./core";
+import { gsap, ScrollTrigger, $, $$, reduced, finePointer, mobile, lite } from "./core";
 
 type Flake = { x: number; y: number; r: number; z: number; vy: number; ph: number; sw: number };
 
@@ -17,19 +17,21 @@ function pine(x: number, base: number, h: number, w: number) {
 
 export function initNight() {
   const sec = $("[data-night]");
-  if (sec) night(sec);
+  if (sec) {
+    // The artwork is below the fold on every page. Only allocate its canvases near it.
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      preload.disconnect();
+      night(sec);
+    }, { rootMargin: "900px 0px" });
+    preload.observe(sec);
+  }
   footWord();
 }
 
 function night(sec: HTMLElement) {
+  const scene = $("[data-night-scene]", sec);
   const art = $("[data-night-art]", sec), bg = $("[data-night-bg]", sec);
-  /* ---- cover-fit the art so painted features and their glows line up ---- */
-  const fitArt = () => {
-    const W = bg.clientWidth, H = bg.clientHeight, k = Math.max(W / 1536, H / 1024);
-    gsap.set(art, { width: 1536 * k, height: 1024 * k });
-  };
-  fitArt(); new ResizeObserver(fitArt).observe(bg);
-
   /* ---- near pines, out of focus, frame both bottom corners ---- */
   const near = $<SVGSVGElement>("[data-near]", sec);
   let d1 = "", d2 = "";
@@ -43,12 +45,11 @@ function night(sec: HTMLElement) {
   let w = 0, h = 0, on = false;
   const stars = Array.from({ length: mobile() ? 70 : 150 }, () => ({ x: Math.random(), y: Math.random() * 0.42, r: Math.random() * 1.3 + 0.25, p: Math.random() * 6, s: 0.6 + Math.random() * 2.2, warm: Math.random() < 0.3 }));
   const fit = () => {
-    const dpr = Math.min(devicePixelRatio, mobile() ? 1.25 : 1.5); // soft light: no need for full retina
-    w = sec.clientWidth; h = sec.clientHeight;
+    const dpr = Math.min(devicePixelRatio, lite ? 1 : 1.5);
+    w = scene.clientWidth; h = scene.clientHeight;
     for (const [c, x] of [[cv, cx], [sv, sx]] as const) { c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
   };
-  fit(); new ResizeObserver(fit).observe(sec);
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) storm.kick(); }).observe(sec);
+  fit(); new ResizeObserver(fit).observe(scene);
 
   type Shot = { x: number; y: number; a: number; len: number; t: number; sp: number };
   const shots: Shot[] = [];
@@ -64,7 +65,7 @@ function night(sec: HTMLElement) {
 
   /* ---- snow: three depths, gusty wind, and it comes in waves ---- */
   const flakes: Flake[] = [];
-  const MAX = mobile() ? 110 : 280;
+  const MAX = lite || mobile() ? 52 : 180;
   const mkFlake = (top: boolean): Flake => {
     const z = Math.random() ** 1.6; // most are far away
     return { x: Math.random() * (w + 200) - 100, y: top ? -10 - Math.random() * 60 : Math.random() * h, z, r: 0.6 + z * 4.4, vy: 18 + z * 70, ph: Math.random() * 6.28, sw: 0.5 + Math.random() * 1.5 };
@@ -73,10 +74,8 @@ function night(sec: HTMLElement) {
   const storm = { k: 0, target: 1, next: 0, kick() { this.target = 1; this.next = performance.now() + 9000; } };
   let wind = 0, gust = 0, px = 0.5, last = performance.now();
 
-  if (finePointer && !reduced) sec.addEventListener("pointermove", (e) => { const r = sec.getBoundingClientRect(); px = (e.clientX - r.left) / r.width; });
-
-  gsap.ticker.add(() => {
-    if (!on) return;
+  const render = () => {
+    if (!on || document.hidden) return;
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000), t = now / 1000;
     last = now;
 
@@ -130,48 +129,51 @@ function night(sec: HTMLElement) {
       else { const R = f.r * 0.75; sx.drawImage(HARD, f.x - R, f.y - R, R * 2, R * 2); }
     }
     sx.globalAlpha = 1;
-  });
-
-  /* ---- pointer headlight ---- */
-  const beam = $("[data-beam]", sec);
-  if (finePointer && !reduced) {
-    const bx = gsap.quickTo(beam, "x", { duration: 0.8, ease: "power3" }), by = gsap.quickTo(beam, "y", { duration: 0.8, ease: "power3" });
-    gsap.set(beam, { x: innerWidth * 0.25, y: innerHeight * 0.8 });
-    // depth: each layer slides a different amount with the pointer
-    const layers: [Element, number][] = [[art, 10], [$("[data-mist]", sec), 22], [near, 46]];
-    const movers = layers.map(([el, k]) => [gsap.quickTo(el, "x", { duration: 1.2, ease: "power3" }), gsap.quickTo(el, "y", { duration: 1.2, ease: "power3" }), k] as const);
-    sec.addEventListener("pointermove", (e) => {
-      const r = sec.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-      bx(e.clientX - r.left); by(e.clientY - r.top);
-      movers.forEach(([mx, my, k]) => { mx(-nx * k); my(-ny * k * 0.4); });
-    });
-  } else if (!reduced) {
-    // phones: the headlight sweeps the valley on its own, tilt the phone for depth, tap to aim it
-    gsap.set(beam, { x: sec.clientWidth * 0.2, y: sec.clientHeight * 0.75 });
-    const sweep = gsap.to(beam, { keyframes: { x: [sec.clientWidth * 0.2, sec.clientWidth * 0.8, sec.clientWidth * 0.45, sec.clientWidth * 0.2], y: [sec.clientHeight * 0.75, sec.clientHeight * 0.55, sec.clientHeight * 0.4, sec.clientHeight * 0.75] }, duration: 9, ease: "sine.inOut", repeat: -1, paused: true });
-    new IntersectionObserver(([e]) => (e.isIntersecting ? sweep.play() : sweep.pause())).observe(sec);
-    sec.addEventListener("pointerdown", (e) => { const r = sec.getBoundingClientRect(); sweep.pause(); gsap.to(beam, { x: e.clientX - r.left, y: e.clientY - r.top, duration: 0.6, ease: "power3.out", onComplete: () => { gsap.delayedCall(2.5, () => sweep.play()); } }); });
-    const layers: [Element, number][] = [[art, 12], [$("[data-mist]", sec), 26], [near, 54]];
-    const movers = layers.map(([el, k]) => [gsap.quickTo(el, "x", { duration: 1.2, ease: "power3" }), gsap.quickTo(el, "y", { duration: 1.2, ease: "power3" }), k] as const);
-    onTilt((x, y) => { px = 0.5 + x; movers.forEach(([mx, my, k]) => { mx(-x * k); my(-y * k * 0.4); }); });
-  } else gsap.set(beam, { x: innerWidth * 0.2, y: innerHeight * 0.8 });
-
+  };
+  new IntersectionObserver(([entry]) => {
+    on = entry.isIntersecting;
+    sec.classList.toggle("is-visible", on && !reduced);
+    if (!on) return gsap.ticker.remove(render);
+    if (reduced) { render(); return; }
+    storm.kick();
+    gsap.ticker.add(render);
+  }).observe(scene);
   if (reduced) return;
-  /* ---- scroll depth: far layers crawl, near layers rush ---- */
-  const st = { trigger: sec, start: "top bottom", end: "bottom top", scrub: true };
-  gsap.fromTo(bg, { yPercent: -7, scale: 1.14 }, { yPercent: 5, scale: 1, ease: "none", scrollTrigger: st });
-  gsap.fromTo("[data-mist]", { yPercent: 10 }, { yPercent: -6, ease: "none", scrollTrigger: st });
-  gsap.fromTo(near, { yPercent: 28 }, { yPercent: -4, ease: "none", scrollTrigger: st });
+
+  gsap.matchMedia().add("(min-width: 1081px) and (aspect-ratio > 6/5)", () => {
+    const events = new AbortController();
+    /* ---- pointer headlight ---- */
+    const beam = $("[data-beam]", sec);
+    if (finePointer) {
+      const bx = gsap.quickTo(beam, "x", { duration: 0.8, ease: "power3" }), by = gsap.quickTo(beam, "y", { duration: 0.8, ease: "power3" });
+      gsap.set(beam, { x: innerWidth * 0.25, y: innerHeight * 0.8 });
+      // depth: each layer slides a different amount with the pointer
+      const layers: [Element, number][] = [[art, 10], [$("[data-mist]", sec), 22], [near, 46]];
+      const movers = layers.map(([el, k]) => [gsap.quickTo(el, "x", { duration: 1.2, ease: "power3" }), gsap.quickTo(el, "y", { duration: 1.2, ease: "power3" }), k] as const);
+      sec.addEventListener("pointermove", (e) => {
+        const r = sec.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+        px = nx + .5; bx(e.clientX - r.left); by(e.clientY - r.top);
+        movers.forEach(([mx, my, k]) => { mx(-nx * k); my(-ny * k * 0.4); });
+      }, { signal: events.signal });
+    }
+    /* ---- scroll depth: far layers crawl, near layers rush ---- */
+    const st = { trigger: sec, start: "top bottom", end: "bottom top", scrub: true };
+    gsap.fromTo(bg, { yPercent: -7, scale: 1.14 }, { yPercent: 5, scale: 1, ease: "none", scrollTrigger: st });
+    gsap.fromTo("[data-mist]", { yPercent: 10 }, { yPercent: -6, ease: "none", scrollTrigger: st });
+    gsap.fromTo(near, { yPercent: 28 }, { yPercent: -4, ease: "none", scrollTrigger: st });
+    return () => {
+      events.abort();
+    };
+  });
   // the moon brightens as the scene settles in
   gsap.fromTo($(".nx--moon", sec), { opacity: 0.2, scale: 0.7 }, { opacity: 1, scale: 1, ease: "none", scrollTrigger: { trigger: sec, start: "top 80%", end: "top 10%", scrub: true } });
-  // windows switch on one by one, then keep a fire-light flicker
+  // Switch on the windows once without running a perpetual tween on each light.
   const wins = $$(".nx-win", sec);
   gsap.set(wins, { opacity: 0 });
-  ScrollTrigger.create({ trigger: sec, start: "top 55%", once: true, onEnter: () => {
+  ScrollTrigger.create({ trigger: scene, start: "top 85%", once: true, onEnter: () => {
     gsap.to(gsap.utils.shuffle([...wins]), { opacity: 1, duration: 0.15, ease: "steps(2)", stagger: 0.16 });
-    wins.forEach((wn) => gsap.to(wn, { opacity: () => gsap.utils.random(0.55, 1), duration: () => gsap.utils.random(0.08, 0.4), repeat: -1, repeatRefresh: true, ease: "none", delay: 2.2 }));
   } });
-  gsap.from($$(".night__btns .btn", sec), { y: 50, autoAlpha: 0, stagger: 0.1, duration: 1, ease: "back.out(2)", scrollTrigger: { trigger: sec, start: "top 55%" } });
+  gsap.from($(".night__btns", sec), { y: 16, duration: .55, ease: "power2.out", scrollTrigger: { trigger: sec, start: "top 85%", once: true } });
 }
 
 /* ---- footer wordmark: one word, fitted edge to edge; a cab drives over it and the letters ride the bump ---- */
@@ -182,22 +184,27 @@ function footWord() {
   fw.innerHTML = [...word].map((c) => `<span>${c}</span>`).join("");
   const letters = $$("span", fw);
   const wrap = fw.parentElement!;
+  let centers: number[] = [], widths: number[] = [], width = 0, carHalf = 0;
+  const car = $("[data-footcar]");
   const fitWord = () => {
     fw.style.fontSize = "100px";
     const k = (wrap.clientWidth * 0.985) / fw.scrollWidth;
     fw.style.fontSize = `${100 * k}px`;
+    widths = letters.map(l => l.offsetWidth);
+    centers = letters.map((l, i) => l.offsetLeft + widths[i] / 2);
+    width = wrap.clientWidth;
+    carHalf = car.offsetWidth / 2;
   };
   fitWord();
   document.fonts.ready.then(fitWord);
   new ResizeObserver(fitWord).observe(wrap);
   if (reduced) return;
   gsap.from(letters, { yPercent: 110, rotate: () => gsap.utils.random(-12, 12), duration: 1.1, ease: "back.out(1.6)", stagger: { each: 0.045, from: "start" }, scrollTrigger: { trigger: wrap, start: "top 95%" } });
-  const car = $("[data-footcar]");
   const bump = letters.map((l) => gsap.quickTo(l, "yPercent", { duration: 0.5, ease: "back.out(3)" }));
   const drive = (p: number) => {
-    const W = wrap.clientWidth, cxp = -0.08 * W + p * 1.16 * W;
+    const cxp = (-0.08 + p * 1.16) * width;
     gsap.set(car, { x: cxp, y: -Math.abs(Math.sin(p * 40)) * 3 });
-    letters.forEach((l, i) => { const c = l.offsetLeft + l.offsetWidth / 2, d = Math.abs(c - cxp - car.offsetWidth / 2); bump[i](d < l.offsetWidth * 0.7 ? -16 : 0); });
+    centers.forEach((c, i) => bump[i](Math.abs(c - cxp - carHalf) < widths[i] * .7 ? -16 : 0));
   };
   ScrollTrigger.create({ trigger: wrap, start: "top bottom", end: "bottom bottom", scrub: 0.6, onUpdate: (s) => drive(s.progress) });
   drive(0);

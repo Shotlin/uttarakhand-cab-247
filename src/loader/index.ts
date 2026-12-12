@@ -76,7 +76,8 @@ export function createVeil(reduced: boolean, lite: boolean, unlock: () => void) 
     const unit = Math.floor(units) + fraction;
     const tens = Math.floor(value / 10) % 10 + Math.max(0, unit - 9);
     const hundreds = value === 100 ? 1 : Math.max(0, tens - 9);
-    digits.forEach((el, i) => { el.style.transform = `translateY(${-1.14 * [hundreds, tens, unit][i]}em)`; });
+    const reels = [hundreds, tens, unit];
+    digits.forEach((el, i) => { el.style.transform = `translateY(${-1.14 * reels[i]}em)`; });
     ticks.forEach((el, i) => { el.style.transform = `scaleX(${Math.min(1, Math.max(0, 2 * progress - i))})`; });
   }
 

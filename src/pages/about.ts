@@ -71,7 +71,6 @@ export default function about() {
       const st = { trigger: track, start: "top 70%", end: "bottom 70%", scrub: 0.8 };
       gsap.fromTo($$("path", v), { drawSVG: "0%" }, { drawSVG: "100%", ease: "none", scrollTrigger: st });
       gsap.to($("[data-vcar]", v), { motionPath: { path: vp, align: vp, alignOrigin: [0.5, 0.5], autoRotate: 90 }, ease: "none", scrollTrigger: st });
-      ScrollTrigger.refresh();
     });
     miles.forEach((m, i) => {
       gsap.from(m, { x: i % 2 ? 90 : -90, rotate: i % 2 ? 6 : -6, autoAlpha: 0, duration: 1, ease: "back.out(1.4)", scrollTrigger: { trigger: m, start: "top 85%" } });
@@ -82,5 +81,4 @@ export default function about() {
 
   /* ---------- area stickers wobble on hover ---------- */
   $$(".areas__chips .sticker").forEach((s) => s.addEventListener("pointerenter", () => { if (!reduced) gsap.fromTo(s, { rotate: 0 }, { keyframes: { rotate: [-8, 6, -3, 0], scale: [1.12, 1.12, 1, 1] }, duration: 0.7 }); }));
-  ScrollTrigger.refresh();
 }

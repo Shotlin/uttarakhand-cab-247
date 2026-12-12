@@ -388,7 +388,10 @@
   .checks { grid-template-columns: 1fr; }
   .th__st--b { left: auto; right: 8%; top: 12%; }
   .th__st--a, .th__st--c { display: none; }
-  .xp { width: 110px; padding: 6px 6px 22px; }
+  .xp { width: min(27vw, 116px); padding: 6px 6px 18px; }
+  .ph--stories { padding-block: calc(160px + min(27vw, 116px)) calc(110px + min(27vw, 116px)); }
+  .bk__road { margin-inline: 24px; }
+  .bk__car { width: 72px; }
   .tl__track { flex-direction: column; width: auto; padding: 20px var(--pad); gap: 30px; }
   .tl__road { display: none; }
   .mile { flex: none; width: 100%; }
@@ -424,4 +427,22 @@ html { overflow-x: clip; }
   .receipt li b { white-space: nowrap; }
   .finder__veh button img { width: 44px; height: 34px; }
   .pax__n { font-size: 64px; }
+}
+
+/* Keep the painted panorama in its native frame when the copy stacks. */
+@media (max-width: 1080px), (max-aspect-ratio: 6/5) {
+  .th { min-height: 0; padding: 94px 0 52px; gap: 24px; }
+  .th__img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+  .th__img img { object-fit: contain; }
+  .th__fade, .th__st { display: none; }
+  .th__in { gap: 16px; }
+  .th .kicker { line-height: 1.5; }
+}
+@media (max-width: 1080px) {
+  .pick img, .veh__gal img, .tag__body img, .vc img, .xp img, .igp img { object-fit: contain; }
+  .veh__gal img { background: var(--ink); }
+  .igp img, .xp img { background: #fff; }
+  .tag__body img { background: var(--paper); }
+  .pick img, .vc img, .igp img { aspect-ratio: auto; height: auto; }
+  .igwall__posts { align-items: start; }
 }

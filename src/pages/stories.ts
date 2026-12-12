@@ -27,17 +27,17 @@ export default function stories() {
     if (mobile()) {
       // phones: a band above the headline and a band below the copy
       const top = i % 2 === 0, k = Math.floor(i / 2), n = Math.ceil(xps.length / 2);
-      x = ((k + 0.5) / n) * W() - 55 + gsap.utils.random(-14, 14);
-      y = top ? gsap.utils.random(0, H() * 0.12) : H() * 0.74 + gsap.utils.random(0, H() * 0.1);
+      x = ((k + .5) / n) * W() - el.offsetWidth / 2;
+      y = top ? 36 + (k % 2) * 12 : H() - el.offsetHeight - 40 - (k % 2) * 12;
     } else {
       const a = (i / xps.length) * Math.PI * 2 + 0.3;
       x = W() / 2 + Math.cos(a) * W() * 0.41 - 80; y = H() / 2 + Math.sin(a) * H() * 0.36 - 90;
     }
     gsap.set(el, { left: 0, top: 0, x: W() / 2 - 80, y: H() / 2 - 90, rotate: 0, scale: 0.2, autoAlpha: 0 });
-    gsap.to(el, { x, y, rotate: gsap.utils.random(-16, 16), scale: 1, autoAlpha: 1, duration: reduced ? 0 : 1.3, ease: "expo.out", delay: reduced ? 0 : 1 + i * 0.05 });
+    gsap.to(el, { x, y, rotate: mobile() ? (i % 3 - 1) * 7 : gsap.utils.random(-16, 16), scale: 1, autoAlpha: 1, duration: reduced ? 0 : 1.3, ease: "expo.out", delay: reduced ? 0 : 1 + i * 0.05 });
   });
   if (!reduced) {
-    gsap.to(xps, { yPercent: (i) => -30 - (i % 4) * 25, rotate: (i) => (i % 2 ? 20 : -20), ease: "none", scrollTrigger: { trigger: "[data-explode]", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(xps, { yPercent: (i) => mobile() ? -8 : -30 - (i % 4) * 25, rotate: (i) => (i % 2 ? 1 : -1) * (mobile() ? 8 : 20), ease: "none", scrollTrigger: { trigger: "[data-explode]", start: "top top", end: "bottom top", scrub: true } });
   }
 
   /* ---------- Instagram posts ---------- */

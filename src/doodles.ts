@@ -39,6 +39,9 @@ export function initDoodles() {
   const pupils: Element[] = [];
   $$("[data-doodles]").forEach((zone, zi) => {
     const list = zone.dataset.doodles!.split(",").map((s) => s.trim()).filter((s) => DOODLES[s]);
+    // In narrow margins use the gap above each heading. Never drift across text.
+    const narrow = matchMedia("(max-width: 760px)").matches;
+    if (narrow) list.splice(2);
     const rand = rng(97 + zi * 131);
     const full = zone.hasAttribute("data-doodles-full");
     const items: HTMLElement[] = [];
@@ -53,6 +56,12 @@ export function initDoodles() {
       d.innerHTML = DOODLES[name][0];
       const s = DOODLES[name][1] * (0.8 + rand() * 0.5);
       d.style.cssText = `left:${px.toFixed(1)}%;top:${Math.min(92, py).toFixed(1)}%;width:${s.toFixed(0)}px;--r:${(rand() * 36 - 18).toFixed(0)}deg;rotate:var(--r)`;
+      if (narrow) {
+        d.style.width = Math.min(43, s * .6) + "px";
+        d.style.left = left ? "8%" : "auto";
+        d.style.right = left ? "auto" : "8%";
+        d.style.top = zone.closest(".ph, .bk") ? "89px" : "22px";
+      }
       zone.append(d);
       items.push(d);
       const p = d.querySelector(".pup");
@@ -61,9 +70,9 @@ export function initDoodles() {
     if (reduced) return;
     gsap.set(items, { scale: 0 });
     ScrollTrigger.create({ trigger: zone.parentElement!, start: "top 80%", once: true, onEnter: () => gsap.to(items, { scale: 1, duration: 0.8, ease: "back.out(2.6)", stagger: { each: 0.07, from: "random" } }) });
-    const floats = items.map((it) => gsap.to(it, { y: `+=${8 + rand() * 14}`, rotate: `+=${rand() * 14 - 7}`, duration: 2 + rand() * 2.2, repeat: -1, yoyo: true, ease: "sine.inOut", delay: rand(), paused: true }));
+    const floats = items.map((it) => gsap.to(it, { y: `+=${narrow ? 4 : 8 + rand() * 14}`, rotate: `+=${rand() * 14 - 7}`, duration: 2 + rand() * 2.2, repeat: -1, yoyo: true, ease: "sine.inOut", delay: rand(), paused: true }));
     new IntersectionObserver(([e]) => floats.forEach((f) => (e.isIntersecting ? f.play() : f.pause()))).observe(zone.parentElement!);
-    gsap.fromTo(zone, { yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: zone.parentElement!, start: "top bottom", end: "bottom top", scrub: true } });
+    if (!narrow) gsap.fromTo(zone, { yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: zone.parentElement!, start: "top bottom", end: "bottom top", scrub: true } });
   });
   if (!pupils.length || !finePointer || reduced) return;
   addEventListener("pointermove", (e) => {

@@ -1,3 +1,4 @@
+import { sampler } from "./routeMotion";
 import { gsap, ScrollTrigger, $, $$, reduced, onceVisible, mobile, lenis } from "../core";
 import { PACKAGES, wa, inr } from "../data";
 
@@ -17,14 +18,16 @@ const DAYS = [
 export default function tours() {
   /* hero: the paper diorama drifts and zooms */
   if (!reduced) {
-    gsap.fromTo("[data-th-img] img", { scale: 1.25, yPercent: -4 }, { scale: 1.05, yPercent: 6, ease: "none", scrollTrigger: { trigger: "[data-th]", start: "top top", end: "bottom top", scrub: true } });
-    gsap.from("[data-th-img]", { clipPath: "inset(30% 20% 30% 20% round 40px)", duration: 1.6, ease: "expo.inOut", delay: 0.6 });
+    gsap.matchMedia().add("(min-width: 1081px) and (aspect-ratio > 6/5)", () => {
+      gsap.fromTo("[data-th-img] img", { scale: 1.25, yPercent: -4 }, { scale: 1.05, yPercent: 6, ease: "none", scrollTrigger: { trigger: "[data-th]", start: "top top", end: "bottom top", scrub: true } });
+      gsap.from("[data-th-img]", { clipPath: "inset(30% 20% 30% 20% round 40px)", duration: 1.6, ease: "expo.inOut", delay: 0.6 });
+    });
     $$(".th__st").forEach((s, i) => gsap.to(s, { y: -14, rotate: i % 2 ? 6 : -6, duration: 2 + i * 0.4, repeat: -1, yoyo: true, ease: "sine.inOut" }));
   }
 
   tagLine();
   // the road is drawn to the day cards' final height, so wait for the fonts that set it
-  document.fonts.ready.then(() => { tripRoad(); ScrollTrigger.refresh(); });
+  document.fonts.ready.then(tripRoad);
 
   /* heli flies its path across the section */
   if (!reduced) {
@@ -230,13 +233,17 @@ function tripRoad() {
       <rect x="-10" y="18" width="5" height="3" rx="1" fill="#d9432b"/><rect x="5" y="18" width="5" height="3" rx="1" fill="#d9432b"/>
     </g></g>`;
   const path = $<SVGPathElement>("#trip-path"), car = $("[data-tcar]"), props = $("[data-props]"), puffs = $("[data-puffs]");
-  const L = path.getTotalLength();
+  const L = path.getTotalLength(), sample = sampler(d);
   const glow = $<SVGPathElement>("[data-glow]", dyn);
 
   /* roadside props, placed in the free strip either side of the road */
   type Prop = { el: SVGGElement; f: number; on: boolean };
   const list2: Prop[] = [];
-  const at = (f: number) => { const p = path.getPointAtLength(f * L), q = path.getPointAtLength(Math.min(L, f * L + 1)); const a = Math.atan2(q.y - p.y, q.x - p.x); return { x: p.x, y: p.y, nx: -Math.sin(a), ny: Math.cos(a) }; };
+  const at = (f: number) => {
+    const { x, y, angle } = sample(f);
+    const a = angle * Math.PI / 180;
+    return { x, y, nx: -Math.sin(a), ny: Math.cos(a) };
+  };
   const cardW = Math.min(400, W * 0.36), minX = cardW + 30, maxX = W - cardW - 30;
   const place = (f: number, off: number, html: string, side = 0) => {
     const q = at(f);
@@ -279,20 +286,21 @@ function tripRoad() {
   });
   const shown = days.map(() => false);
 
+  path.style.strokeDasharray = glow.style.strokeDasharray = String(L);
   let lastLen = 0, lastPuff = 0;
   const move = (p: number) => {
-    gsap.set([path, glow], { drawSVG: `0% ${p * 100}%` });
-    gsap.set(car, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: 90, start: 0, end: Math.max(0.001, p) } });
+    const { x, y, angle } = sample(p);
+    path.style.strokeDashoffset = glow.style.strokeDashoffset = String((1 - p) * L);
+    car.setAttribute("transform", `translate(${x} ${y}) rotate(${angle + 90})`);
     days.forEach((dEl, i) => { const want = p >= (i + 0.25) / DAYS.length; if (want !== shown[i]) { shown[i] = want; want ? cardTl[i].play() : cardTl[i].reverse(); } });
     list2.forEach((pr) => { const want = p >= pr.f - 0.035; if (want !== pr.on) { pr.on = want; gsap.to(pr.el, { scale: want ? 1 : 0, duration: want ? 0.6 : 0.25, ease: want ? "back.out(2.6)" : "power2.in", rotation: want ? 0 : -10 }); } });
     // exhaust puffs while the car is moving
     const len = p * L, now = performance.now();
     if (Math.abs(len - lastLen) > 2 && now - lastPuff > 70 && !reduced) {
       lastPuff = now;
-      const a = path.getPointAtLength(Math.max(0, len - 1)), b = path.getPointAtLength(len);
-      const ang = Math.atan2(b.y - a.y, b.x - a.x), back = len > lastLen ? -1 : 1;
+      const ang = angle * Math.PI / 180, back = len > lastLen ? -1 : 1;
       const c = document.createElementNS(NS, "circle");
-      c.setAttribute("cx", String(b.x + Math.cos(ang) * 26 * back)); c.setAttribute("cy", String(b.y + Math.sin(ang) * 26 * back)); c.setAttribute("r", "5");
+      c.setAttribute("cx", String(x + Math.cos(ang) * 26 * back)); c.setAttribute("cy", String(y + Math.sin(ang) * 26 * back)); c.setAttribute("r", "5");
       c.setAttribute("class", "puff"); puffs.append(c);
       gsap.to(c, { attr: { r: gsap.utils.random(12, 18) }, x: gsap.utils.random(-14, 14), y: gsap.utils.random(-14, 14), opacity: 0, duration: 0.9, ease: "power2.out", onComplete: () => c.remove() });
     }
@@ -302,5 +310,6 @@ function tripRoad() {
   if (reduced) { move(1); cardTl.forEach((t) => t.progress(1)); return; }
   ScrollTrigger.create({ trigger: trip, start: "top 60%", end: "bottom 60%", scrub: 1, onUpdate: (s) => move(Math.max(0.001, s.progress)) });
   // headlights breathe; the car bobs on the road
-  gsap.to(".tcar__beam", { opacity: 0.55, duration: 0.9, repeat: -1, yoyo: true, ease: "sine.inOut" });
+  const lights = gsap.to(".tcar__beam", { opacity: 0.55, duration: 0.9, repeat: -1, yoyo: true, ease: "sine.inOut", paused: true });
+  new IntersectionObserver(([e]) => lights.paused(!e.isIntersecting)).observe(trip);
 }
