@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -84,7 +84,17 @@ function seo(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [includes(), seo()],
+  plugins: [includes(), seo(), {
+    name: "local-payment",
+    async configureServer(server) {
+      const env = loadEnv(server.config.mode, root, "RAZORPAY_");
+      for (const name of ["RAZORPAY_KEY_ID", "RAZORPAY_KEY_SECRET"]) {
+        if (env[name]) process.env[name] = env[name];
+      }
+      const { default: payment } = await import("./api/payment.js");
+      server.middlewares.use("/api/payment", payment);
+    },
+  }],
   build: { rollupOptions: { input: pages() } },
   server: { port: 5190 },
 });

@@ -36,6 +36,7 @@ const loaders: Record<string, () => Promise<{ default: Setup }>> = {
   stories: () => import("./pages/stories"),
   about: () => import("./pages/about"),
   book: () => import("./pages/book"),
+  pay: () => import("./pages/pay"),
 };
 
 (loaders[page] || loaders.home)().then(async m => {

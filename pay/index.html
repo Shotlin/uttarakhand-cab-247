@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- @include head.html -->
+  <title>Make a Payment · Uttarakhand Cab 24/7</title>
+  <meta name="description" content="Pay a booking advance or settle your cab fare with Uttarakhand Cab 24/7. Confirm the amount with our team before paying." />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body data-page="pay">
+  <!-- @include chrome.html -->
+  <main id="main" class="pay wrap">
+    <div class="pay-intro">
+      <p class="kicker">Confirmed bookings</p>
+      <h1 class="h1" data-h1>Pay for<br />your <em>ride.</em></h1>
+      <p class="lead">Pay your advance or settle the fare. Check the amount with our team before you pay.</p>
+      <div class="pay-scene" aria-hidden="true">
+        <img src="/img/gen/st-peak.webp" alt="" />
+        <img src="/img/gen/st-innova.webp" alt="" />
+        <img src="/img/gen/st-pines.webp" alt="" />
+      </div>
+    </div>
+    <div class="pay-panel">
+      <form class="pay-ticket" novalidate>
+        <div class="pay-ticket-head">
+          <span>Uttarakhand Cab 24/7</span>
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        </div>
+        <div class="pay-ticket-body">
+          <label class="h3" for="amount">Agreed amount</label>
+          <div class="pay-input"><span aria-hidden="true">₹</span><input id="amount" aria-label="Agreed amount in rupees" aria-describedby="help error" inputmode="decimal" placeholder="0" required autocomplete="off" /></div>
+          <p id="help">Indian rupees · Minimum ₹1</p>
+          <p id="error" role="alert"></p>
+          <button class="btn" type="submit" disabled>Pay with Razorpay →</button>
+          <p class="pay-status" role="status"></p>
+          <p class="pay-methods">UPI · Cards · Netbanking</p>
+        </div>
+        <div class="pay-ticket-stub">Need help? <a href="tel:{{tel}}">Call {{phone}}</a></div>
+      </form>
+      <p class="pay-gst">Need a GST invoice? Share your company name, billing address and GSTIN with our team after payment.</p>
+    </div>
+  </main>
+  <!-- @include footer.html -->
+</body>
+</html>
