@@ -1,0 +1,68 @@
+{
+ "path": "/services/mussoorie-to-kedarnath-taxi",
+ "title": "Mussoorie to Kedarnath Taxi | Sonprayag Drop Guide 2026",
+ "description": "Mussoorie to Kedarnath taxi guide with correct Sonprayag drop, Gaurikund shuttle guidance, realistic travel time, vehicle advice and Char Dham route notes.",
+ "h1": "Mussoorie to Kedarnath Taxi",
+ "kicker": "Kedarnath Yatra Transfer",
+ "lead": "Book a private taxi from Mussoorie to <strong>Sonprayag</strong>, the practical road endpoint for Kedarnath-bound outstation cabs. From Sonprayag, pilgrims use the local shuttle for the final road section to Gaurikund before starting the trek.",
+ "intro": "<p>Approx. distance</p>\n",
+ "sections": [
+  {
+   "kicker": "",
+   "heading": "Where the Taxi Actually Stops",
+   "html": "<p><strong>Do not plan for a direct private-cab drop at Gaurikund.</strong> The correct outstation-cab endpoint is Sonprayag. The Sonprayag–Gaurikund section operates under local transport controls.</p>\n<p>Share your exact hotel location before departure if you are staying in Guptkashi, Phata, Sitapur or Sonprayag. This prevents unnecessary backtracking late in the day and helps the driver sequence the final stop properly.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Realistic Route and Timing",
+   "html": "<p>The normal road sequence is Mussoorie → Dehradun → Rishikesh → Devprayag → Srinagar → Rudraprayag → Agastyamuni → Guptkashi → Sonprayag. Mussoorie descent traffic, Rishikesh congestion, road works and peak Yatra volume can all affect the final arrival time, so 9–11 hours is a more practical planning window than a rigid ETA.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Vehicle and Luggage Suitability",
+   "html": "<h3>Sedan</h3>\n<p>Suitable for a small group with compact luggage in normal conditions. Boot capacity becomes the main limitation when every traveller carries a full suitcase plus trek bag.</p>\n<h3>Ertiga / Innova Crysta</h3>\n<p>Better for families, senior citizens, larger groups and heavier luggage. The extra cabin space matters on a full-day mountain transfer.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Seasonal Operating Notes",
+   "html": "<ul>\n<li><strong>May–June:</strong> peak Yatra traffic; start early and keep buffer for Rishikesh and Sonprayag congestion.</li>\n<li><strong>Monsoon:</strong> road status matters more than a promised fixed ETA because temporary closures and road repair can alter the schedule.</li>\n<li><strong>September–October:</strong> generally more comfortable weather, but festival and weekend traffic can still affect timings.</li>\n</ul>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Mussoorie to Kedarnath FAQs",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "Can a private taxi go directly from Mussoorie to Gaurikund?",
+   "Private outstation taxis normally finish the road transfer at Sonprayag. From Sonprayag, passengers use the locally operated shuttle system for the final road section to Gaurikund, where the Kedarnath trek begins."
+  ],
+  [
+   "How long does Mussoorie to Sonprayag take?",
+   "Plan roughly 9 to 11 hours depending on Mussoorie traffic, Rishikesh congestion, road works, weather and Char Dham traffic. An early departure is strongly recommended."
+  ],
+  [
+   "Should I trek Kedarnath on the same day as the Mussoorie drive?",
+   "For most travellers, especially families and senior citizens, the better plan is to travel to Sonprayag or Guptkashi, rest overnight, and begin the Kedarnath movement early the next morning."
+  ],
+  [
+   "Where does a Mussoorie to Kedarnath taxi actually drop passengers?",
+   "A private taxi from Mussoorie for Kedarnath normally drops passengers at Sonprayag. The final road section from Sonprayag to Gaurikund is handled by the local shuttle system. The Mussoorie to Sonprayag drive generally requires about 9 to 11 hours depending on traffic and Yatra conditions. Private taxi endpoint: Sonprayag. Final road section: Local shuttle to Gaurikund. Driving time: Approx. 9–11 hours. Source: Uttarakhand Cab 24/7 — Kedarnath route operations 2026."
+  ]
+ ],
+ "schemaTypes": [
+  "FAQPage",
+  "BreadcrumbList",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?title=Uttarakhand%20Cab%2024%2F7&description=Reliable%20Taxi%20Service%20Across%20Uttarakhand&type=homepage"
+}

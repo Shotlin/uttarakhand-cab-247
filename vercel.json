@@ -5,32 +5,477 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/img/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ]
     },
     {
       "source": "/media/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ]
     },
     {
       "source": "/(favicon-32x32.png|apple-touch-icon.png|site.webmanifest)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), accelerometer=(self), gyroscope=(self)" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), accelerometer=(self), gyroscope=(self)"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/services/jolly-grant-airport-to-rishikesh-taxi",
+      "destination": "/dehradun-airport-taxi",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/jolly-grant-airport-to-haridwar-taxi",
+      "destination": "/dehradun-airport-taxi",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/jolly-grant-airport-to-kedarnath-taxi",
+      "destination": "/kedarnath",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/jolly-grant-airport-to-dehradun-city-taxi",
+      "destination": "/dehradun-airport-taxi",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/kedarnath-taxi-service",
+      "destination": "/kedarnath",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/delhi-to-mussoorie-taxi",
+      "destination": "/taxi/delhi-to-mussoorie",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/delhi-to-rishikesh-taxi",
+      "destination": "/taxi/delhi-to-rishikesh",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/delhi-to-haridwar-taxi",
+      "destination": "/taxi/delhi-to-haridwar",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/delhi-to-nainital-taxi",
+      "destination": "/taxi/delhi-to-nainital",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/delhi-to-kedarnath-taxi-service",
+      "destination": "/taxi/delhi-to-kedarnath",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/mussoorie-taxi-service",
+      "destination": "/mussoorie",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/dehradun-to-mussoorie-taxi",
+      "destination": "/mussoorie",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/kedarnath-chardham-yatra",
+      "destination": "/char-dham",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/nainital-taxi-service",
+      "destination": "/nainital",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/haridwar-to-mussoorie-taxi",
+      "destination": "/taxi/haridwar-to-mussoorie",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/haridwar-to-rishikesh-taxi",
+      "destination": "/taxi/haridwar-to-rishikesh",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/haridwar-to-nainital-taxi",
+      "destination": "/taxi/haridwar-to-nainital",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/haridwar-to-badrinath-taxi",
+      "destination": "/taxi/haridwar-to-badrinath",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/rishikesh-to-mussoorie-taxi",
+      "destination": "/taxi/rishikesh-to-mussoorie",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/rishikesh-to-haridwar-taxi",
+      "destination": "/taxi/rishikesh-to-haridwar",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/rishikesh-to-badrinath-taxi",
+      "destination": "/taxi/rishikesh-to-badrinath",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/rishikesh-to-nainital-taxi",
+      "destination": "/taxi/rishikesh-to-nainital",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/dehradun-to-chopta-taxi",
+      "destination": "/taxi/dehradun-to-chopta",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/rishikesh-to-chopta-taxi",
+      "destination": "/taxi/rishikesh-to-chopta",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/dehradun-to-auli-taxi",
+      "destination": "/taxi/dehradun-to-auli",
+      "statusCode": 308
+    },
+    {
+      "source": "/taxi/dehradun-to-mussoorie",
+      "destination": "/mussoorie",
+      "statusCode": 308
+    },
+    {
+      "source": "/taxi/dehradun-to-kedarnath",
+      "destination": "/kedarnath",
+      "statusCode": 308
+    },
+    {
+      "source": "/taxi/dehradun-to-badrinath",
+      "destination": "/badrinath",
+      "statusCode": 308
+    },
+    {
+      "source": "/rates",
+      "destination": "/taxi-rates",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/rishikesh-taxi-service",
+      "destination": "/dehradun-to-rishikesh",
+      "statusCode": 308
+    },
+    {
+      "source": "/make-payment",
+      "destination": "/pay",
+      "statusCode": 308
+    },
+    {
+      "source": "/gangotri",
+      "destination": "/char-dham-route-guide#trek-information",
+      "permanent": true
+    },
+    {
+      "source": "/yamunotri",
+      "destination": "/char-dham-route-guide#trek-information",
+      "permanent": true
+    },
+    {
+      "source": "/dehradun-to-mussoorie",
+      "destination": "/mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/taxi/dehradun-to-rishikesh",
+      "destination": "/dehradun-to-rishikesh",
+      "permanent": true
+    },
+    {
+      "source": "/taxi/dehradun-to-haridwar",
+      "destination": "/dehradun-to-haridwar",
+      "permanent": true
+    },
+    {
+      "source": "/haridwar-mussoorie",
+      "destination": "/taxi/haridwar-to-mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/haridwar-delhi",
+      "destination": "/haridwar#distances-fares",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://uttarakhand.cab/:path*",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "uttarakhandcab.in"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://uttarakhand.cab/:path*",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.uttarakhandcab.in"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://uttarakhand.cab/:path*",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.uttarakhand.cab"
+        }
+      ]
+    },
+    {
+      "source": "/blog/delhi-to-dehradun-taxi-route-toll-guide",
+      "destination": "/delhi-to-dehradun",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/taxi",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/mussoorie.html",
+      "destination": "/mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/rishikesh.html",
+      "destination": "/rishikesh",
+      "permanent": true
+    },
+    {
+      "source": "/haridwar.html",
+      "destination": "/haridwar",
+      "permanent": true
+    },
+    {
+      "source": "/nainital.html",
+      "destination": "/nainital",
+      "permanent": true
+    },
+    {
+      "source": "/kedarnath.html",
+      "destination": "/kedarnath",
+      "permanent": true
+    },
+    {
+      "source": "/badrinath.html",
+      "destination": "/badrinath",
+      "permanent": true
+    },
+    {
+      "source": "/char-dham.html",
+      "destination": "/char-dham",
+      "permanent": true
+    },
+    {
+      "source": "/taxi-rates.html",
+      "destination": "/taxi-rates",
+      "permanent": true
+    },
+    {
+      "source": "/tour-packages.html",
+      "destination": "/tour-packages",
+      "permanent": true
+    },
+    {
+      "source": "/gallery.html",
+      "destination": "/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service.html",
+      "destination": "/terms-of-service",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/cancellation-policy.html",
+      "destination": "/cancellation-policy",
+      "permanent": true
+    },
+    {
+      "source": "/destinations.html",
+      "destination": "/destinations",
+      "permanent": true
+    },
+    {
+      "source": "/jim-corbett.html",
+      "destination": "/jim-corbett",
+      "permanent": true
+    },
+    {
+      "source": "/valley-of-flowers.html",
+      "destination": "/valley-of-flowers",
+      "permanent": true
+    },
+    {
+      "source": "/dehradun-airport-taxi.html",
+      "destination": "/dehradun-airport-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/delhi-to-dehradun.html",
+      "destination": "/delhi-to-dehradun",
+      "permanent": true
+    },
+    {
+      "source": "/:slug.html",
+      "destination": "/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/uttarakhand-taxi-service",
+      "destination": "/destinations",
+      "permanent": true
+    },
+    {
+      "source": "/uttarakhand-taxi-service/nainital-taxi-service",
+      "destination": "/nainital",
+      "permanent": true
+    },
+    {
+      "source": "/uttarakhand-taxi-service/mussoorie-taxi-service",
+      "destination": "/mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/uttarakhand-taxi-service/delhi-airport-taxi",
+      "destination": "/dehradun-airport-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/services/jolly-grant-airport-taxi-service",
+      "destination": "/dehradun-airport-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/services/badrinath-taxi-service",
+      "destination": "/badrinath",
+      "permanent": true
+    },
+    {
+      "source": "/services/dehradun-to-delhi-taxi-service",
+      "destination": "/delhi-to-dehradun",
+      "permanent": true
+    },
+    {
+      "source": "/uttarakhand-taxi-service/jim-corbett-taxi-service",
+      "destination": "/jim-corbett",
+      "permanent": true
+    },
+    {
+      "source": "/uttarakhand-taxi-service/:slug*",
+      "destination": "/destinations",
+      "permanent": true
+    },
+    {
+      "source": "/why-choose-us",
+      "destination": "/why-trust-us",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/index.md"
     }
   ]
 }

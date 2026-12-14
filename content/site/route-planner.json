@@ -1,0 +1,31 @@
+{
+ "path": "/route-planner",
+ "title": "Route Planner | Fare & Distance | Uttarakhand Cab 24/7",
+ "description": "Plan your trip instantly — pick your route and vehicle to see fare, distance, travel time, places to stop, and the best season to travel.",
+ "h1": "Plan Your Uttarakhand Trip",
+ "kicker": "Instant Trip Planner",
+ "lead": "Pick your route and vehicle. See fare, distance, travel time, places to stop, and the best season to go — instantly, no calling required.",
+ "intro": "<h3>1. Pick your route</h3>\n<p>Choose your pickup city and destination from over 60 routes across Uttarakhand — from Delhi/NCR gateways to hill stations and Char Dham.</p>\n<h3>2. See distance &amp; time</h3>\n<p>Get real drive distance, travel time, route highlights, and the best season to travel — based on actual road conditions, not straight-line estimates.</p>\n<h3>3. Compare fares</h3>\n<p>See our fixed sedan, SUV, and tempo traveller rates side by side, then book directly on WhatsApp — no meter, no hidden charges.</p>\n",
+ "sections": [
+  {
+   "kicker": "",
+   "heading": "Popular Routes & Fixed Fares",
+   "html": "<table>\n<thead>\n<tr>\n<th>Route</th>\n<th>Distance</th>\n<th>Travel Time</th>\n<th>Sedan</th>\n<th>SUV</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><a href=\"/taxi/delhi-to-mussoorie\">Delhi → Mussoorie</a></td>\n<td>300 km</td>\n<td>5.5 – 7 hours</td>\n<td>₹6,500</td>\n<td>₹7,500</td>\n</tr>\n<tr>\n<td><a href=\"/taxi/delhi-to-rishikesh\">Delhi → Rishikesh</a></td>\n<td>245 km</td>\n<td>5 – 6 hours</td>\n<td>₹4,000</td>\n<td>₹5,000</td>\n</tr>\n<tr>\n<td><a href=\"/taxi/delhi-to-haridwar\">Delhi → Haridwar</a></td>\n<td>220 km</td>\n<td>4 – 5 hours</td>\n<td>₹4,000</td>\n<td>₹5,000</td>\n</tr>\n<tr>\n<td><a href=\"/taxi/delhi-to-nainital\">Delhi → Nainital</a></td>\n<td>310 km</td>\n<td>7 – 8 hours</td>\n<td>₹6,500</td>\n<td>₹7,500</td>\n</tr>\n<tr>\n<td><a href=\"/taxi/dehradun-to-mussoorie\">Dehradun → Mussoorie</a></td>\n<td>35 km</td>\n<td>1 – 1.5 hours</td>\n<td>₹2,000</td>\n<td>₹3,000</td>\n</tr>\n<tr>\n<td><a href=\"/taxi/noida-to-dehradun\">Noida → Dehradun</a></td>\n<td>270 km</td>\n<td>5.5 – 6.5 hours</td>\n<td>₹4,000</td>\n<td>₹5,000</td>\n</tr>\n<tr>\n<td><a href=\"/taxi/gurugram-to-haridwar\">Gurugram → Haridwar</a></td>\n<td>265 km</td>\n<td>5.5 – 6.5 hours</td>\n<td>₹4,500</td>\n<td>₹5,500</td>\n</tr>\n<tr>\n<td><a href=\"/taxi/ghaziabad-to-rishikesh\">Ghaziabad → Rishikesh</a></td>\n<td>240 km</td>\n<td>5 – 6 hours</td>\n<td>₹4,000</td>\n<td>₹5,000</td>\n</tr>\n</tbody></table>\n<p>Don&#39;t see your route above? Use the interactive planner below to check any of our 60+ routes, or search all routes on our <a href=\"/taxi\">taxi routes hub</a>.</p>\n<p>Pickup City</p>\n<p>Select pickup cityDehradunDelhiFaridabadGhaziabadGurugramHaridwarJim Corbett National ParkJolly Grant AirportKathgodamMussoorieNoidaRishikesh</p>\n<p>Destination</p>\n<p>Choose pickup first</p>\n<p>Vehicle</p>\n<p>SedanSUVTempo Traveller</p>\n<p>Select a pickup city and destination above to see fares, route stops, and travel details instantly.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Route Planner FAQs",
+   "html": "<p>How accurate are the fares shown in the route planner?</p>\n<p>The fares are our actual fixed, all-inclusive one-way prices — the same rate you’d get on a call or WhatsApp booking. They already include driver allowance and tolls, so there’s no meter running and no surprise add-ons at drop-off.</p>\n<p>Can I plan a round trip or a multi-day rental?</p>\n<p>Which vehicle should I choose for hill routes?</p>\n<p>Does the planner cover Char Dham and pilgrimage routes?</p>\n<p>Trip Assistant <a href=\"tel:+919258912169\">Call</a> <a href=\"https://wa.me/919258912169?text=Hi%2C%20I%20need%20a%20fixed-fare%20taxi%20quote%20from%20Uttarakhand%20Cab%2024%2F7.\">WhatsApp</a></p>\n",
+   "faq": false
+  }
+ ],
+ "faqs": [],
+ "schemaTypes": [
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=standard&title=Plan%20Your%20Uttarakhand%20Route&description=Custom%20route%20planning%20for%20Yatra%20and%20hill%20station%20trips&type=tool&location=Uttarakhand.cab"
+}

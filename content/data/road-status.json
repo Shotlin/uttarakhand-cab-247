@@ -1,0 +1,79 @@
+[
+  {
+    "key": "dehradun-kedarnath",
+    "routeName": "Dehradun → Kedarnath (via Rudraprayag)",
+    "from": "Dehradun",
+    "to": "Kedarnath (Gaurikund/Sonprayag road head)",
+    "status": "clear",
+    "note": "No current status has been verified for this route. Check official alerts and reconfirm local conditions before travel.",
+    "lastChecked": "2026-07-28",
+    "videoUrl": null,
+    "photoUrl": null
+  },
+  {
+    "key": "dehradun-badrinath",
+    "routeName": "Dehradun → Badrinath (via Joshimath)",
+    "from": "Dehradun",
+    "to": "Badrinath",
+    "status": "clear",
+    "note": "No current status has been verified for this route. Check official alerts and reconfirm local conditions before travel.",
+    "lastChecked": "2026-07-28",
+    "videoUrl": null,
+    "photoUrl": null
+  },
+  {
+    "key": "rishikesh-kedarnath",
+    "routeName": "Rishikesh → Kedarnath (via Rudraprayag)",
+    "from": "Rishikesh",
+    "to": "Kedarnath (Gaurikund/Sonprayag road head)",
+    "status": "clear",
+    "note": "No current status has been verified for this route. Check official alerts and reconfirm local conditions before travel.",
+    "lastChecked": "2026-07-28",
+    "videoUrl": null,
+    "photoUrl": null
+  },
+  {
+    "key": "dehradun-govindghat",
+    "routeName": "Dehradun → Govindghat (Valley of Flowers / Hemkund)",
+    "from": "Dehradun",
+    "to": "Govindghat",
+    "status": "clear",
+    "note": "No current status has been verified for this route. Check official alerts and reconfirm local conditions before travel.",
+    "lastChecked": "2026-07-28",
+    "videoUrl": null,
+    "photoUrl": null
+  },
+  {
+    "key": "dehradun-mussoorie",
+    "routeName": "Dehradun → Mussoorie",
+    "from": "Dehradun",
+    "to": "Mussoorie",
+    "status": "clear",
+    "note": "No current status has been verified for this route. Check official alerts and reconfirm local conditions before travel.",
+    "lastChecked": "2026-08-11",
+    "videoUrl": null,
+    "photoUrl": null
+  },
+  {
+    "key": "dehradun-nainital",
+    "routeName": "Dehradun → Nainital",
+    "from": "Dehradun",
+    "to": "Nainital",
+    "status": "clear",
+    "note": "No current status has been verified for this route. Check official alerts and reconfirm local conditions before travel.",
+    "lastChecked": "2026-07-28",
+    "videoUrl": null,
+    "photoUrl": null
+  },
+  {
+    "key": "delhi-dehradun",
+    "routeName": "Delhi → Dehradun",
+    "from": "Delhi",
+    "to": "Dehradun",
+    "status": "clear",
+    "note": "No current status has been verified for this route. Check official alerts and reconfirm local conditions before travel.",
+    "lastChecked": "2026-07-28",
+    "videoUrl": null,
+    "photoUrl": null
+  }
+]

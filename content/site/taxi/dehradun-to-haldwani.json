@@ -1,0 +1,80 @@
+{
+ "path": "/taxi/dehradun-to-haldwani",
+ "title": "Dehradun to Haldwani Taxi | Fixed Fare 2026",
+ "description": "Book a fixed-fare taxi from Dehradun to Haldwani (230 km, 5.5 – 6 hours). Fares ₹4,500 – ₹10,200. Doorstep pickup, verified hill drivers, 24/7.",
+ "h1": "Dehradun to Haldwani Taxi",
+ "kicker": "Fixed-Fare Outstation Taxi",
+ "lead": "230 km · 5.5 – 6 hours · fares ₹4,500 – ₹10,200. Doorstep pickup in Dehradun, verified hill-route drivers, and a fixed all-inclusive fare with no hidden charges.",
+ "intro": "",
+ "sections": [
+  {
+   "kicker": "Quick Answer",
+   "heading": "How much is a taxi from Dehradun to Haldwani?",
+   "html": "<p>A taxi from Dehradun to Haldwani costs ₹4,500 – ₹10,200 with Uttarakhand Cab 24/7. The route covers 230 km in about 5.5 – 6 hours. The recommended vehicle is the Sedan, and the best time to travel is Year-round; October to March avoids both summer heat and monsoon delays. Fares are fixed and all-inclusive with no hidden charges.</p>\n<p>Uttarakhand Cab 24/7 — Updated 2026</p>\n<p>Route Summary</p>\n<h3>DehradunHaldwani</h3>\n<p>One-way fare shown below. Open the Taxi Rate Checker for this route or the reverse direction.</p>\n<dl class=\"kv\"><div><dt>Distance</dt><dd>230 km</dd></div><div><dt>Travel Time</dt><dd>5.5 – 6 hours</dd></div><div><dt>Taxi Fare</dt><dd>₹4,500 – ₹10,200</dd></div><div><dt>Best Time</dt><dd>Year-round; October to March avoids both summer heat and monsoon delays</dd></div><div><dt>Ideal Mode</dt><dd>Sedan (4 Passengers)</dd></div></dl>\n<p>Fixed Fare, Both Directions</p>\n<p>Fuel &amp; Tolls Included • Parking Extra at Actuals</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Route Highlights",
+   "html": "<p>Haridwar bypass crossing</p>\n<p>Rudrapur industrial town</p>\n<p>Kumaon region entry point</p>\n<p>Kathgodam railhead — gateway to Nainital</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Local Tips From Our Drivers",
+   "html": "<p>This is a short hill-to-hill hop, so the main variable is same-day traffic rather than distance — weekend afternoons into hill towns can back up well beyond the drive-time estimate.</p>\n<p>An early start (well before 9 AM) is the single biggest time-saver on this route, especially on weekends and holiday weeks.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Pickup Information",
+   "html": "<p>Doorstep pickup from anywhere in Dehradun city, ISBT, Railway Station, or Jolly Grant Airport. This route crosses from the Garhwal to the Kumaon region via Haridwar and Rudrapur, making Haldwani the practical gateway if you’re continuing on to Nainital or Kathgodam.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Fare Breakdown: Dehradun to Haldwani",
+   "html": "<table>\n<thead>\n<tr>\n<th>Vehicle Class</th>\n<th>One-Way Fare</th>\n<th>Best For</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Sedan (Dzire / Aura)</td>\n<td>₹4,500</td>\n<td>Couples &amp; small families (2–3 pax)</td>\n</tr>\n<tr>\n<td>SUV (Ertiga)</td>\n<td>₹5,500</td>\n<td>Families &amp; hill comfort (5–6 pax)</td>\n</tr>\n<tr>\n<td>Innova Crysta</td>\n<td>₹7,000</td>\n<td>Extra comfort &amp; luggage (5–6 pax)</td>\n</tr>\n<tr>\n<td>Tempo Traveller</td>\n<td>₹10,200</td>\n<td>Groups &amp; large families (10+ pax)</td>\n</tr>\n</tbody></table>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Dehradun to Haldwani FAQs",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "What is the taxi fare from Dehradun to Haldwani?",
+   "Published one-way taxi fares from Dehradun to Haldwani: Sedan ₹4,500; SUV ₹5,500; Innova Crysta ₹7,000; Tempo Traveller ₹10,200. Please confirm vehicle availability and final fare for your travel date."
+  ],
+  [
+   "How long does Dehradun to Haldwani take?",
+   "About 5.5 to 6 hours for 230 km via Haridwar and Rudrapur, crossing from the Garhwal into the Kumaon region."
+  ],
+  [
+   "Can this route continue on to Nainital?",
+   "Yes — Haldwani and neighbouring Kathgodam are the standard gateway to Nainital. Ask about a combined Dehradun–Haldwani–Nainital itinerary for a better combined rate."
+  ],
+  [
+   "Is this route different from going via Delhi?",
+   "Yes, this is a direct Garhwal-to-Kumaon crossing that avoids Delhi/NCR entirely, generally faster than routing through the capital."
+  ],
+  [
+   "How much is a taxi from Dehradun to Haldwani?",
+   "A taxi from Dehradun to Haldwani costs ₹4,500 – ₹10,200 with Uttarakhand Cab 24/7. The route covers 230 km in about 5.5 – 6 hours. The recommended vehicle is the Sedan, and the best time to travel is Year-round; October to March avoids both summer heat and monsoon delays. Fares are fixed and all-inclusive with no hidden charges. Distance: 230 km. Travel time: 5.5 – 6 hours. Sedan fare: ₹4,500. SUV fare: ₹5,500. Innova Crysta fare: ₹7,000. Tempo Traveller fare: ₹10,200. Recommended vehicle: Sedan. Best time to travel: Year-round; October to March avoids both summer heat and monsoon delays. Source: Uttarakhand Cab 24/7 — Updated 2026."
+  ]
+ ],
+ "schemaTypes": [
+  "TaxiService",
+  "BreadcrumbList",
+  "FAQPage",
+  "WebPage",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=twoup&title=Dehradun%20to%20Haldwani%20Taxi&description=230%20km%20%C2%B7%205.5%20%E2%80%93%206%20hours%20%C2%B7%20Fixed%20fare%2C%20no%20meter&type=route&location=Dehradun%20to%20Haldwani&img=hero&price=%E2%82%B94%2C500%20%E2%80%93%20%E2%82%B910%2C200"
+}

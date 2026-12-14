@@ -1,0 +1,80 @@
+{
+ "path": "/taxi/dehradun-to-meerut",
+ "title": "Dehradun to Meerut Taxi | Fixed Fare 2026",
+ "description": "Book a fixed-fare taxi from Dehradun to Meerut (180 km, 4 – 4.5 hours). Fares ₹3,800 – ₹7,500. Doorstep pickup, verified hill drivers, 24/7.",
+ "h1": "Dehradun to Meerut Taxi",
+ "kicker": "Fixed-Fare Outstation Taxi",
+ "lead": "180 km · 4 – 4.5 hours · fares ₹3,800 – ₹7,500. Doorstep pickup in Dehradun, verified hill-route drivers, and a fixed all-inclusive fare with no hidden charges.",
+ "intro": "",
+ "sections": [
+  {
+   "kicker": "Quick Answer",
+   "heading": "How much is a taxi from Dehradun to Meerut?",
+   "html": "<p>A taxi from Dehradun to Meerut costs ₹3,800 – ₹7,500 with Uttarakhand Cab 24/7. The route covers 180 km in about 4 – 4.5 hours. The recommended vehicle is the Sedan, and the best time to travel is Year-round plains route; October to March is most comfortable for a long drive. Fares are fixed and all-inclusive with no hidden charges.</p>\n<p>Uttarakhand Cab 24/7 — Updated 2026</p>\n<p>Route Summary</p>\n<h3>DehradunMeerut</h3>\n<p>One-way fare shown below. Open the Taxi Rate Checker for this route or the reverse direction.</p>\n<dl class=\"kv\"><div><dt>Distance</dt><dd>180 km</dd></div><div><dt>Travel Time</dt><dd>4 – 4.5 hours</dd></div><div><dt>Taxi Fare</dt><dd>₹3,800 – ₹7,500</dd></div><div><dt>Best Time</dt><dd>Year-round plains route; October to March is most comfortable for a long drive</dd></div><div><dt>Ideal Mode</dt><dd>Sedan (4 Passengers)</dd></div></dl>\n<p>Fixed Fare, Both Directions</p>\n<p>Fuel &amp; Tolls Included • Parking Extra at Actuals</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Route Highlights",
+   "html": "<p>Saharanpur crossing</p>\n<p>Muzaffarnagar highway stretch</p>\n<p>Sardhana — historic church town en route</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "Meerut Cantonment area",
+   "heading": "Local Tips From Our Drivers",
+   "html": "<p>This corridor is standard national-highway driving — well-lit, well-serviced with fuel and food stops, and not prone to the landslide risk of the hill routes.</p>\n<p>The main seasonal factor here is winter fog (roughly late November to January) on the plains stretch, which can cut visibility sharply in early morning hours — we build in extra time for late-autumn/winter departures rather than monsoon ones.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Pickup Information",
+   "html": "<p>Doorstep pickup from anywhere in Dehradun city, ISBT, Railway Station, or Jolly Grant Airport. The route runs via Saharanpur and Muzaffarnagar on NH334, a well-maintained plains highway for the full stretch.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Fare Breakdown: Dehradun to Meerut",
+   "html": "<table>\n<thead>\n<tr>\n<th>Vehicle Class</th>\n<th>One-Way Fare</th>\n<th>Best For</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Sedan (Dzire / Aura)</td>\n<td>₹3,800</td>\n<td>Couples &amp; small families (2–3 pax)</td>\n</tr>\n<tr>\n<td>SUV (Ertiga)</td>\n<td>₹4,900</td>\n<td>Families &amp; hill comfort (5–6 pax)</td>\n</tr>\n<tr>\n<td>Innova Crysta</td>\n<td>₹6,000</td>\n<td>Extra comfort &amp; luggage (5–6 pax)</td>\n</tr>\n<tr>\n<td>Tempo Traveller</td>\n<td>₹7,500</td>\n<td>Groups &amp; large families (10+ pax)</td>\n</tr>\n</tbody></table>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Dehradun to Meerut FAQs",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "What is the taxi fare from Dehradun to Meerut?",
+   "Published one-way taxi fares from Dehradun to Meerut: Sedan ₹3,800; SUV ₹4,900; Innova Crysta ₹6,000; Tempo Traveller ₹7,500. Please confirm vehicle availability and final fare for your travel date."
+  ],
+  [
+   "How long does Dehradun to Meerut take?",
+   "About 4 to 4.5 hours for 180 km via Saharanpur and Muzaffarnagar on NH334."
+  ],
+  [
+   "Is a rest stop included on this route?",
+   "Yes, drivers typically stop once near Muzaffarnagar for a 15–20 minute break — let us know if you’d prefer a different stop point."
+  ],
+  [
+   "Can I book a one-way drop without a return?",
+   "Yes, one-way drops are available and priced the same as the fare shown — no round-trip requirement."
+  ],
+  [
+   "How much is a taxi from Dehradun to Meerut?",
+   "A taxi from Dehradun to Meerut costs ₹3,800 – ₹7,500 with Uttarakhand Cab 24/7. The route covers 180 km in about 4 – 4.5 hours. The recommended vehicle is the Sedan, and the best time to travel is Year-round plains route; October to March is most comfortable for a long drive. Fares are fixed and all-inclusive with no hidden charges. Distance: 180 km. Travel time: 4 – 4.5 hours. Sedan fare: ₹3,800. SUV fare: ₹4,900. Innova Crysta fare: ₹6,000. Tempo Traveller fare: ₹7,500. Recommended vehicle: Sedan. Best time to travel: Year-round plains route; October to March is most comfortable for a long drive. Source: Uttarakhand Cab 24/7 — Updated 2026."
+  ]
+ ],
+ "schemaTypes": [
+  "TaxiService",
+  "BreadcrumbList",
+  "FAQPage",
+  "WebPage",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=twoup&title=Dehradun%20to%20Meerut%20Taxi&description=180%20km%20%C2%B7%204%20%E2%80%93%204.5%20hours%20%C2%B7%20Fixed%20fare%2C%20no%20meter&type=route&location=Dehradun%20to%20Meerut&img=hero&price=%E2%82%B93%2C800%20%E2%80%93%20%E2%82%B97%2C500"
+}

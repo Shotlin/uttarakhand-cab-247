@@ -1,0 +1,66 @@
+{
+ "path": "/contact",
+ "title": "Contact Us | Uttarakhand Cab 24/7 | Taxi Booking",
+ "description": "Get in touch with Uttarakhand Cab 24/7. Call or WhatsApp us at +91 92589 12169 for instant taxi bookings, custom tour quotes, and travel assistance in Dehradun.",
+ "h1": "Get In Touch",
+ "kicker": "We Are Here To Help",
+ "lead": "Have a question about a route, need a custom itinerary, or want to book a taxi right now? Our local support team is available 24/7 to assist you.",
+ "intro": "",
+ "sections": [
+  {
+   "kicker": "Quick Answer",
+   "heading": "How do I contact Uttarakhand Cab 24/7 to book a taxi?",
+   "html": "<p>You can book a taxi with Uttarakhand Cab 24/7 via WhatsApp at +91 92589 12169. Send your route, date, and number of passengers — we will check availability and share your fare and booking details. You can also call directly, fill the quote form on the homepage, or email <a href=\"mailto:official.uttarakhandcab@gmail.com\">official.uttarakhandcab@gmail.com</a>. The team is available 24/7 including early-morning airport pickups.</p>\n<p>WhatsApp / Phone+91 92589 12169</p>\n<p><a href=\"mailto:Emailofficial.uttarakhandcab@gmail.com\">Emailofficial.uttarakhandcab@gmail.com</a></p>\n<p>Response TimeSubject to availability</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Contact Information",
+   "html": "<p>For the fastest response, we highly recommend calling us directly or sending a message on WhatsApp. We provide instant, fixed quotes for all routes across Uttarakhand.</p>\n<h3>Main Booking &amp; Enquiry</h3>\n<p>Speak directly with our booking desk.</p>\n<p>Alternate Contact</p>\n<h3>WhatsApp Fast Quote</h3>\n<p>Send your itinerary for an instant price.</p>\n<h3>Email Support</h3>\n<p>For corporate ties or detailed itineraries.</p>\n<h3>Base Location</h3>\n<p>Dehradun, Uttarakhand, India</p>\n<p>Operating Hours: 24 Hours / 7 Days a Week</p>\n<p>Business Details</p>\n<h3>Uttarakhand Cab 24/7</h3>\n<p>GSTIN · 05DDPPP7753E1Z4</p>\n<p>Jurisdiction · Uttarakhand</p>\n<p>GST invoice available for eligible bookings.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Send an Inquiry",
+   "html": "<p>Prefer not to call? Fill out the details below and our team will get back to you with a transparent, fixed-price quote.</p>\n<p>Full Name</p>\n<p>Phone / WhatsApp Number</p>\n<p>Travel Date</p>\n<p>Route / Destinations Needed</p>\n<p>Additional Details (Optional)</p>\n<p>Send via WhatsApp</p>\n<p>This opens WhatsApp with your details pre-filled — just hit send on your end to reach our dispatch team.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Booking FAQs",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "How fast do you reply to quotes?",
+   "Send your pickup, destination, dates, passenger count and luggage on WhatsApp or call us. We check availability and share your written fare before requesting the booking advance. Response time depends on availability."
+  ],
+  [
+   "Can I book a taxi for late night or early morning?",
+   "Yes! We provide round-the-clock service. Whether you have a 3:00 AM flight from Jolly Grant Airport or need a late-night pickup, our drivers will be there. We recommend booking at least 4 hours in advance for odd hours."
+  ],
+  [
+   "Do I need to pay an advance to confirm my booking?",
+   "Yes, we require a small token advance payment to lock in your vehicle and driver for your specific dates. The remaining balance is paid directly to your driver during the trip."
+  ],
+  [
+   "Do you provide GST invoices for taxi bookings?",
+   "Yes. Uttarakhand Cab 24/7 is GST registered under GSTIN 05DDPPP7753E1Z4. GST invoices are available for eligible bookings. For a business invoice, share your company name, billing address and GSTIN with our booking team at the time of booking or after payment. Input Tax Credit eligibility depends on the booking category and applicable GST rules."
+  ],
+  [
+   "How do I contact Uttarakhand Cab 24/7 to book a taxi?",
+   "You can book a taxi with Uttarakhand Cab 24/7 via WhatsApp at +91 92589 12169. Send your route, date, and number of passengers — we will check availability and share your fare and booking details. You can also call directly, fill the quote form on the homepage, or email official.uttarakhandcab@gmail.com. The team is available 24/7 including early-morning airport pickups. WhatsApp / Phone: +91 92589 12169. Email: official.uttarakhandcab@gmail.com. Response Time: Subject to availability. Source: Uttarakhand Cab 24/7 Contact Page."
+  ]
+ ],
+ "schemaTypes": [
+  "ContactPage",
+  "FAQPage",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=standard&title=Book%20Your%20Safar%20Today&description=WhatsApp%20%2B91%2092589%2012169%2C%20confirmed%20in%2015%20minutes&type=contact&location=Dehradun%2C%20Uttarakhand"
+}

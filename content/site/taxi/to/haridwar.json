@@ -1,0 +1,74 @@
+{
+ "path": "/taxi/to/haridwar",
+ "title": "Taxi to Haridwar | Compare Fares & Routes",
+ "description": "Every way to reach Haridwar by taxi. Compare fixed fares, distances and travel times from Delhi NCR and the Uttarakhand gateway hubs. Book a verified hill driver 24/7.",
+ "h1": "Taxi to Haridwar",
+ "kicker": "",
+ "lead": "All the ways to reach Haridwar by taxi, with transparent fares from Delhi NCR and the Uttarakhand gateway cities.",
+ "intro": "",
+ "sections": [
+  {
+   "kicker": "Quick Answer",
+   "heading": "How do I reach Haridwar by taxi, and how much does it cost?",
+   "html": "<p>Haridwar can be reached by fixed-fare taxi from Delhi NCR and the Uttarakhand gateway hubs (Dehradun, Rishikesh, Haridwar). Fares start from around ₹1,700 for a sedan. All fares are all-inclusive with verified hill-route drivers.</p>\n<p>DestinationHaridwar</p>\n<p>Origins servedDelhi NCR + Dehradun, Rishikesh, Haridwar</p>\n<p>Fares from₹1,700</p>\n<p>Uttarakhand Cab 24/7 — Updated 2026</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "Single-journey bookings",
+   "heading": "Need a one-way drop to Haridwar?",
+   "html": "<p>Compare the available pickup cities and request a route-specific one-way quotation.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Ways to Reach Haridwar",
+   "html": "<p>NCR pickup240 km · 5 – 6 hours</p>\n<h3>NoidaHaridwar</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)Recommended₹4,000SUV (Ertiga)₹5,000Innova Crysta₹6,500Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n<p>NCR pickup265 km · 5.5 – 6.5 hours</p>\n<h3>GurugramHaridwar</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)Recommended₹4,500SUV (Ertiga)₹5,500Innova Crysta₹6,500Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n<p>NCR pickup220 km · 4.5 – 5.5 hours</p>\n<h3>GhaziabadHaridwar</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)Recommended₹4,000SUV (Ertiga)₹5,000Innova Crysta₹6,500Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n<p>NCR pickup255 km · 5.5 – 6.5 hours</p>\n<h3>FaridabadHaridwar</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)Recommended₹4,000SUV (Ertiga)₹5,500Innova Crysta₹6,500Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n<p>Interstate route220 km · 4 – 5 hours</p>\n<h3>DelhiHaridwar</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)Recommended₹4,000SUV (Ertiga)₹5,000Innova Crysta₹6,500Tempo Traveller₹9,000</p>\n<p>Select a vehicle fare to view details and booking options</p>\n<p>Gateway route25 km · 40 – 55 mins</p>\n<h3>RishikeshHaridwar</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)Recommended₹1,700SUV (Ertiga)₹2,300Innova Crysta₹3,000Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "About Haridwar",
+   "html": "<p>All the ways to reach Haridwar by taxi, with transparent fares from Delhi NCR and the Uttarakhand gateway cities.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Taxi to Haridwar FAQs",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "How can I reach Haridwar by taxi?",
+   "You can reach Haridwar by fixed-fare taxi from Delhi NCR (Delhi, Noida, Gurugram, Ghaziabad, Faridabad) and from the Uttarakhand gateway hubs of Dehradun, Rishikesh and Haridwar. Compare the routes below for distance, time and fare."
+  ],
+  [
+   "What is the best vehicle for a trip to Haridwar?",
+   "For Haridwar, a Sedan suits 2–3 passengers, an Ertiga suits families of 5–6, and an Innova Crysta is best for longer hill routes and heavier luggage."
+  ],
+  [
+   "Are taxi fares to Haridwar fixed?",
+   "Yes. Every route to Haridwar is quoted as a fixed, all-inclusive fare with no hidden charges."
+  ],
+  [
+   "Do you offer round-trip packages to Haridwar?",
+   "Yes, round-trip and multi-day packages to Haridwar are available and are usually more economical per kilometre than one-way drops."
+  ],
+  [
+   "How do I reach Haridwar by taxi, and how much does it cost?",
+   "Haridwar can be reached by fixed-fare taxi from Delhi NCR and the Uttarakhand gateway hubs (Dehradun, Rishikesh, Haridwar). Fares start from around ₹1,700 for a sedan. All fares are all-inclusive with verified hill-route drivers. Destination: Haridwar. Origins served: Delhi NCR + Dehradun, Rishikesh, Haridwar. Fares from: ₹1,700. Source: Uttarakhand Cab 24/7 — Updated 2026."
+  ]
+ ],
+ "schemaTypes": [
+  "BreadcrumbList",
+  "FAQPage",
+  "WebPage",
+  "ItemList",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=standard&title=Taxi%20to%20Haridwar&description=Compare%20every%20taxi%20route%20to%20Haridwar%20with%20fixed%2C%20all-inclusive%20fares.&type=route&location=Haridwar"
+}

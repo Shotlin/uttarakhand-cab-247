@@ -1,0 +1,74 @@
+{
+ "path": "/taxi/to/auli",
+ "title": "Taxi to Auli | Compare Fares & Routes",
+ "description": "Every way to reach Auli by taxi. Compare fixed fares, distances and travel times from Delhi NCR and the Uttarakhand gateway hubs. Book a verified hill driver 24/7.",
+ "h1": "Taxi to Auli",
+ "kicker": "",
+ "lead": "Taxi routes to Auli, Uttarakhand’s premier ski destination. Accessible year-round with a winter peak — compare fares from all major origins.",
+ "intro": "<p>Seasonal destination. Open window: Year-round, peak Dec–Mar (ski season). Pre-booking open year-round.</p>\n",
+ "sections": [
+  {
+   "kicker": "Quick Answer",
+   "heading": "How do I reach Auli by taxi, and how much does it cost?",
+   "html": "<p>Auli can be reached by fixed-fare taxi from Delhi NCR and the Uttarakhand gateway hubs (Dehradun, Rishikesh, Haridwar). Fares start from around ₹9,000 for a sedan. All fares are all-inclusive with verified hill-route drivers. Auli is a seasonal destination (open Year-round, peak Dec–Mar (ski season)); routes stay listed year-round for pre-booking.</p>\n<p>DestinationAuli</p>\n<p>Origins servedDelhi NCR + Dehradun, Rishikesh, Haridwar</p>\n<p>Fares from₹9,000</p>\n<p>Open windowYear-round, peak Dec–Mar (ski season)</p>\n<p>Uttarakhand Cab 24/7 — Updated 2026</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "Single-journey bookings",
+   "heading": "Need a one-way drop to Auli?",
+   "html": "<p>Compare the available pickup cities and request a route-specific one-way quotation.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Ways to Reach Auli",
+   "html": "<p>Interstate route500 km · 12 – 14 hours</p>\n<h3>DelhiAuli</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)₹14,000SUV (Ertiga)₹18,000Innova CrystaRecommended₹22,000Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n<p>Gateway route295 km · 9 – 10 hours</p>\n<h3>DehradunAuli</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)₹9,000SUV (Ertiga)₹12,000Innova CrystaRecommended₹14,000Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n<p>Gateway route255 km · 8 – 9 hours</p>\n<h3>RishikeshAuli</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)₹9,000SUV (Ertiga)₹12,000Innova CrystaRecommended₹14,000Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n<p>Gateway route290 km · 9 – 10 hours</p>\n<h3>HaridwarAuli</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)₹9,000SUV (Ertiga)₹12,000Innova CrystaRecommended₹14,000Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "About Auli",
+   "html": "<p>Taxi routes to Auli, Uttarakhand’s premier ski destination. Accessible year-round with a winter peak — compare fares from all major origins.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Taxi to Auli FAQs",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "How can I reach Auli by taxi?",
+   "You can reach Auli by fixed-fare taxi from Delhi NCR (Delhi, Noida, Gurugram, Ghaziabad, Faridabad) and from the Uttarakhand gateway hubs of Dehradun, Rishikesh and Haridwar. Compare the routes below for distance, time and fare."
+  ],
+  [
+   "What is the best vehicle for a trip to Auli?",
+   "Auli involves high-altitude mountain driving, so a 7-seater Innova Crysta is the recommended vehicle for comfort, ground clearance and luggage. Sedans and Ertiga SUVs suit smaller groups in good weather."
+  ],
+  [
+   "Are taxi fares to Auli fixed?",
+   "Yes. Every route to Auli is quoted as a fixed, all-inclusive fare with no hidden charges."
+  ],
+  [
+   "When is the best time to travel to Auli?",
+   "Auli is best visited during its open season (Year-round, peak Dec–Mar (ski season)). Routes stay listed year-round so you can plan and pre-book in advance."
+  ],
+  [
+   "How do I reach Auli by taxi, and how much does it cost?",
+   "Auli can be reached by fixed-fare taxi from Delhi NCR and the Uttarakhand gateway hubs (Dehradun, Rishikesh, Haridwar). Fares start from around ₹9,000 for a sedan. All fares are all-inclusive with verified hill-route drivers. Auli is a seasonal destination (open Year-round, peak Dec–Mar (ski season)); routes stay listed year-round for pre-booking. Destination: Auli. Origins served: Delhi NCR + Dehradun, Rishikesh, Haridwar. Fares from: ₹9,000. Open window: Year-round, peak Dec–Mar (ski season). Source: Uttarakhand Cab 24/7 — Updated 2026."
+  ]
+ ],
+ "schemaTypes": [
+  "BreadcrumbList",
+  "FAQPage",
+  "WebPage",
+  "ItemList",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=standard&title=Taxi%20to%20Auli&description=Compare%20every%20taxi%20route%20to%20Auli%20with%20fixed%2C%20all-inclusive%20fares.&type=route&location=Auli"
+}

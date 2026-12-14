@@ -310,3 +310,4 @@ html.reduced *, html.reduced *::before, html.reduced *::after { animation-durati
 @media (max-width: 960px) { .seo__wrap { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .seo th, .seo td { padding: 10px 14px; } .seo__chips { grid-template-columns: 1fr 1fr; } .seo__chips a { grid-template-columns: 1fr; } .seo__chips b { grid-row: auto; } }
 @media (max-width: 420px) { .hero .kicker { letter-spacing: 0.06em; font-size: 12px; } }
+.foot__legal a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #f4ebdc55; } .foot__legal a:hover { text-decoration-color: var(--saffron); }

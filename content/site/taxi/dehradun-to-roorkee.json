@@ -1,0 +1,80 @@
+{
+ "path": "/taxi/dehradun-to-roorkee",
+ "title": "Dehradun to Roorkee Taxi | Fixed Fare 2026",
+ "description": "Book a fixed-fare taxi from Dehradun to Roorkee (70 km, 1.5 – 2 hours). Fares ₹2,500 – ₹4,200. Doorstep pickup, verified hill drivers, 24/7.",
+ "h1": "Dehradun to Roorkee Taxi",
+ "kicker": "Fixed-Fare Outstation Taxi",
+ "lead": "70 km · 1.5 – 2 hours · fares ₹2,500 – ₹4,200. Doorstep pickup in Dehradun, verified hill-route drivers, and a fixed all-inclusive fare with no hidden charges.",
+ "intro": "",
+ "sections": [
+  {
+   "kicker": "Quick Answer",
+   "heading": "How much is a taxi from Dehradun to Roorkee?",
+   "html": "<p>A taxi from Dehradun to Roorkee costs ₹2,500 – ₹4,200 with Uttarakhand Cab 24/7. The route covers 70 km in about 1.5 – 2 hours. The recommended vehicle is the Sedan, and the best time to travel is Year-round; this plains route has no seasonal restrictions. Fares are fixed and all-inclusive with no hidden charges.</p>\n<p>Uttarakhand Cab 24/7 — Updated 2026</p>\n<p>Route Summary</p>\n<h3>DehradunRoorkee</h3>\n<p>One-way fare shown below. Open the Taxi Rate Checker for this route or the reverse direction.</p>\n<dl class=\"kv\"><div><dt>Distance</dt><dd>70 km</dd></div><div><dt>Travel Time</dt><dd>1.5 – 2 hours</dd></div><div><dt>Taxi Fare</dt><dd>₹2,500 – ₹4,200</dd></div><div><dt>Best Time</dt><dd>Year-round; this plains route has no seasonal restrictions</dd></div><div><dt>Ideal Mode</dt><dd>Sedan (4 Passengers)</dd></div></dl>\n<p>Fixed Fare, Both Directions</p>\n<p>Fuel &amp; Tolls Included • Parking Extra at Actuals</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Route Highlights",
+   "html": "<p>Ganeshpur and the Delhi-Dehradun Expressway junction</p>\n<p>Bahadrabad bypass — avoids central Haridwar congestion</p>\n<p>IIT Roorkee campus and cantonment area</p>\n<p>Roorkee’s Ganges Canal, one of the oldest in India</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Local Tips From Our Drivers",
+   "html": "<p>This corridor is standard national-highway driving — well-lit, well-serviced with fuel and food stops, and not prone to the landslide risk of the hill routes.</p>\n<p>The main seasonal factor here is winter fog (roughly late November to January) on the plains stretch, which can cut visibility sharply in early morning hours — we build in extra time for late-autumn/winter departures rather than monsoon ones.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Pickup Information",
+   "html": "<p>Doorstep pickup from anywhere in Dehradun city, ISBT, Railway Station, or Jolly Grant Airport. The route runs via the Haridwar bypass at Bahadrabad rather than through central Haridwar, keeping the run to under 2 hours even during pilgrimage season traffic.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Fare Breakdown: Dehradun to Roorkee",
+   "html": "<table>\n<thead>\n<tr>\n<th>Vehicle Class</th>\n<th>One-Way Fare</th>\n<th>Best For</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Sedan (Dzire / Aura)</td>\n<td>₹2,500</td>\n<td>Couples &amp; small families (2–3 pax)</td>\n</tr>\n<tr>\n<td>SUV (Ertiga)</td>\n<td>₹3,000</td>\n<td>Families &amp; hill comfort (5–6 pax)</td>\n</tr>\n<tr>\n<td>Innova Crysta</td>\n<td>₹4,000</td>\n<td>Extra comfort &amp; luggage (5–6 pax)</td>\n</tr>\n<tr>\n<td>Tempo Traveller</td>\n<td>₹4,200</td>\n<td>Groups &amp; large families (10+ pax)</td>\n</tr>\n</tbody></table>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Dehradun to Roorkee FAQs",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "What is the taxi fare from Dehradun to Roorkee?",
+   "Published one-way taxi fares from Dehradun to Roorkee: Sedan ₹2,500; SUV ₹3,000; Innova Crysta ₹4,000; Tempo Traveller ₹4,200. Please confirm vehicle availability and final fare for your travel date."
+  ],
+  [
+   "How long does Dehradun to Roorkee take?",
+   "About 1.5 to 2 hours for 70 km via the Bahadrabad bypass, which avoids central Haridwar traffic."
+  ],
+  [
+   "Do you drop at IIT Roorkee specifically?",
+   "Yes. We regularly do IIT Roorkee drops for admissions, convocations, and parent visits, with the driver familiar with the campus gate system."
+  ],
+  [
+   "Can I book a same-day return from Roorkee to Dehradun?",
+   "Yes, same-day return and half-day wait-and-return options are both available — ask when booking."
+  ],
+  [
+   "How much is a taxi from Dehradun to Roorkee?",
+   "A taxi from Dehradun to Roorkee costs ₹2,500 – ₹4,200 with Uttarakhand Cab 24/7. The route covers 70 km in about 1.5 – 2 hours. The recommended vehicle is the Sedan, and the best time to travel is Year-round; this plains route has no seasonal restrictions. Fares are fixed and all-inclusive with no hidden charges. Distance: 70 km. Travel time: 1.5 – 2 hours. Sedan fare: ₹2,500. SUV fare: ₹3,000. Innova Crysta fare: ₹4,000. Tempo Traveller fare: ₹4,200. Recommended vehicle: Sedan. Best time to travel: Year-round; this plains route has no seasonal restrictions. Source: Uttarakhand Cab 24/7 — Updated 2026."
+  ]
+ ],
+ "schemaTypes": [
+  "TaxiService",
+  "BreadcrumbList",
+  "FAQPage",
+  "WebPage",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=twoup&title=Dehradun%20to%20Roorkee%20Taxi&description=70%20km%20%C2%B7%201.5%20%E2%80%93%202%20hours%20%C2%B7%20Fixed%20fare%2C%20no%20meter&type=route&location=Dehradun%20to%20Roorkee&img=hero&price=%E2%82%B92%2C500%20%E2%80%93%20%E2%82%B94%2C200"
+}

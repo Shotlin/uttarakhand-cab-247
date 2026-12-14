@@ -1,0 +1,50 @@
+{
+ "path": "/plan-trip",
+ "title": "AI Uttarakhand Trip Planner | Instant Taxi Quotes",
+ "description": "Chat with our AI trip assistant to plan your Uttarakhand itinerary and get fixed-fare taxi quotes instantly — then confirm your booking on WhatsApp.",
+ "h1": "Plan Your Uttarakhand Trip in Minutes",
+ "kicker": "AI Trip Assistant",
+ "lead": "Tell us where you want to go — we&#39;ll build an itinerary and give you a fixed-fare quote using our real pricing. No guesswork.",
+ "intro": "<p>Ask about an itinerary, a route fare, or the best time to visit somewhere. Try one:</p>\n<p>Plan a 5-day Char Dham itineraryBest time to visit Rishikesh?What&#39;s the fare for a Nainital family trip?How to reach Chopta from Dehradun?</p>\n",
+ "sections": [
+  {
+   "kicker": "Message",
+   "heading": "An AI trip planner grounded in real fares, not guesses",
+   "html": "<p>Most trip-planning chatbots make up numbers. Ours doesn&#39;t — it&#39;s connected directly to Uttarakhand Cab 24/7&#39;s actual fixed-fare pricing for every route we run: Dehradun, Mussoorie, Rishikesh, Haridwar, Nainital, Jim Corbett, and the full Char Dham circuit (Kedarnath, Badrinath, Gangotri, Yamunotri), plus Chopta, Auli, and the Valley of Flowers. If a fare isn&#39;t in our fixed price list, the assistant tells you plainly rather than estimating — and points you to WhatsApp for a confirmed quote instead.</p>\n<p>Use it to sketch a multi-day itinerary, compare vehicle options for your group size, or just get a quick fare check before you call. Once you&#39;re ready, the chat hands your trip details straight to WhatsApp so a real person confirms the booking.</p>\n<p>Itinerary planning</p>\n<p>Day-by-day plans for any destination or trip length.</p>\n<p>Real fixed fares</p>\n<p>Approved route fares and seasonal rates — peak dates quoted live, never guessed.</p>\n<p>WhatsApp handoff</p>\n<p>Your trip details carry straight into a booking chat.</p>\n<h3>Explore destinations directly</h3>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Frequently asked questions",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "Is the AI trip planner’s pricing accurate?",
+   "Yes — the assistant uses the same approved route-fare data and seasonal daily-rental pricing used across our website. It never guesses a price. May–June, 24–31 December, selected long weekends, snow-demand routes and unlisted or custom itineraries require a live team quote on WhatsApp."
+  ],
+  [
+   "Does the AI actually book my taxi?",
+   "No. The assistant helps you plan an itinerary and get a fare estimate, but every booking is confirmed by our team on WhatsApp — that’s where you lock in the vehicle, driver, and date."
+  ],
+  [
+   "What can I ask the AI trip planner?",
+   "Ask about multi-day itineraries (Char Dham, Rishikesh, Mussoorie, Nainital), fixed fares for specific routes, the best time to visit a destination, or how to reach a place like Chopta or Kedarnath."
+  ],
+  [
+   "Is this free to use?",
+   "Yes, chatting with the trip planner is completely free, with no obligation to book."
+  ]
+ ],
+ "schemaTypes": [
+  "FAQPage",
+  "BreadcrumbList",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=standard&title=Plan%20Your%20Uttarakhand%20Trip&description=Custom%20trip%20planning%20for%20Char%20Dham%2C%20hill%20stations%2C%20and%20more&type=guide&location=Uttarakhand.cab"
+}

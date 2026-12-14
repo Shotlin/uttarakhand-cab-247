@@ -27,7 +27,7 @@ const shared = async () => {
   $$("details.faq").forEach((d) => d.addEventListener("toggle", () => { clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 120); }));
 };
 
-type Setup = () => void | Promise<() => void>;
+type Setup = () => void | (() => void) | Promise<() => void>;
 const loaders: Record<string, () => Promise<{ default: Setup }>> = {
   home: () => import("./pages/home"),
   fleet: () => import("./pages/fleet"),
@@ -37,6 +37,10 @@ const loaders: Record<string, () => Promise<{ default: Setup }>> = {
   about: () => import("./pages/about"),
   book: () => import("./pages/book"),
   pay: () => import("./pages/pay"),
+  doc: () => import("./pages/doc"),
+  site: () => import("./pages/site"),
+  blog: () => import("./pages/blog"),
+  post: () => import("./pages/post"),
 };
 
 (loaders[page] || loaders.home)().then(async m => {

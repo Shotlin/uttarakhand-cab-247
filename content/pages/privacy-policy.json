@@ -1,0 +1,46 @@
+{
+ "slug": "privacy-policy",
+ "title": "Privacy Policy",
+ "description": "Privacy policy for Uttarakhand Cab 24/7 taxi booking service. Learn how we collect, use, and protect your personal information.",
+ "updated": "April 2026",
+ "intro": "At Uttarakhand Cab 24/7, we take your privacy seriously. This policy outlines how we collect, use, and protect the personal information you provide when using our taxi booking services.",
+ "sections": [
+  {
+   "heading": "Information We Collect",
+   "markdown": "We collect information you provide directly to us when booking a taxi service, including:\n\n- Name and contact details (phone number, optional email address)\n- Pickup locations and destination addresses\n- Travel dates and expected pickup times\n- Number of passengers and luggage requirements"
+  },
+  {
+   "heading": "How We Use Your Information",
+   "markdown": "Your information is used strictly for operational and service fulfillment purposes:\n\n- To process, confirm, and manage your taxi booking\n- To send booking confirmations and updates via WhatsApp, SMS, or phone call\n- To provide customer support and real-time trip assistance\n- To improve our services and overall customer experience"
+  },
+  {
+   "heading": "Information Sharing",
+   "markdown": "We only share necessary details (such as your pickup location and phone number) with the assigned driver to complete your trip. We strictly do **not sell, rent, or trade** your personal information to any third-party marketing agencies."
+  },
+  {
+   "heading": "Data Security",
+   "markdown": "We take appropriate physical and digital security measures to protect your personal information from unauthorized access, accidental loss, misuse, or public disclosure."
+  },
+  {
+   "heading": "Payment Information",
+   "markdown": "We do not store any sensitive payment details such as debit/credit card numbers on our servers. All digital payments are handled securely through trusted third-party payment gateways (like UPI providers) or via direct transactions with the driver."
+  },
+  {
+   "heading": "Cookies & Tracking",
+   "markdown": "Our website may use standard cookies to enhance your browsing experience, analyze web traffic, and improve site functionality. You can choose to disable cookies through your personal browser settings at any time."
+  },
+  {
+   "heading": "Third-Party Links",
+   "markdown": "Our website may contain links to external third-party websites (such as government registration portals for the Char Dham Yatra). We are not responsible for the privacy practices, security, or content of those external websites."
+  },
+  {
+   "heading": "Policy Updates",
+   "markdown": "We may update this Privacy Policy periodically to reflect changes in our legal obligations or operational practices. Any updates will be reflected directly on this page alongside a revised \"Last updated\" date."
+  },
+  {
+   "heading": "Privacy Contact",
+   "markdown": "If you have any questions, concerns, or requests regarding how we handle your personal data, please contact our data team immediately:"
+  }
+ ],
+ "metaTitle": "Privacy Policy | Uttarakhand Cab 24/7"
+}

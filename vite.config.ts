@@ -1,8 +1,9 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderSeo, schemaFor, llmsTxt } from "./src/seo/content";
+import { card, type BlogPost } from "./src/blog/shared.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const SKIP = new Set(["node_modules", "dist", "public", "partials", "src", "research"]);
@@ -35,9 +36,26 @@ function includes(): Plugin {
   const inc = (html: string, depth = 0): string =>
     depth > 4 ? html : html.replace(/<!--\s*@include\s+([\w.-]+)\s*-->/g, (_, f) => inc(readFileSync(resolve(root, "partials", f), "utf8"), depth + 1));
   const tok = (html: string) => html.replace(/\{\{(\w+)\}\}/g, (m, k) => T[k] ?? m);
+  // the home page's newest-posts strip, rendered into the HTML so its links are crawlable
+  const latest = (html: string) => html.includes("<!-- @latest -->") ? html.replace("<!-- @latest -->", () => {
+    const f = resolve(root, "src/blog/latest.gen.json");
+    const posts: BlogPost[] = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : [];
+    if (!posts.length) return "";
+    return `<section class="sec homeblog torn" style="--bg:var(--paper-2)" aria-labelledby="hb-h">
+      <div class="dz" data-doodles="pin,compass,camera,spark"></div>
+      <div class="wrap">
+        <div class="sec__head homeblog__head">
+          <p class="kicker">From the travel blog</p>
+          <h2 class="h2 split" id="hb-h">Local know-how, <em>written down.</em></h2>
+          <a class="btn btn--ink magnetic" href="/blog">Read all guides</a>
+        </div>
+        <div class="tgrid tgrid--3">${posts.slice(0, 3).map((p, i) => card(p, i)).join("")}</div>
+      </div>
+    </section>`;
+  }) : html;
   return {
     name: "uk-includes",
-    transformIndexHtml: { order: "pre", handler: (html) => tok(inc(html)) },
+    transformIndexHtml: { order: "pre", handler: (html) => latest(tok(inc(html))) },
     handleHotUpdate({ file, server }) {
       if (file.includes(`${sep}partials${sep}`) || file.includes("/partials/")) server.ws.send({ type: "full-reload" });
     },
@@ -50,9 +68,15 @@ function seo(): Plugin {
   return {
     name: "uk-seo",
     transformIndexHtml(html, ctx) {
-      const route = ctx.path.replace(/index\.html$/, "").replace(/\.html$/, "");
-      if (route === "/404" || route === "/pay/") return html.replace("</head>", '<meta name="robots" content="noindex" />\n</head>');
+      const route = ctx.path.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/(.)\/$/, "$1");
+      if (route === "/404" || route === "/pay") return html.replace("</head>", '<meta name="robots" content="noindex" />\n</head>');
       const url = SITE + route;
+      // blog pages carry their own cover image and article type
+      const ogImg = attr(html, /<meta name="x-og-image" content="([^"]*)"/);
+      const ogType = attr(html, /<meta name="x-og-type" content="([^"]*)"/);
+      html = html.replace(/\s*<meta name="x-og-(image|type)"[^>]*>/g, "").replace(/%SITE%/g, SITE);
+      if (ogImg) html = html.replace(/(property="og:image" content=")[^"]*/, `$1${ogImg}`);
+      if (ogType) html = html.replace(/(property="og:type" content=")[^"]*/, `$1${ogType}`);
       const title = attr(html, /<title>([^<]*)<\/title>/);
       const desc = attr(html, /<meta name="description" content="([^"]*)"/);
       const tags = [
@@ -64,8 +88,8 @@ function seo(): Plugin {
         !html.includes('property="og:description"') && `<meta property="og:description" content="${desc}" />`,
         `<meta name="twitter:title" content="${attr(html, /property="og:title" content="([^"]*)"/) || title}" />`,
         `<meta name="twitter:description" content="${desc}" />`,
-        `<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="800" />`,
-        `<meta name="twitter:image" content="${SITE}/img/gen/paper-himalaya-og.jpg" />`,
+        `<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="${ogImg ? 630 : 800}" />`,
+        `<meta name="twitter:image" content="${SITE}${ogImg || "/img/gen/paper-himalaya-og.jpg"}" />`,
       ].filter(Boolean).join("\n");
       return html
         .replace("<!-- @seo -->", renderSeo(route))
@@ -73,9 +97,16 @@ function seo(): Plugin {
         .replace("</head>", `${tags}\n</head>`);
     },
     generateBundle() {
-      const routes = Object.keys(pages()).filter((k) => k !== "404" && k !== "pay/index").map((k) => "/" + k.replace(/(^|\/)index$/, "$1")).sort((a, b) => a.length - b.length);
+      const routes = Object.keys(pages()).filter((k) => k !== "404" && k !== "pay/index").map((k) => ("/" + k.replace(/(^|\/)index$/, "")).replace(/(.)\/$/, "$1")).sort((a, b) => a.length - b.length);
       const day = new Date().toISOString().slice(0, 10);
-      const urls = routes.map((r) => `  <url><loc>${SITE}${r}</loc><lastmod>${day}</lastmod><priority>${r === "/" ? "1.0" : "0.8"}</priority></url>`).join("\n");
+            // a post's lastmod is the date it was written or last updated, so crawlers revisit only what changed
+      const postDay = (r: string) => {
+        const f = resolve(root, "content/blog", r.slice(6) + ".json");
+        if (!r.startsWith("/blog/") || !existsSync(f)) return day;
+        const p = JSON.parse(readFileSync(f, "utf8"));
+        return p.updatedDateISO || p.dateISO || day;
+      };
+      const urls = routes.map((r) => `  <url><loc>${SITE}${r}</loc><lastmod>${postDay(r)}</lastmod><priority>${r === "/" ? "1.0" : r.startsWith("/blog") && r !== "/blog" ? "0.6" : "0.8"}</priority></url>`).join("\n");
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
       this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxt(SITE) });
       this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` });
@@ -85,6 +116,17 @@ function seo(): Plugin {
 
 export default defineConfig({
   plugins: [includes(), seo(), {
+    // production serves /toll-calculator from toll-calculator/index.html (Vercel cleanUrls, no trailing slash); do the same in dev
+    name: "clean-urls",
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const [path, q] = (req.url || "/").split("?");
+        if (path !== "/" && !/\.[a-z0-9]+$/i.test(path) && !path.startsWith("/@") && !path.startsWith("/api/") && existsSync(resolve(root, "." + path.replace(/\/$/, ""), "index.html")))
+          req.url = path.replace(/\/?$/, "/") + (q ? "?" + q : "");
+        next();
+      });
+    },
+  }, {
     name: "local-payment",
     async configureServer(server) {
       const env = loadEnv(server.config.mode, root, "RAZORPAY_");

@@ -1,0 +1,63 @@
+{
+ "path": "/toll-calculator",
+ "title": "Delhi to Dehradun Toll Calculator 2026 | Expressway & NH Toll Charges",
+ "description": "Estimate Delhi to Dehradun toll charges for 2026 — new Delhi-Dehradun Expressway vs old NH route, car and SUV rates, one-way and round-trip. Honest planning estimates with FASTag notes.",
+ "h1": "Delhi to Dehradun Toll Calculator",
+ "kicker": "Updated for 2026",
+ "lead": "Estimate your toll for the new Delhi–Dehradun Expressway or the old NH route — by vehicle type and trip direction. Honest planning ranges, not a single made-up number.",
+ "intro": "",
+ "sections": [
+  {
+   "kicker": "",
+   "heading": "Two routes, two very different tolls",
+   "html": "<p>Since the new Delhi–Dehradun Expressway opened in April 2026, there are effectively two answers to &quot;how much is the toll from Delhi to Dehradun.&quot; The expressway is a 210 km access-controlled corridor that cuts the drive to about 2.5 hours, with roughly 5 FASTag plazas and a one-way car toll near ₹670–700. The older NH route via Meerut, Muzaffarnagar, and Roorkee is longer in time but has far lower tolls — about ₹210–230 for a car across just 2 plazas.</p>\n<p>Which is &quot;better&quot; depends on what you value. The expressway saves hours; the old route saves toll money and passes through towns if you want to stop. SUVs and MUVs (Ertiga, Innova, and similar) pay a higher category rate than cars on both routes.</p>\n<h3>Named toll plazas on the expressway</h3>\n<p>Heading out from Delhi, the corridor passes Loni (right at the Delhi/Ghaziabad border), then Khekra, Baraut, Shamli, Muzaffarnagar and Saharanpur, before reaching Ganeshpur — the start of the 12 km elevated wildlife corridor over Rajaji National Park. That elevated stretch has its own well-published toll, about ₹150 one-way for a car (₹225 for a same-day round trip). The route then ends at Asharodi toll plaza, on the southern approach into Dehradun. We haven&#39;t found reliable individual rupee splits for every plaza in between — the ₹670–700 one-way total above is what actually gets deducted across the roughly 5 FASTag plazas on the corridor.</p>\n<p>One important 2026 change: cash is no longer accepted at these toll plazas. You need an active, funded FASTag — vehicles without one are charged double. If you book a cab instead of self-driving, the driver handles every toll for you, and you never touch a plaza.</p>\n<p>A note on accuracy: toll rates in India are revised periodically (usually every April), and expressway rates can change as new sections and plaza rules settle in. We keep these estimates as honest ranges rather than a single figure that would quickly go stale. For the exact amount, your FASTag deduction at the plaza is always the final word.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Delhi–Dehradun toll: common questions",
+   "html": "",
+   "faq": true
+  },
+  {
+   "kicker": "",
+   "heading": "Skip the tolls. Book a cab.",
+   "html": "<p>Our drivers handle every toll on the Delhi–Dehradun route — you just enjoy the ride. Fixed fares, FASTag sorted, no plaza stops to manage.</p>\n<p>Trip Assistant <a href=\"tel:+919258912169\">Call</a> <a href=\"https://wa.me/919258912169?text=Hi%2C%20I%20need%20a%20fixed-fare%20taxi%20quote%20from%20Uttarakhand%20Cab%2024%2F7.\">WhatsApp</a></p>\n",
+   "faq": false
+  }
+ ],
+ "faqs": [
+  [
+   "How much is the toll from Delhi to Dehradun in 2026?",
+   "On the new Delhi-Dehradun Expressway (opened April 2026), the one-way car toll is approximately ₹670–700, collected across around 5 FASTag plazas. On the older NH route via Muzaffarnagar, the car toll is roughly ₹210–230 across about 2 plazas. SUVs pay more in both cases. These are planning estimates; India toll rates are revised periodically and your actual FASTag deduction is what you pay."
+  ],
+  [
+   "How many toll plazas are there from Delhi to Dehradun?",
+   "It depends on the route. The new Delhi-Dehradun Expressway has around 5 toll plazas along its 210 km corridor. The old NH route via Meerut and Roorkee has about 2 toll plazas over roughly 255 km."
+  ],
+  [
+   "What is the toll on the Delhi-Dehradun Expressway for a car?",
+   "The one-way car toll on the Delhi-Dehradun Expressway is approximately ₹670–700 in 2026, with a round trip within 24 hours often discounted to around ₹1,000. Only FASTag (and UPI at some plazas) is accepted — cash is not, so an active FASTag is required before entering."
+  ],
+  [
+   "Is cash accepted at Delhi-Dehradun toll plazas?",
+   "No. Following the nationwide move away from cash at toll booths in 2026, the Delhi-Dehradun Expressway is FASTag-only. Vehicles without a valid, funded FASTag are charged double the standard toll. Keep a minimum balance before starting your journey."
+  ],
+  [
+   "Are tolls included in a Delhi to Dehradun cab fare?",
+   "For Uttarakhand Cab 24/7 published taxi fares, toll taxes and applicable taxes are included in the fixed fare. Parking is the standard extra, payable at actuals. Any custom itinerary change, extra stop or additional waiting is quoted separately before it is added."
+  ],
+  [
+   "Which toll plazas are on the Delhi-Dehradun expressway?",
+   "The corridor runs through Loni (Delhi/Ghaziabad end), Khekra, Baraut, Shamli, Muzaffarnagar, and Saharanpur before reaching Ganeshpur — the start of the 12 km elevated wildlife corridor, with its own toll of about ₹150 one-way for a car — and finally Asharodi toll plaza at the Dehradun end. Toll is collected across roughly 5 FASTag plazas along the way, totalling the ₹670–700 one-way figure above."
+  ]
+ ],
+ "schemaTypes": [
+  "FAQPage",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=standard&title=Delhi-Dehradun%20Toll%20Calculator&description=Expressway%20vs%20NH-58%20toll%20comparison%2C%202026%20rates&type=tool&location=Uttarakhand.cab"
+}

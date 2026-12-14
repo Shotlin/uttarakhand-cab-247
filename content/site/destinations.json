@@ -1,0 +1,37 @@
+{
+ "path": "/destinations",
+ "title": "Uttarakhand Destinations | Hill Stations & Pilgrimage",
+ "description": "Explore every Uttarakhand destination we cover — Mussoorie, Rishikesh, Nainital, Kedarnath, Char Dham & more. Distances, fares, travel times.",
+ "h1": "Explore Devbhoomi",
+ "kicker": "![Mountain Road](https://uttarakhand.cab/_next/image?url=%2Fassets%2Fimages%2Fhero-mountain-road.jpg&w=1920&q=75)",
+ "lead": "From serene hill stations to sacred Himalayan shrines, we provide reliable, fixed-fare taxi services to every corner of Uttarakhand.",
+ "intro": "",
+ "sections": [
+  {
+   "kicker": "Choose Your Journey",
+   "heading": "Popular Destinations",
+   "html": "<p>[<img src=\"https://uttarakhand.cab/_next/image?url=%2Fassets%2Fimages%2Fdest-mussoorie.jpg&w=1920&q=75\" alt=\"Mussoorie\"><br><br>Hill Station<br><br>Queen of Hills<br><br><strong>Mussoorie</strong> <br><br>35 km from Dehradun<br><br>1.5 hrs<br><br>From ₹2,000View](<a href=\"/mussoorie\">https://uttarakhand.cab/mussoorie</a>)</p>\n<p>[<img src=\"https://uttarakhand.cab/_next/image?url=%2Fassets%2Fimages%2Fdest-rishikesh.jpg&w=1920&q=75\" alt=\"Rishikesh\"><br><br>Spiritual &amp; Adventure<br><br>Yoga Capital<br><br><strong>Rishikesh</strong> <br><br>50 km from Dehradun<br><br>1.5 hrs<br><br>From ₹2,000View](<a href=\"/rishikesh\">https://uttarakhand.cab/rishikesh</a>)</p>\n<p>[<img src=\"https://uttarakhand.cab/_next/image?url=%2Fassets%2Fimages%2Fdest-nainital.jpg&w=1920&q=75\" alt=\"Nainital\"><br><br>Hill Station<br><br>Lake District<br><br><strong>Nainital</strong> <br><br>35 km from Kathgodam<br><br>1.5 hrs<br><br>From ₹2,500View](<a href=\"/nainital\">https://uttarakhand.cab/nainital</a>)</p>\n<p>[<img src=\"https://uttarakhand.cab/_next/image?url=%2Fassets%2Fimages%2Fdest-kedarnath.jpg&w=1920&q=75\" alt=\"Kedarnath\"><br><br>Pilgrimage<br><br>Sacred Jyotirlinga<br><br><strong>Kedarnath</strong> <br><br>250 km from Dehradun<br><br>8-9 hrs<br><br>From ₹8,500View](<a href=\"/kedarnath\">https://uttarakhand.cab/kedarnath</a>)</p>\n<p>[<img src=\"https://uttarakhand.cab/_next/image?url=%2Fassets%2Fimages%2Fdest-char-dham.jpg&w=1920&q=75\" alt=\"Char Dham\"><br><br>Pilgrimage<br><br>Spiritual Circuit<br><br><strong>Char Dham</strong> <br><br>900+ km circuit<br><br>10-12 days<br><br>From ₹40,000View](<a href=\"/char-dham\">https://uttarakhand.cab/char-dham</a>)</p>\n<p>[<img src=\"https://uttarakhand.cab/_next/image?url=%2Fassets%2Fimages%2Fdest-haridwar-rishikesh.jpg&w=1920&q=75\" alt=\"Haridwar\"><br><br>Spiritual<br><br>Gateway to Gods<br><br><strong>Haridwar</strong> <br><br>55 km from Dehradun<br><br>1.5 hrs<br><br>From ₹2,200View](<a href=\"/haridwar\">https://uttarakhand.cab/haridwar</a>)</p>\n<p>[<img src=\"https://uttarakhand.cab/_next/image?url=%2Fassets%2Fimages%2Fdest-dehradun.jpg&w=1920&q=75\" alt=\"Dehradun\"><br><br>City<br><br>Capital City<br><br><strong>Dehradun</strong> <br><br>Local<br><br>From ₹3,000View](<a href=\"/dehradun\">https://uttarakhand.cab/dehradun</a>)</p>\n<h3>Don&#39;t See Your Destination?</h3>\n<p>We cover all of Uttarakhand, including offbeat locations like Chopta and Auli. WhatsApp us for a custom fixed-price quote.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Destinations FAQ",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "Which destinations does Uttarakhand Cab 24/7 cover?",
+   "Uttarakhand Cab 24/7 provides taxi service to all major Uttarakhand destinations including Mussoorie (35 km, ₹2,000), Rishikesh (50 km, ₹2,000), Haridwar (55 km, ₹2,200), Nainital (280 km, ₹6,500), Kedarnath (250 km, ₹8,500), Badrinath (320 km, ₹9,000), Char Dham Yatra, Valley of Flowers, Auli, Jim Corbett, Chopta, Dhanaulti, and Chandigarh. All routes available 24/7 with fixed fares from Dehradun. Dehradun–Mussoorie: 35 km / ₹2,000. Dehradun–Rishikesh: 50 km / ₹2,000. Dehradun–Haridwar: 55 km / ₹2,200. Dehradun–Nainital: 280 km / ₹6,500. Dehradun–Kedarnath: 250 km / ₹8,500. Dehradun–Badrinath: 320 km / ₹9,000. Char Dham Package: From ₹40,000. Availability: 24/7 Fixed Fares. Source: Uttarakhand Cab 24/7 — Destinations 2026."
+  ]
+ ],
+ "schemaTypes": [
+  "FAQPage",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=standard&title=Explore%20Uttarakhand%20Destinations&description=Mussoorie%2C%20Rishikesh%2C%20Haridwar%2C%20Kedarnath%2C%20and%20more&type=guide&location=Uttarakhand.cab"
+}

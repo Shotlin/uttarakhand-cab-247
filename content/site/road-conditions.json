@@ -1,0 +1,66 @@
+{
+ "path": "/road-conditions",
+ "title": "Reported Uttarakhand Road Conditions | Verify Before Travel",
+ "description": "Last-reported road notes for Kedarnath, Badrinath and major Uttarakhand routes. Reports may be stale; verify current conditions before travel. For official alerts, call 1070.",
+ "h1": "Reported Road Conditions",
+ "kicker": "Checked by Our Drivers",
+ "lead": "Previously recorded driver-reported notes for Kedarnath, Badrinath and major Uttarakhand roads. Check the date and verify current conditions before departure.",
+ "intro": "",
+ "sections": [
+  {
+   "kicker": "Quick Answer",
+   "heading": "What road-status information does this page provide?",
+   "html": "<p>This page displays previously recorded route notes, not live road status. Reports older than three days are marked “Verify Before Travel”; do not rely on them as confirmation that a road is open. Check official alerts and local conditions before departure. For official landslide and road-block alerts, call the State Emergency Operations Centre at 1070.</p>\n<p>Official Road Alert Number1070 (SEOC, toll-free)</p>\n<p>Most Landslide-Prone StretchRudraprayag → Gaurikund</p>\n<p>Update MethodHistorical notes; verify before travel</p>\n<p>Our Contact+91 92589 12169</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Need a live check before you leave?",
+   "html": "<p>Message us your exact route and travel date — we&#39;ll check with drivers currently on that road.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Why road conditions change fast in the Himalayas",
+   "html": "<p>The routes to Kedarnath, Badrinath, and Govindghat pass through young, geologically active mountains where monsoon rain can trigger landslides, debris flows, or temporary road washouts with little warning. A route that&#39;s clear in the morning can see a few hours of single-lane traffic after an afternoon downpour, and can reopen just as quickly once the Border Roads Organisation (BRO) or state PWD clears the debris.</p>\n<p>Because conditions shift quickly, we treat this page as a starting reference — checked by our team and drivers actively on these roads — rather than a substitute for the official emergency helpline. During active monsoon weeks (typically July–September), we recommend calling 1070 for the most current status before setting out on any Char Dham route.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Road Conditions — Frequently Asked Questions",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "How often is this road conditions page updated?",
+   "This page is not a live automated feed. Each route shows the date of its last recorded report; reports older than three days are marked “Verify Before Travel” and must not be treated as current. For official real-time landslide or road-block alerts, call 1070 (Uttarakhand State Emergency Operations Centre, toll-free)."
+  ],
+  [
+   "Which Uttarakhand routes are most affected by landslides?",
+   "The stretches most sensitive to monsoon landslides are Rudraprayag to Gaurikund (Kedarnath route), Joshimath to Badrinath, and Govindghat (Valley of Flowers route). These narrow mountain roads can close temporarily during and after heavy rain, typically reopening within hours once debris is cleared."
+  ],
+  [
+   "What should I do if my route shows \"Caution\" or \"Blocked\"?",
+   "Contact us on WhatsApp before departing — we can check with drivers currently on nearby routes for the latest update and suggest whether to wait, take an alternate route, or reschedule. Never attempt a blocked mountain road even if it looks passable; wait for official clearance."
+  ],
+  [
+   "Do you have driver-recorded videos of road conditions?",
+   "We are building a library of short driver-recorded clips for each major route so travelers can see actual road conditions before departure. Check back on this page — new route videos are added as our drivers travel each stretch."
+  ],
+  [
+   "What road-status information does this page provide?",
+   "This page displays previously recorded route notes, not live road status. Reports older than three days are marked “Verify Before Travel”; do not rely on them as confirmation that a road is open. Check official alerts and local conditions before departure. For official landslide and road-block alerts, call the State Emergency Operations Centre at 1070. Official Road Alert Number: 1070 (SEOC, toll-free). Most Landslide-Prone Stretch: Rudraprayag → Gaurikund. Update Method: Historical notes; verify before travel. Our Contact: +91 92589 12169. Source: Uttarakhand Cab 24/7 — Updated 2026."
+  ]
+ ],
+ "schemaTypes": [
+  "BreadcrumbList",
+  "FAQPage",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=standard&title=Road%20Conditions%20Today&description=Route%20status%20for%20Kedarnath%2C%20Badrinath%20%26%20more&type=guide&location=Uttarakhand"
+}

@@ -1,3 +1,4 @@
+import "./blog.css";
 import { gsap, ScrollTrigger, $, $$, reduced, finePointer, mobile, lite, slap, odometer, nextPaint, lenis, onceVisible, onTilt } from "../core";
 import { FLEET, DHAMS, PLACES, REVIEWS, inr, wa } from "../data";
 
@@ -386,7 +387,7 @@ function buildDeck() {
 function buildPostcards() {
   const host = $("[data-postcards]");
   host.innerHTML = PLACES.map((p, i) => `
-    <a class="pcard" href="/fares/#finder" data-pcard style="--i:${i}">
+    <a class="pcard" href="/fares#finder" data-pcard style="--i:${i}">
       <div class="pcard__img"><img src="${p.img}" width="476" height="476" alt="Paper-cut postcard of ${p.name}" loading="lazy" decoding="async" /><img class="pcard__real" src="${p.photo}" alt="" loading="lazy" decoding="async" /></div>
       <div class="pcard__txt"><h3>${p.name}</h3><span>${p.tag}</span><b>from ${inr(p.from[1])}</b><small>${p.from[0]} → ${p.name}, sedan</small></div>
       <img class="pcard__st stk" src="${p.sticker}" alt="" loading="lazy" />

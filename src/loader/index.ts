@@ -9,12 +9,12 @@ const metresPerMs = .019;
 
 const labels: Record<string, [string, string]> = {
   "/": ["Warming up the engine", "DEHRADUN"],
-  "/fleet/": ["Polishing the fleet", "GARAGE"],
-  "/tours/": ["Ringing the temple bells", "KEDARNATH"],
-  "/fares/": ["Printing fixed fares", "FARES"],
-  "/stories/": ["Developing the photos", "MEMORIES"],
-  "/about/": ["Rewinding to 2011", "SINCE 2011"],
-  "/book/": ["Keys in the ignition", "YOUR TRIP"],
+  "/fleet": ["Polishing the fleet", "GARAGE"],
+  "/tours": ["Ringing the temple bells", "KEDARNATH"],
+  "/fares": ["Printing fixed fares", "FARES"],
+  "/stories": ["Developing the photos", "MEMORIES"],
+  "/about": ["Rewinding to 2011", "SINCE 2011"],
+  "/book": ["Keys in the ignition", "YOUR TRIP"],
 };
 
 function firstScreenReady() {

@@ -1,0 +1,170 @@
+// Renders every imported page of the original uttarakhand.cab (content/site/**/*.json) at its original path,
+// in this site's design. Titles, descriptions, H1s, text, tables, FAQs and internal links stay as they were.
+// Route pages (/taxi/<a>-to-<b>) also get fare tickets from content/data/pricing.json.
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync, statSync } from "node:fs";
+import { resolve, dirname, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { esc, strip, relink } from "../src/blog/shared.js";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const dir = resolve(root, "content/site");
+const files = [];
+(function walk(d) { if (!existsSync(d)) return; for (const f of readdirSync(d)) { const p = resolve(d, f); statSync(p).isDirectory() ? walk(p) : f.endsWith(".json") && files.push(p); } })(dir);
+const pages = files.map((f) => JSON.parse(readFileSync(f, "utf8")));
+const pricing = JSON.parse(readFileSync(resolve(root, "content/data/pricing.json"), "utf8"));
+// every address that is a real page here, so breadcrumbs and route links never point at a 404
+const exists = new Set(["/", "/about", "/fleet", "/blog", "/book", "/fares", "/tours", "/stories", ...pages.map((p) => p.path)]);
+const routeBy = new Map(pricing.buildable.map((r) => [r.slug, r]));
+const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
+const WA = "https://wa.me/919258912169";
+
+// the pages written last time, so a rebuild removes pages that no longer exist (only those files, never a folder with other pages)
+const MANIFEST = resolve(root, "content/.site-pages.json");
+const removeEmpty = (d) => { while (d.startsWith(root + sep) && existsSync(d) && readdirSync(d).length === 0) { rmSync(d, { recursive: true }); d = dirname(d); } };
+if (existsSync(MANIFEST)) for (const p of JSON.parse(readFileSync(MANIFEST, "utf8"))) { const f = resolve(root, p.slice(1), "index.html"); rmSync(f, { force: true }); removeEmpty(dirname(f)); }
+
+const CAB = `<svg viewBox="0 0 64 40" aria-hidden="true"><rect x="4" y="10" width="56" height="20" rx="9" fill="#fff" stroke="#16120E" stroke-width="3"/><rect x="16" y="3" width="30" height="12" rx="5" fill="#A9D6E5" stroke="#16120E" stroke-width="2.5"/><rect x="4" y="19" width="56" height="4" fill="#F2661B"/><circle cx="17" cy="31" r="5" fill="#16120E"/><circle cx="47" cy="31" r="5" fill="#16120E"/><rect x="27" y="0" width="10" height="4" rx="2" fill="#FFB21A" stroke="#16120E" stroke-width="1.5"/></svg>`;
+const ROAD = "M-40 300 C 180 250, 260 110, 520 150 S 880 330, 1080 200 S 1330 70, 1500 110";
+const ldjson = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const crumbName = (seg) => seg.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+const toolFor = (path) => ({ "/toll-calculator": "toll", "/road-conditions": "roads" })[path];
+
+function head(p) {
+  const segs = p.path.split("/").filter(Boolean);
+  const crumbs = [{ name: "Home", item: "%SITE%/" }, ...segs.map((s, i) => ({ name: i === segs.length - 1 ? p.h1 : crumbName(s), item: "%SITE%/" + segs.slice(0, i + 1).join("/") }))];
+  const ldCrumbs = crumbs.filter((c, i) => i === crumbs.length - 1 || exists.has(c.item.replace("%SITE%", "").replace(/(.)\/$/, "$1") || "/"));
+  const graph = [{ "@type": "BreadcrumbList", "@id": `%SITE%${p.path}#breadcrumb`, itemListElement: ldCrumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })) }];
+  if (p.faqs.length) graph.push({ "@type": "FAQPage", "@id": `%SITE%${p.path}#faq`, mainEntity: p.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) });
+  const r = routeBy.get(p.path.replace(/^\/taxi\//, ""));
+  if (r) graph.push({ "@type": "TaxiService", "@id": `%SITE%${p.path}#service`, name: `${r.origin} to ${r.destination} taxi`, provider: { "@id": "%SITE%/#business" },
+    areaServed: [r.origin, r.destination], offers: Object.entries(r.fare).filter(([, v]) => v).map(([k, v]) => ({ "@type": "Offer", name: k, price: v, priceCurrency: "INR" })) });
+  return { crumbs: segs.length ? crumbs : [], schema: ldjson({ "@context": "https://schema.org", "@graph": graph }) };
+}
+
+function fares(r) {
+  const V = [["sedan", "Sedan", "Dzire / Aura · 4 seats"], ["suv", "SUV", "Ertiga · 6 seats"], ["innova", "Innova Crysta", "6–7 seats · extra legroom"], ["tempo", "Tempo Traveller", "10+ seats · groups"]];
+  return `
+    <section class="fares-t" aria-label="Fixed fares">
+      <div class="wrap">
+        <div class="fares-t__grid">${V.map(([k, name, sub], i) => {
+          const v = r.fare[k];
+          const msg = `Hi, I want to book a ${name} from ${r.origin} to ${r.destination}.`;
+          return `<a class="fticket${r.recommendedVehicle === k ? " is-pick" : ""}" href="${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" style="--r:${[-2, 1.5, -1, 2][i]}deg" data-cursor="Book">
+            ${r.recommendedVehicle === k ? `<span class="fticket__pick">Our pick</span>` : ""}
+            <span class="fticket__k">${name}</span>
+            <span class="fticket__p">${v ? `<b>₹<span data-count="${v}">${Number(v).toLocaleString("en-IN")}</span></b>` : "<b>Quote</b>"}</span>
+            <span class="fticket__s">${sub}</span>
+            <span class="fticket__go">${v ? "Book on WhatsApp" : "Ask on WhatsApp"} →</span>
+          </a>`; }).join("")}
+        </div>
+        <p class="fares-t__note">One-way, all-inclusive: fuel, tolls, driver allowance and state taxes. Parking extra at actuals.</p>
+      </div>
+    </section>`;
+}
+
+function related(p) {
+  const r = routeBy.get(p.path.replace(/^\/taxi\//, ""));
+  if (!r) return "";
+  const same = pricing.buildable.filter((x) => x.slug !== r.slug && exists.has("/taxi/" + x.slug) && (x.originKey === r.originKey || x.destinationKey === r.destinationKey)).slice(0, 8);
+  if (!same.length) return "";
+  return `
+    <section class="sec related torn" style="--bg:var(--paper-2)" aria-labelledby="rr-h">
+      <div class="dz" data-doodles="pin,car,sign,spark"></div>
+      <div class="wrap">
+        <div class="sec__head"><p class="kicker">More fixed-fare routes</p><h2 class="h2 split" id="rr-h">Where else <em>we drive.</em></h2></div>
+        <div class="rlinks">${same.map((x) => `<a class="rlink" href="/taxi/${x.slug}"><span>${esc(x.origin)}</span><i aria-hidden="true">→</i><span>${esc(x.destination)}</span><b>${x.fare.sedan ? "from " + inr(x.fare.sedan) : "Quote"}</b></a>`).join("")}</div>
+        ${[[`/taxi/from/${r.originKey}`, `All taxis from ${r.origin}`, "btn--ink magnetic"], [`/taxi/to/${r.destinationKey}`, `All taxis to ${r.destination}`, "btn--ghost"]].filter(([h]) => exists.has(h)).map(([h, t, c]) => `<a class="btn ${c}" href="${h}">${esc(t)}</a>`).join(" ").replace(/^(.+)$/, '<div class="related__foot">$1</div>')}
+      </div>
+    </section>`;
+}
+
+const written = [];
+for (const p of pages) {
+  const { crumbs, schema } = head(p);
+  const r = routeBy.get(p.path.replace(/^\/taxi\//, ""));
+  const tool = toolFor(p.path);
+  const secs = p.sections;
+  const toc = secs.length > 2 ? secs.map((s, i) => `<li><a href="#s${i + 1}" data-toc="s${i + 1}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(s.heading)}</a></li>`).join("") : "";
+  const body = secs.map((s, i) => `
+          <section class="prose__sec" id="s${i + 1}" data-mile>
+            ${s.kicker ? `<p class="kicker">${esc(s.kicker)}</p>` : ""}
+            <h2><span class="prose__n">${String(i + 1).padStart(2, "0")}</span>${esc(s.heading)}</h2>
+            ${s.faq ? `<div class="faqs">${p.faqs.map(([q, a], j) => `<details class="faq"${j === 0 ? " open" : ""}><summary><h3>${esc(q)}</h3><span aria-hidden="true"></span></summary><div class="faq__a">${relink(a)}</div></details>`).join("")}</div>` : relink(s.html)}
+          </section>`).join("");
+  const stats = r ? `<ul class="hstats" data-up>
+          <li><b data-count="${r.distanceKm}">${r.distanceKm}</b><span>km</span></li>
+          <li><b>${esc(r.travelTime.replace(/\s*hours?/, ""))}</b><span>hours</span></li>
+          <li><b>${r.fare.sedan ? inr(r.fare.sedan) : "Quote"}</b><span>from, all-in</span></li></ul>` : "";
+  const html = `<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- @include head.html -->
+  <title>${esc(p.title)}</title>
+  <meta name="description" content="${esc(p.description)}" />
+  ${schema}
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body data-page="site"${tool ? ` data-tool-page="${tool}"` : ""}>
+  <!-- @include chrome.html -->
+  <div class="readbar" aria-hidden="true"><div class="readbar__road"><span class="readbar__fill"></span>${secs.map((s, i) => `<i style="left:${((i + 0.5) / Math.max(secs.length, 1) * 100).toFixed(2)}%" data-flag="s${i + 1}"></i>`).join("")}<span class="readbar__cab">${CAB}</span></div></div>
+  <main id="main">
+    <header class="ph site__hero${r ? " site__hero--route" : ""}">
+      <div class="dz" data-doodles="${r ? "pin,car,sign,peak" : "sun,peak,compass,squig"}"></div>
+      <svg class="site__road" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true"><path class="site__roadpath" d="${ROAD}"/><path class="site__dash" d="${ROAD}"/></svg>
+      <span class="site__cab" aria-hidden="true">${CAB}</span>
+      ${r ? `<span class="site__pin site__pin--a" aria-hidden="true">${esc(r.origin)}</span><span class="site__pin site__pin--b" aria-hidden="true">${esc(r.destination)}</span>` : ""}
+      <div class="wrap ph__in">
+        ${crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb" data-up>${crumbs.map((c, i) => { const h = c.item.replace("%SITE%", "").replace(/(.)\/$/, "$1") || "/"; return i < crumbs.length - 1 ? (exists.has(h) ? `<a href="${h}">${esc(c.name)}</a>` : `<span>${esc(c.name)}</span>`) + `<span>/</span>` : `<span>${esc(c.name)}</span>`; }).join("")}</nav>` : ""}
+        ${p.kicker ? `<p class="kicker" data-up>${esc(p.kicker)}</p>` : ""}
+        <h1 class="site__h1" data-h1>${esc(p.h1)}</h1>
+        ${p.lead ? `<p class="lead" data-up>${relink(p.lead)}</p>` : ""}
+        ${stats}
+        <div class="site__cta" data-up>
+          <a class="btn btn--wa magnetic" href="${WA}?text=${encodeURIComponent(`Hi, I'd like a quote: ${p.h1}`)}" target="_blank" rel="noopener" data-cursor="Chat">WhatsApp for a quote</a>
+          <a class="btn btn--ghost" href="tel:+919258912169">Call +91 92589 12169</a>
+        </div>
+      </div>
+    </header>
+    ${r ? fares(r) : ""}
+    ${tool ? `<section class="site__tool"><div class="wrap"><div data-tool="${tool}"></div></div></section>` : ""}
+    <div class="post__body">
+      <div class="wrap post__grid${toc ? "" : " post__grid--solo"}">
+        ${toc ? `<aside class="toc"><div class="toc__in"><p class="kicker">On this page</p><ol>${toc}</ol></div></aside>` : ""}
+        <article class="prose">
+          ${p.intro ? `<div class="prose__intro">${relink(p.intro)}</div>` : ""}${r ? body.replace(`<h3>${r.origin}${r.destination}</h3>`, `<h3>${esc(r.origin)} → ${esc(r.destination)}</h3>`) : body}
+          <aside class="ticket" data-paper>
+            <span class="ticket__stub" aria-hidden="true">Uttarakhand Cab 24/7 · Admit one</span>
+            <div class="ticket__body">
+              <p class="kicker">Fixed fare · no hidden charges</p>
+              <h2 class="ticket__h">Book it in one message.</h2>
+              <p>Fuel, tolls, driver allowance and state taxes included; parking extra at actuals. Available 24/7.</p>
+              <div class="ticket__btns">
+                <a class="btn btn--wa magnetic" href="${WA}?text=${encodeURIComponent(`Hi, I want to book: ${p.h1}`)}" target="_blank" rel="noopener">Book on WhatsApp</a>
+                <a class="btn btn--ghost" href="tel:+919258912169">Call now</a>
+              </div>
+            </div>
+            <span class="ticket__stamp" data-slap aria-hidden="true">24/7</span>
+          </aside>
+        </article>
+      </div>
+    </div>
+    ${related(p)}
+  </main>
+  <!-- @include footer.html -->
+</body>
+</html>
+`;
+  const target = resolve(root, p.path.slice(1), "index.html");
+  if (existsSync(target) && !(existsSync(MANIFEST) && JSON.parse(readFileSync(MANIFEST, "utf8")).includes(p.path))) { console.warn(`skip ${p.path}: a hand-made page already lives there`); continue; }
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, html);
+  written.push(p.path);
+}
+writeFileSync(MANIFEST, JSON.stringify(written.sort(), null, 1) + "\n");
+// generated pages stay out of git (content/site is the source): keep the list in .gitignore between markers
+const gi = resolve(root, ".gitignore"), A = "# >>> generated by scripts/site.mjs", B = "# <<< generated by scripts/site.mjs";
+const cur = existsSync(gi) ? readFileSync(gi, "utf8") : "";
+const block = `${A}\n${written.sort().map((p) => `${p}/index.html`).join("\n")}\n${B}`;
+const next = cur.includes(A) ? cur.replace(new RegExp(`${A}[\\s\\S]*?${B}`), block) : cur.trimEnd() + "\n\n" + block + "\n";
+if (next !== cur) writeFileSync(gi, next);
+console.log(`site: ${pages.length} pages`);

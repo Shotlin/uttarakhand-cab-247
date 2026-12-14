@@ -1,0 +1,74 @@
+{
+ "path": "/taxi/to/badrinath",
+ "title": "Taxi to Badrinath | Compare Fares & Routes",
+ "description": "Every way to reach Badrinath by taxi. Compare fixed fares, distances and travel times from Delhi NCR and the Uttarakhand gateway hubs. Book a verified hill driver 24/7.",
+ "h1": "Taxi to Badrinath",
+ "kicker": "",
+ "lead": "Compare taxi routes to Badrinath Dham. The temple opens roughly April to November — routes stay listed year-round so you can plan and pre-book.",
+ "intro": "<p>Seasonal destination. Open window: Apr–Nov. Pre-booking open year-round.</p>\n",
+ "sections": [
+  {
+   "kicker": "Quick Answer",
+   "heading": "How do I reach Badrinath by taxi, and how much does it cost?",
+   "html": "<p>Badrinath can be reached by fixed-fare taxi from Delhi NCR and the Uttarakhand gateway hubs (Dehradun, Rishikesh, Haridwar). Fares start from around ₹9,000 for a sedan. All fares are all-inclusive with verified hill-route drivers. Badrinath is a seasonal destination (open Apr–Nov); routes stay listed year-round for pre-booking.</p>\n<p>DestinationBadrinath</p>\n<p>Origins servedDelhi NCR + Dehradun, Rishikesh, Haridwar</p>\n<p>Fares from₹9,000</p>\n<p>Open windowApr–Nov</p>\n<p>Uttarakhand Cab 24/7 — Updated 2026</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "Single-journey bookings",
+   "heading": "Need a one-way drop to Badrinath?",
+   "html": "<p>Compare the available pickup cities and request a route-specific one-way quotation.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Ways to Reach Badrinath",
+   "html": "<p>Interstate route520 km · 13 – 15 hours</p>\n<h3>DelhiBadrinath</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)₹13,000SUV (Ertiga)₹16,000Innova CrystaRecommended₹20,000Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n<p>Gateway route295 km · 9 – 10 hours</p>\n<h3>RishikeshBadrinath</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)₹9,000SUV (Ertiga)₹12,000Innova CrystaRecommended₹15,000Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n<p>Gateway route320 km · 10 – 12 hours</p>\n<h3>HaridwarBadrinath</h3>\n<p>Vehicle-wise one-way fare</p>\n<p>INR</p>\n<p>Sedan (Dzire / Aura)₹9,000SUV (Ertiga)₹12,000Innova CrystaRecommended₹15,000Tempo TravellerQuote on request</p>\n<p>Select a vehicle fare to view details and booking options</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "About Badrinath",
+   "html": "<p>Compare taxi routes to Badrinath Dham. The temple opens roughly April to November — routes stay listed year-round so you can plan and pre-book.</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Taxi to Badrinath FAQs",
+   "html": "",
+   "faq": true
+  }
+ ],
+ "faqs": [
+  [
+   "How can I reach Badrinath by taxi?",
+   "You can reach Badrinath by fixed-fare taxi from Delhi NCR (Delhi, Noida, Gurugram, Ghaziabad, Faridabad) and from the Uttarakhand gateway hubs of Dehradun, Rishikesh and Haridwar. Compare the routes below for distance, time and fare."
+  ],
+  [
+   "What is the best vehicle for a trip to Badrinath?",
+   "Badrinath involves high-altitude mountain driving, so a 7-seater Innova Crysta is the recommended vehicle for comfort, ground clearance and luggage. Sedans and Ertiga SUVs suit smaller groups in good weather."
+  ],
+  [
+   "Are taxi fares to Badrinath fixed?",
+   "Yes. Every route to Badrinath is quoted as a fixed, all-inclusive fare with no hidden charges."
+  ],
+  [
+   "When is the best time to travel to Badrinath?",
+   "Badrinath is best visited during its open season (Apr–Nov). Routes stay listed year-round so you can plan and pre-book in advance."
+  ],
+  [
+   "How do I reach Badrinath by taxi, and how much does it cost?",
+   "Badrinath can be reached by fixed-fare taxi from Delhi NCR and the Uttarakhand gateway hubs (Dehradun, Rishikesh, Haridwar). Fares start from around ₹9,000 for a sedan. All fares are all-inclusive with verified hill-route drivers. Badrinath is a seasonal destination (open Apr–Nov); routes stay listed year-round for pre-booking. Destination: Badrinath. Origins served: Delhi NCR + Dehradun, Rishikesh, Haridwar. Fares from: ₹9,000. Open window: Apr–Nov. Source: Uttarakhand Cab 24/7 — Updated 2026."
+  ]
+ ],
+ "schemaTypes": [
+  "BreadcrumbList",
+  "FAQPage",
+  "WebPage",
+  "ItemList",
+  "LocalBusiness",
+  "WebSite",
+  "Organization",
+  "SiteNavigationElement"
+ ],
+ "ogImage": "/api/og?layout=standard&title=Taxi%20to%20Badrinath&description=Compare%20every%20taxi%20route%20to%20Badrinath%20with%20fixed%2C%20all-inclusive%20fares.&type=route&location=Badrinath"
+}

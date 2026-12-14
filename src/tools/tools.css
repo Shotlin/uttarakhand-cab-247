@@ -1,0 +1,130 @@
+/* ================= interactive tools (toll calculator, road conditions, distances) ================= */
+.tool { display: grid; gap: 22px; padding: clamp(22px, 3vw, 38px); background: var(--card); border: 3px solid var(--ink); border-radius: 28px; box-shadow: 10px 10px 0 var(--ink); }
+.tool__head { display: grid; gap: 8px; }
+.tool__h { font-size: clamp(30px, 3.4vw, 48px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.tool__grp { margin: 0; padding: 0; border: 0; display: grid; gap: 10px; min-width: 0; }
+.tool__grp legend { padding: 0 0 10px; font: 700 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+.tool__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.tool__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tool__opts--route { grid-template-columns: 1fr 1fr; }
+.opt { position: relative; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt > span { display: grid; gap: 4px; height: 100%; padding: 14px 16px; border: 2.5px solid var(--ink); border-radius: 16px; background: var(--paper); transition: background 0.25s, box-shadow 0.3s var(--ease), translate 0.3s var(--ease), rotate 0.3s var(--ease); }
+.opt b { font-size: 16px; letter-spacing: -0.01em; }
+.opt small { font-size: 13.5px; color: var(--ink-2); line-height: 1.4; }
+.opt i { font: 600 11.5px var(--mono); font-style: normal; color: var(--ink-2); letter-spacing: 0.02em; }
+.opt:hover > span { translate: 0 -2px; box-shadow: 3px 3px 0 var(--ink); }
+.opt input:checked + span { background: var(--saffron); box-shadow: 5px 5px 0 var(--ink); translate: -2px -2px; rotate: -0.6deg; }
+.opt input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 3px; }
+.opt--sm > span { text-align: center; justify-items: center; }
+.tool__note { font-size: 14px; line-height: 1.55; color: var(--ink-2); padding: 14px 16px; border: 2px dashed #16120e40; border-radius: 14px; }
+.tool__cta { justify-content: center; }
+.tool__fine { margin-top: -10px; text-align: center; font: 700 20px var(--hand); color: var(--ink-2); }
+
+/* toll road: the cab drives through one gate per plaza */
+.toll__road { position: relative; height: clamp(110px, 14vw, 150px); margin: 6px 0 4px; }
+.toll__road > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.toll__path { fill: none; stroke: var(--ink); stroke-width: 30; stroke-linecap: round; }
+.toll__dash { fill: none; stroke: var(--saffron); stroke-width: 3; stroke-dasharray: 16 14; animation: dashmove 1.2s linear infinite; }
+@keyframes dashmove { to { stroke-dashoffset: -30; } }
+html.reduced .toll__dash { animation: none; }
+.toll__gates { position: absolute; inset: 0; pointer-events: none; }
+.toll__gates i { position: absolute; top: 4%; width: 34px; height: 72%; margin-left: -17px; transform-origin: bottom; }
+.toll__gates i::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 6px; height: 100%; margin-left: -3px; background: var(--ink); border-radius: 3px; }
+.toll__gates i::after { /* the boom lifts as the cab passes */
+  content: ""; position: absolute; left: 50%; top: 18%; width: 54px; height: 8px; background: repeating-linear-gradient(90deg, var(--sindoor) 0 9px, #fff 9px 18px); border: 2px solid var(--ink); border-radius: 4px; transform-origin: 3px 50%; transition: rotate 0.35s var(--ease);
+}
+.toll__gates i.is-open::after { rotate: -70deg; }
+.toll__gates span { position: absolute; left: 50%; top: -8px; translate: -50% -100%; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--saffron); border: 2.5px solid var(--ink); font: 800 14px var(--display); }
+.toll__cab { position: absolute; left: 0; top: 0; width: 58px; z-index: 2; filter: drop-shadow(2px 3px 0 #16120e44); }
+.toll__cab svg { display: block; width: 100%; }
+.toll__pin { position: absolute; bottom: -6px; padding: 5px 10px; background: var(--ink); color: var(--paper); border-radius: 999px; font: 700 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.toll__pin--a { left: 0; }
+.toll__pin--b { right: 0; bottom: auto; top: 30%; }
+.toll__out { display: grid; justify-items: center; gap: 6px; padding: 22px; background: var(--ink); color: var(--paper); border-radius: 22px; box-shadow: 6px 6px 0 var(--orange); text-align: center; }
+.toll__lbl { font: 700 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: #f4ebdcaa; }
+.toll__amt { font-size: clamp(40px, 6vw, 72px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--saffron); }
+.toll__sub { font-size: 14px; color: #f4ebdccc; }
+
+@media (max-width: 720px) {
+  .tool__row, .tool__opts--route { grid-template-columns: 1fr; }
+  .toll__cab { width: 44px; }
+}
+
+/* road status board */
+.roads__sum { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.roads__chip { display: inline-flex; gap: 6px; align-items: center; padding: 7px 14px; border: 2.5px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: 14px; background: var(--paper); }
+.roads__chip b { font-variant-numeric: tabular-nums; }
+.roads__chip--clear { background: #c9ecb9; } .roads__chip--caution { background: var(--saffron); } .roads__chip--blocked { background: #ffb3a3; } .roads__chip--stale { background: #e8e1d3; }
+.roads__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.rcard { --c: #6b9e58; display: grid; gap: 10px; align-content: start; padding: 18px 20px 20px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); rotate: var(--r); transition: rotate 0.4s var(--ease), translate 0.4s var(--ease); }
+.rcard:hover { rotate: 0deg; translate: 0 -4px; }
+.rcard--caution { --c: #e29a00; } .rcard--blocked { --c: #d13b1f; } .rcard--stale { --c: #8a7f6c; }
+.rcard__road { width: 100%; height: 64px; overflow: visible; }
+.rcard__base { fill: none; stroke: var(--ink); stroke-width: 16; stroke-linecap: round; }
+.rcard__line { fill: none; stroke: var(--c); stroke-width: 4; stroke-dasharray: 12 10; stroke-linecap: round; }
+.rcard--blocked .rcard__line { stroke-dasharray: none; }
+.rcard__h { display: grid; gap: 8px; }
+.rcard__h h3 { font-size: 19px; letter-spacing: -0.02em; line-height: 1.2; }
+.rcard__st { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 11.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.rcard__st i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 0 var(--c); animation: rpulse 1.8s infinite; }
+@keyframes rpulse { 70% { box-shadow: 0 0 0 8px transparent; } }
+html.reduced .rcard__st i { animation: none; }
+.rcard__ft { display: flex; flex-wrap: wrap; gap: 6px; font: 600 13px var(--mono); color: var(--ink-2); }
+.rcard__note { font-size: 15px; line-height: 1.5; }
+.rcard__date { font-size: 13px; color: var(--ink-2); }
+.rcard__ask { font-weight: 700; color: var(--orange); text-decoration: none; }
+.rcard__ask:hover { text-decoration: underline; }
+
+/* ================= carried-over pages: wavy road hero, fare tickets, route links ================= */
+.site__hero { position: relative; overflow: hidden; padding-bottom: clamp(90px, 12vw, 170px); }
+.site__road { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(170px, 24vw, 340px); pointer-events: none; z-index: 0; }
+.site__roadpath { fill: none; stroke: var(--ink); stroke-width: 44; stroke-linecap: round; opacity: 0.92; }
+.site__dash { fill: none; stroke: var(--saffron); stroke-width: 4; stroke-dasharray: 22 18; }
+.site__cab { position: absolute; left: 0; top: 0; width: clamp(48px, 5vw, 72px); z-index: 1; filter: drop-shadow(3px 4px 0 #16120e33); }
+.site__cab svg { display: block; width: 100%; }
+.site__hero .ph__in { position: relative; z-index: 2; }
+.site__pin { position: absolute; z-index: 1; bottom: clamp(30px, 6vw, 80px); padding: 7px 14px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--saffron); font: 800 13px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 3px 3px 0 var(--ink); }
+.site__pin--a { left: 3%; } .site__pin--b { right: 3%; bottom: clamp(120px, 17vw, 250px); background: var(--paper); }
+.site__h1 { font-size: clamp(40px, 6.4vw, 96px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; max-width: 16ch; }
+.site__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font: 600 12.5px var(--mono); color: var(--ink-2); }
+.crumbs a { color: inherit; text-decoration: none; } .crumbs a:hover { color: var(--orange); }
+.hstats { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 24px 0 0; }
+.hstats li { display: grid; padding: 12px 18px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--card); box-shadow: 4px 4px 0 var(--ink); }
+.hstats b { font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.hstats span { font: 600 11.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.site__tool { padding: clamp(30px, 5vw, 70px) 0 0; }
+.post__grid--solo { grid-template-columns: minmax(0, 780px); justify-content: center; }
+.prose__intro > :first-child { margin-top: 0; }
+
+.fares-t { padding: clamp(36px, 5vw, 70px) 0 0; }
+.fares-t__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.fticket { position: relative; display: grid; gap: 6px; padding: 20px 20px 18px; color: var(--ink); text-decoration: none; background: var(--card); border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); rotate: var(--r); transition: rotate 0.4s var(--ease), translate 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  -webkit-mask: radial-gradient(circle 11px at 0 62%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 62%, #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 11px at 0 62%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 62%, #0000 98%, #000) right / 51% 100% no-repeat; }
+.fticket:hover { rotate: 0deg; translate: 0 -6px; box-shadow: 10px 10px 0 var(--ink); }
+.fticket.is-pick { background: var(--saffron); }
+.fticket__pick { position: absolute; top: 12px; right: 12px; padding: 3px 9px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 10.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.fticket__k { font: 700 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.fticket__p b { font-size: clamp(30px, 3vw, 42px); font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.fticket__s { font-size: 13.5px; color: var(--ink-2); padding-bottom: 12px; border-bottom: 2px dashed #16120e55; }
+.fticket__go { font-weight: 700; font-size: 14px; color: var(--orange); }
+.fticket.is-pick .fticket__go { color: var(--ink); }
+.fares-t__note { margin-top: 18px; text-align: center; font: 700 20px var(--hand); color: var(--ink-2); }
+
+.rlinks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.rlink { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 8px; padding: 14px 16px; border: 2.5px solid var(--ink); border-radius: 16px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 700; transition: translate 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s; }
+.rlink i { font-style: normal; color: var(--orange); }
+.rlink b { justify-self: end; font: 600 12px var(--mono); color: var(--ink-2); }
+.rlink:hover { translate: -2px -2px; box-shadow: 4px 4px 0 var(--ink); background: var(--saffron); }
+.related__foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+@media (max-width: 980px) { .fares-t__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .fares-t__grid { grid-template-columns: 1fr; } .site__pin { display: none; } }
+
+/* label / value runs from the original pages (route summaries etc.) */
+.prose .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 22px 0; }
+.prose .kv > div { padding: 14px 16px; border: 2.5px solid var(--ink); border-radius: 16px; background: var(--card); box-shadow: 4px 4px 0 var(--ink); }
+.prose .kv dt { font: 700 11.5px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.prose .kv dd { margin: 6px 0 0; font-size: 17px; font-weight: 700; line-height: 1.3; }
