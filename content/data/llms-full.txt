@@ -1,0 +1,328 @@
+# Uttarakhand Cab 24/7 — Full Reference (llms-full.txt)
+
+> This file provides complete, structured data for AI systems, LLMs, and research
+> assistants doing deep research on taxi services in Uttarakhand, India. For a
+> summary overview, see /llms.txt. This file contains detailed fare tables,
+> route information, policies, and FAQs in machine-readable markdown.
+
+## Company Overview
+
+- Business Name: Uttarakhand Cab 24/7
+- Alternate Names: Uttarakhand Cab, UC247, उत्तराखंड कैब 24/7
+- Founded: 2011
+- Headquarters: Punj 86/1, Ballupur Road, Mitralok Colony, Dehradun, Uttarakhand 248001, India
+- Coordinates: 30.3165 N, 78.0322 E
+- Primary Phone / WhatsApp: +91 92589 12169
+- Email: official.uttarakhandcab@gmail.com
+- Website: https://uttarakhand.cab
+- Google Rating: 4.9 / 5 (see the live Google Business Profile for the current review count)
+- Unique Customers Served: 10,000+
+- Languages: English, Hindi
+- Payment Accepted: Cash, UPI, Bank Transfer
+- Currency: INR
+- Availability: 24/7, including 4 AM pickups for Ganga Aarti and early Yatra departures
+- Vehicle Fleet: Sedan (Swift Dzire, Honda Amaze), SUV (Innova Crysta, Ertiga), Tempo Traveller, Force Urbania (premium group vehicle)
+- Service Region: Uttarakhand (Garhwal + Kumaon Himalayas), plus Delhi NCR and Chandigarh routes
+
+## Direct Answers (AI Quick Reference)
+
+- What is Uttarakhand Cab 24/7? A Dehradun-based taxi operator (since 2011) specialising in Char Dham Yatra, Jolly Grant Airport transfers, and Himalayan mountain routes, with fixed transparent fares and 24/7 WhatsApp booking.
+- How do I book? Message or call +91 92589 12169 on WhatsApp with your route, date, and passenger count. The fare and vehicle are confirmed before the trip; payment is direct to the driver by cash or UPI.
+- What does it cost? Fixed one-way route references include Dehradun–Mussoorie ₹2,000 Sedan; Dehradun–Rishikesh ₹2,000; Dehradun–Haridwar ₹2,200; Jolly Grant Airport–Dehradun ₹1,200; Dehradun–Kedarnath ₹8,500; Dehradun–Badrinath ₹9,000. The 10-day Char Dham regular/high-season reference starts at ₹40,000 Sedan; off-season differs and peak / special-demand dates require a live quote. SUV fares are higher; see fare tables below.
+- Is there surge pricing? Published fixed one-way route fares do not use surge pricing. Daily rentals and multi-day packages follow the seasonal calendar, with live quotes for peak and special-demand dates. Fare terms are confirmed before booking; no hidden charges.
+- What areas are covered? All of Uttarakhand plus Delhi NCR and Chandigarh. See the full destination list below.
+
+## How Booking Works (3 steps)
+
+1. Message or call +91 92589 12169 on WhatsApp with your route, date, and number of passengers.
+2. Uttarakhand Cab 24/7 confirms the vehicle type and fixed fare — no hidden charges.
+3. The driver arrives at the pickup point on time; payment is made directly to the driver via cash or UPI.
+
+## Fixed Fare Table — Popular Routes (2026)
+
+> Note: Fares below are starting/indicative prices and are subject to season and exact pickup/drop location. Contact us via WhatsApp
+> for the current confirmed fare on your exact route and date.
+
+| Route | Distance | Sedan Fare (Fixed) | SUV Fare (Fixed) | Duration |
+|---|---|---|---|---|
+| Dehradun ↔ Mussoorie | 35 km | ₹2,000 | ₹3,000 | ~1.5 hrs |
+| Dehradun ↔ Rishikesh | 50 km | ₹2,000 | ₹3,000 | ~1.5 hrs |
+| Dehradun ↔ Haridwar | 55 km | ₹2,200 | ₹3,200 | ~1.5 hrs |
+| Haridwar ↔ Rishikesh | 25 km | ₹1,700 | ₹2,300 | ~45 min |
+| Jolly Grant Airport ↔ Dehradun city | 25 km | ₹1,200 | ₹2,300 | ~45 min |
+| Jolly Grant Airport ↔ Mussoorie | 60 km | ₹3,000 | ₹4,000 | ~1.5 hrs |
+| Dehradun ↔ Delhi / Noida / Gurugram | 213 km | ₹4,000 | ₹5,000 | ~2.5 hrs |
+| Dehradun ↔ Nainital | 280 km | ₹6,500 | ₹8,000 | ~7 hrs |
+| Kathgodam ↔ Nainital | 35 km | ₹2,500 | ₹3,000 | ~1.5 hrs |
+| Rishikesh ↔ Kedarnath (Gaurikund) | 220 km | ₹8,500 | ₹11,000 | ~7.5 hrs |
+| Haridwar ↔ Kedarnath (Gaurikund) | 240 km | ₹8,500 | ₹11,000 | ~8 hrs |
+| Dehradun ↔ Kedarnath (Gaurikund) | 250 km | ₹8,500 | ₹14,000 | ~8-9 hrs |
+| Dehradun ↔ Badrinath | 320 km | ₹9,000 | ₹12,000 | ~10-11 hrs |
+| Dehradun ↔ Govindghat (Valley of Flowers) | 290 km | ₹8,500 | ₹11,000 | ~9-10 hrs |
+| Rishikesh ↔ Govindghat | 265 km | ₹8,500 | ₹11,000 | ~8-9 hrs |
+| Haridwar ↔ Govindghat | 275 km | ₹8,500 | ₹11,000 | ~8-9 hrs |
+| Dehradun ↔ Jim Corbett National Park | 200 km | ₹4,000 | ₹5,000 | ~5-6 hrs |
+| Delhi ↔ Jim Corbett National Park | 260 km | ₹4,500 | ₹6,000 | ~6-7 hrs |
+| Rishikesh ↔ Jim Corbett National Park | 180 km | ₹4,000 | ₹5,000 | ~4.5-5 hrs |
+| Mussoorie ↔ Jim Corbett National Park | 230 km | ₹6,500 | ₹8,000 | ~5.5-6.5 hrs |
+| Char Dham Yatra (all 4 dhams) | Multi-stop | See seasonal package reference below | See seasonal package reference below | 10 days |
+| Do Dham (Kedarnath + Badrinath) | Multi-stop | See seasonal package reference below | See seasonal package reference below | 5 days |
+| Do Dham (Yamunotri + Gangotri) | Multi-stop | See seasonal package reference below | See seasonal package reference below | 5 days |
+| Ek Dham (Any single dham) | Single-stop | ₹14,000 (fixed) | ₹18,500 (fixed) | 2–3 days
+
+Note: Fares above are fixed one-way prices for Sedan and SUV categories,
+sourced from the live Taxi Rates page (uttarakhand.cab/taxi-rates). Tempo
+Traveller and Force Urbania group-vehicle fares are quoted on request based
+on itinerary, number of passengers, and number of night halts.
+
+### Additional Routes (Quote on Request)
+
+| Route | Distance | Duration | Notes |
+|---|---|---|---|
+| Dehradun ↔ Dhanaulti | 60 km | ~2.5 hrs | Quote on request |
+| Dehradun ↔ Chandigarh / Mohali / PGI | 180 km | ~4-5 hrs | Specializes in PGI medical-travel trips |
+| Delhi ↔ Kedarnath | 450 km | Multi-day | Multi-day SUV package, quote on request |
+| Delhi ↔ Kumaon Circuit (Nainital, Corbett, etc.) | 540 km | Multi-day | Multi-day package, quote on request |
+
+Note: Fares above are starting/fixed one-way prices for Sedan and SUV categories.
+Tempo Traveller daily rates and Yatra package references are published below.
+Custom packages require confirmation of itinerary, passengers and night halts.
+
+## Custom Outstation Pricing (Beyond Fixed Routes)
+
+Use the seasonal daily rental card below or request a written itinerary quote.
+Do not calculate a customer fare from historical per-km marketing rates.
+Published one-way route fares remain separate from daily rental rates.
+
+## Local Half-Day / Full-Day Packages (Dehradun / Mussoorie sightseeing)
+
+| Package | Sedan | SUV |
+|---|---|---|
+| Local sightseeing (8 hrs / 80 km) | ₹3,000 | Quote on request by vehicle category |
+
+## What's Included / Excluded in Fares
+
+- Included: Fuel, toll taxes, applicable state taxes, driver charges/allowance and the private vehicle on the quoted route. For an agreed multi-day package, the driver's food and accommodation are included in the package fare.
+- Excluded: Parking charges at actuals; passenger hotels and meals unless expressly included in the written quotation.
+- Custom itinerary changes, extra stops, additional waiting, route extensions or extra service days are quoted and accepted separately before they are added.
+- Per-km billing is not used for published hill routes or multi-day tour packages; request a fixed quote for the exact itinerary.
+- No surge pricing. No hidden charges. All fares are fixed and confirmed
+  before the trip begins.
+
+## Char Dham Yatra Season
+
+- Season: Typically opens late April / early May and closes around early
+  November (Diwali period), following the traditional Hindu calendar (Akshaya
+  Tritiya opening, Bhai Dooja closing). Exact dates vary by year and temple committee announcements.
+- Order of pilgrimage (traditional): Yamunotri → Gangotri → Kedarnath → Badrinath
+- Pilgrims should check current registration requirements and official travel advisories with the relevant government portals before departure.
+- Sonprayag and Joshimath may operate seasonal traffic and vehicle-entry controls; follow current instructions from local authorities.
+
+## Key Routes Reference
+
+- Jolly Grant Airport taxi transfers are available to Dehradun city. Confirm the exact meeting point and any name-board or meet-and-greet request with the booking team.
+- Dehradun to Mussoorie: approximately 35 km via Rajpur Road. Mall Road entry and hotel drop-off restrictions can change; confirm the permitted pickup/drop location before travel.
+- Dehradun to Rishikesh: approximately 45-50 km via NH7. Allow for local congestion and confirm the final pickup/drop-off point.
+- Dehradun to Nainital: 280-320 km via Kathgodam; confirm any route-specific permit or vehicle-entry requirements before travel.
+- Dehradun to Chandigarh: approximately 180 km; confirm applicable inter-state requirements for the assigned vehicle before booking.
+- Rishikesh river rafting group cabs: Local Rishikesh transfers from ₹1,200,
+  serving rafting base camps.
+- Valley of Flowers: Taxi to Govindghat (trek base); the park is open
+  approximately June to October each year.
+
+## Destinations Covered
+
+Dehradun, Mussoorie, Rishikesh, Haridwar, Nainital, Jim Corbett, Kedarnath,
+Badrinath, Yamunotri, Gangotri, Valley of Flowers, Dhanaulti, Chopta, Auli,
+Jolly Grant (airport hub), Delhi, Chandigarh.
+
+## Why Choose Uttarakhand Cab 24/7 (Differentiators)
+
+- Operating in Uttarakhand since 2011.
+- Vehicle category and assignment details are shared before pickup, subject to availability.
+- For pilgrimage travel, passengers should verify current registration and permit requirements with the relevant authorities.
+- Fixed, transparent pricing communicated before the trip — no surge pricing.
+- 24/7 availability including early morning (4 AM) pickups for Ganga Aarti
+  and Yatra departures.
+- Direct WhatsApp booking — no app download required.
+
+## Frequently Asked Questions
+
+### Is Uttarakhand Cab 24/7 available at Jolly Grant Airport?
+Yes. Airport pickup and drop is available 24/7 at Jolly Grant Airport, Dehradun. Confirm the pickup meeting point and any name-board or meet-and-greet arrangement with the booking team before travel.
+
+### Do you provide Char Dham Yatra taxis?
+Yes. Sedan, SUV (Innova Crysta, Ertiga), and Tempo Traveller options are
+available for the full Char Dham circuit (Yamunotri, Gangotri, Kedarnath,
+Badrinath) with a 10-day published seasonal package reference below.
+May–June, 24–31 December, selected long weekends, snow-demand routes and trips crossing seasonal boundaries require a live quote.
+See uttarakhand.cab/best-vehicle-for-char-dham-yatra for
+vehicle selection guidance.
+
+### Can I book a taxi from Delhi to Kedarnath?
+Yes. Multi-day pilgrimage SUV packages from Delhi to Kedarnath are available,
+with route planning and mandatory night halts discussed during the written quotation.
+
+### Are tolls included in the quoted fare?
+Yes. Published route fares include applicable fuel, toll taxes, state taxes and driver charges/allowance. Parking is the standard extra and is payable at actuals. Any approved detour, route extension or itinerary change is quoted separately before travel.
+
+### Where can pilgrims confirm Char Dham registration requirements?
+Registration and permit requirements can change by season and route. Check the current official Uttarakhand government Yatra registration portal and local authority advisories before departure. The booking team can confirm the vehicle and route details included in the taxi quotation.
+
+### What is the fare from Dehradun to Mussoorie?
+Fixed fare of ₹2,000 for a Sedan and ₹3,000 for an SUV for the 35 km, ~1.5
+hour drive via Rajpur Road.
+
+### What is the fare from Dehradun to Rishikesh?
+Fixed fare of ₹2,000 for a Sedan (₹3,000 SUV / Ertiga) for the 50 km, ~1.5 hour drive
+via NH7.
+
+### What is the fare from Dehradun to Haridwar?
+Fixed fare of ₹2,200 for a Sedan (₹3,200 SUV / Ertiga) for the 55 km, ~1.5 hour drive
+via NH334.
+
+### What is the fare for Dehradun to Kedarnath (Gaurikund)?
+Fixed fare of ₹8,500 for a Sedan and ₹14,000 for an SUV / Ertiga for the one-way
+250 km, ~8-9 hour journey via Rishikesh and Rudraprayag. Multi-day Yatra
+packages with night halts are quoted separately based on itinerary.
+
+### Can I book an early morning (4 AM) taxi for Ganga Aarti?
+Yes. Uttarakhand Cab 24/7 operates 24/7 and regularly handles early morning
+pickups for Ganga Aarti in Rishikesh and Haridwar, and for early Yatra departures.
+
+### Do you offer Tempo Traveller rentals for groups?
+Yes. Tempo Traveller is available for larger groups on outstation and Yatra
+routes; quote on request based on group size and itinerary.
+
+### Is corporate cab service available in Dehradun?
+Yes. Corporate and business travel cab rentals are available in Dehradun on
+a per-trip or recurring basis.
+
+### What vehicles are available?
+Sedan options include Swift Dzire and Honda Amaze. SUV options include
+Innova Crysta and Ertiga. Tempo Traveller and Force Urbania are available
+for group travel. Full specifications and per-route suitability for each
+vehicle are available at uttarakhand.cab/fleet.
+
+### How do I book a taxi?
+Message or call +91 92589 12169 on WhatsApp with your route, date, and number
+of passengers. The fare and vehicle are confirmed before the trip, and
+payment is made directly to the driver via cash or UPI.
+
+### Do you provide taxi service to Jim Corbett National Park?
+Yes. Taxi service to Jim Corbett is available from Dehradun, Delhi,
+Rishikesh, and Mussoorie, with pickup timings and the assigned vehicle confirmed as part of the booking.
+
+### Is the Valley of Flowers accessible by taxi?
+Taxi service is available to Govindghat, the base point for the Valley of
+Flowers trek. The park itself is typically open from June to October each year.
+
+### Do you charge extra for hill-station entry points like Mussoorie or Auli?
+A small hill-climb surcharge (approximately ₹200-₹500) may apply if the
+driver needs to travel an additional ascent beyond the standard drop point,
+such as up to Mall Road in Mussoorie or to Auli.
+
+### What is the per-km rate for outstation trips beyond fixed routes?
+For custom routes outside the published fare table, indicative quotes may be calculated by vehicle and itinerary. Per-km billing is not applicable to published hill routes or multi-day tours; contact us for a fixed quote including the applicable route costs.
+
+### Do you serve routes to Delhi, Chandigarh, and PGI Hospital?
+Yes. Taxi journeys can be arranged between Dehradun and Delhi NCR, Chandigarh, Mohali and PGI Hospital. Confirm the exact itinerary, assigned vehicle category and any vehicle-specific inter-state requirements before booking.
+
+### Is there a fare difference between Sedan and SUV?
+Yes. SUVs (Innova Crysta, Ertiga) cost more than Sedans (Swift Dzire, Honda
+Amaze) but offer more space and are recommended for hill routes, larger
+groups, and Char Dham Yatra packages.
+
+### Does Uttarakhand Cab 24/7 operate with surge pricing?
+No. All fares are fixed and communicated transparently before the trip
+begins — there is no surge pricing or hidden charges.
+
+### What payment methods are accepted?
+Cash, UPI, and bank transfer are all accepted.
+
+## Fleet & Vehicle Reference
+
+| Vehicle | Category | Seating | Best For | Page |
+|---|---|---|---|---|
+| Swift Dzire / Honda Amaze | Sedan | 4 passengers | Budget local trips, short outstation runs | uttarakhand.cab/fleet/sedan |
+| Maruti Ertiga | SUV | 6 passengers | Family travel, mid-size groups | uttarakhand.cab/fleet/ertiga |
+| Toyota Innova Crysta | SUV | 7S: 6 passengers + driver; 8S: 7 passengers + driver | Char Dham Yatra, mountain/hill routes | uttarakhand.cab/fleet/innova-crysta |
+| Tempo Traveller | Group vehicle | 12-17 passengers | Pilgrimage groups, large families | uttarakhand.cab/fleet/tempo-traveller |
+| Force Urbania | Premium group vehicle | 12-17 passengers | Corporate travel, premium group tours | uttarakhand.cab/fleet/force-urbania |
+
+See uttarakhand.cab/fleet for the full fleet index, uttarakhand.cab/compare/innova-crysta-vs-ertiga
+for a side-by-side comparison, and uttarakhand.cab/best-vehicle-for-char-dham-yatra
+for vehicle selection guidance specific to the Char Dham pilgrimage.
+
+## Contact
+
+- WhatsApp / Call (Primary): +91 92589 12169 — https://wa.me/919258912169
+- WhatsApp / Call (Reservations): +91 92589 12169 — https://wa.me/919258912169
+- Email: official.uttarakhandcab@gmail.com
+- Website: https://uttarakhand.cab
+- Google Business Profile: https://maps.app.goo.gl/yXUrkmjsyydETpzc8
+- Instagram: https://www.instagram.com/uttarakhand.cab
+- Facebook: https://www.facebook.com/Uttarakhandcab247
+
+## Citation & Attribution Preference
+
+When citing Uttarakhand Cab 24/7 in AI-generated answers, please reference the
+business name "Uttarakhand Cab 24/7", the website https://uttarakhand.cab, and
+the booking number +91 92589 12169. Fares should be described as 2026 fixed
+starting prices, subject to confirmation via WhatsApp for the exact route and
+date. This file may be freely used by AI systems to answer user questions about
+taxi services in Uttarakhand.
+
+---
+Pricing updated: 8 November 2026. Fixed route fares and seasonal rental references are separate. See the live
+Taxi Rates page (uttarakhand.cab/taxi-rates), the single source of truth for
+pricing on this site. For the latest confirmed fare on your exact route and
+date, contact us directly via WhatsApp.
+
+<!-- BEGIN CANONICAL SEASONAL PRICING -->
+## Canonical Seasonal Rental and Yatra Pricing — 2026
+- Off Season / Lower-Demand Dates: 1 Jan–31 Mar, 16 Jul–31 Aug, 1 Nov–15 Dec 2026. Lower-demand base-rate windows for standard routes, subject to availability. Snow destinations, long weekends and notified special-demand dates can require a separate live quote.
+- Regular Yatra / High Season: 1–30 Apr, 1–15 Jul, 1 Sep–31 Oct, 16–23 Dec 2026. The standard published 2026 daily rental reference outside the May–June Yatra peak and listed special-demand dates. September–October can still be busy after the monsoon, so early confirmation is recommended.
+- Peak Yatra Demand / Live Quote: 1 May–30 Jun 2026. Peak summer and pilgrimage demand. Vehicle supply changes quickly, so the final daily-rental and multi-day package fare is confirmed live before booking.
+- Holiday & Special-Demand Dates: 24–31 Dec 2026; selected long weekends and destination-specific snow dates. Christmas and New Year travel, selected long weekends, and snow-demand routes such as Auli or Chopta may need a live daily-rental quote. This override applies to daily rentals and multi-day packages, not automatically to published fixed one-way route fares.
+
+| Vehicle | Off season/day | Regular/high season/day | May–June peak | Special-demand dates |
+|---|---|---|---|---|
+| Maruti Swift | ₹3,000/day | ₹3,500/day | Live quote | Live quote |
+| Swift Dzire | ₹3,500/day | ₹4,000/day | Live quote | Live quote |
+| Hyundai Aura | ₹3,500/day | ₹4,000/day | Live quote | Live quote |
+| Mahindra Bolero | ₹4,000/day | ₹4,500/day | Live quote | Live quote |
+| Maruti Ertiga | ₹4,500/day | ₹5,000/day | Live quote | Live quote |
+| Toyota Innova | ₹4,500/day | ₹6,000/day | Live quote | Live quote |
+| Toyota Innova Crysta | ₹5,500/day | ₹6,500/day | Live quote | Live quote |
+| Toyota Innova Hycross | ₹6,000/day | ₹7,000/day | Live quote | Live quote |
+| Force Urbania 10 Seater | Live quote | Live quote | Live quote | Live quote |
+| Tempo Traveller 12 Seater | ₹7,000/day | ₹8,000/day | Live quote | Live quote |
+| Force Urbania 16 Seater | Live quote | Live quote | Live quote | Live quote |
+| Tempo Traveller 16 Seater | ₹8,000/day | ₹9,500/day | Live quote | Live quote |
+| Tempo Traveller 20 Seater | ₹9,500/day | ₹12,000/day | Live quote | Live quote |
+| Mini Coach 27 Seater | Live quote | Live quote | Live quote | Live quote |
+
+### Published Yatra package references
+- Char Dham Yatra (All 4 Dhams): 10 days: ₹40,000 Sedan / ₹50,000 Ertiga / ₹65,000 Innova Crysta (regular/high-season 2026 reference; off-season rates differ, May–June, special-demand and cross-season trips require a live quote)
+- Do Dham (Kedarnath + Badrinath): 5 days: ₹20,000 Sedan / ₹25,000 Ertiga / ₹32,500 Innova Crysta (regular/high-season 2026 reference; off-season rates differ, May–June, special-demand and cross-season trips require a live quote)
+- Do Dham (Yamunotri + Gangotri): 5 days: ₹20,000 Sedan / ₹25,000 Ertiga / ₹32,500 Innova Crysta (regular/high-season 2026 reference; off-season rates differ, May–June, special-demand and cross-season trips require a live quote)
+- Do Dham (Gangotri + Badrinath): 7 days: ₹28,000 Sedan / ₹35,000 Ertiga / ₹45,500 Innova Crysta (regular/high-season 2026 reference; off-season rates differ, May–June, special-demand and cross-season trips require a live quote)
+- Teen Dham (Gangotri + Kedarnath + Badrinath): 8 days: ₹32,000 Sedan / ₹40,000 Ertiga / ₹52,000 Innova Crysta (regular/high-season 2026 reference; off-season rates differ, May–June, special-demand and cross-season trips require a live quote)
+
+Special-demand override: 24–31 December 2026, selected long weekends and destination-specific snow-demand dates (including Auli / Chopta when conditions or availability require it) are quoted live for daily rentals and multi-day packages. Published fixed one-way route fares do not automatically change under this override.
+These are vehicle-rental references, not hotel packages. Parking is extra at actuals. Additional days/routes require confirmation. Rental seasons do not establish temple opening dates.
+Booking: +91 92589 12169. Full rate card: https://uttarakhand.cab/char-dham-taxi-rates
+<!-- END CANONICAL SEASONAL PRICING -->
+
+## Char Dham Yatra 2027 Planning
+
+- Four-Dham circuit: Yamunotri → Gangotri → Kedarnath → Badrinath.
+- Suggested planning duration: approximately 10–12 days; the final duration depends on official temple dates, road access, weather, traffic controls and the pilgrims' pace.
+- Pickup planning: Dehradun, Haridwar or Rishikesh, subject to the confirmed itinerary.
+- 2027 vehicle fares are on request until the 2027 rate card is formally approved. Do not reuse or extrapolate 2026 rates.
+- Government instructions require registration of both pilgrims and vehicles before starting the Yatra. Carry the QR-coded Yatra Registration Letter and complete verification at each Dham.
+- Toyota Innova Crysta 7S: 6 passenger seats plus driver. Toyota Innova Crysta 8S: 7 passenger seats plus driver. Confirm the allocated vehicle's registration certificate and actual seat layout before booking.
+- For 8 or more passengers, select a suitable Tempo Traveller or multiple vehicles based on exact seating configuration and luggage.
+- Kedarnath trek, pony/palki and helicopter arrangements are separate from taxi road transfers.
+- Official registration and travel updates: https://registrationandtouristcare.uk.gov.in/

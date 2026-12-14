@@ -28,7 +28,7 @@
   {
    "kicker": "",
    "heading": "Need Help Booking?",
-   "html": "<p>Our support team is available 24/7 to assist you with custom itineraries or large group bookings.</p>\n<p>Trip Assistant <a href=\"tel:+919258912169\">Call</a> <a href=\"https://wa.me/919258912169?text=Hi%2C%20I%20need%20a%20fixed-fare%20taxi%20quote%20from%20Uttarakhand%20Cab%2024%2F7.\">WhatsApp</a></p>\n",
+   "html": "<p>Our support team is available 24/7 to assist you with custom itineraries or large group bookings.</p>\n",
    "faq": false
   }
  ],
@@ -61,5 +61,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=standard&title=Book%20Taxi%20Online%20in%20Uttarakhand&description=Fixed%20fares%2C%20instant%20WhatsApp%20quotes%2C%20verified%20drivers&type=service&location=Uttarakhand.cab"
 }

@@ -62,6 +62,53 @@ function includes(): Plugin {
   };
 }
 
+/** the old site's own structured data and SEO meta, per page (scripts/import-head.mjs) */
+type LiveHead = { meta: [string, string, string][]; ld: string[]; links?: [string, string][] };
+const LIVE: Record<string, LiveHead> = existsSync(resolve(root, "content/data/live-head.json")) ? JSON.parse(readFileSync(resolve(root, "content/data/live-head.json"), "utf8")) : {};
+/** a carried-over page says exactly what the old page said to search engines: its JSON-LD and meta tags replace ours */
+/** every address this site serves, so carried-over links never point at a 404 */
+const PAGE_SET = new Set(Object.keys(pages()).map((k) => ("/" + k.replace(/(^|\/)index$/, "")).replace(/(.)\/$/, "$1")));
+function liveHead(html: string, route: string) {
+  const live = LIVE[route];
+  if (!live) return html;
+  const keys = new Set(live.meta.map(([, k]) => k));
+  html = html
+    .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "")
+    .replace(/\s*<meta (?:name|property)="([^"]+)" content="[^"]*"\s*\/?>/g, (m, k) => (keys.has(k) || /^(og|twitter|article):/.test(k) ? "" : m));
+  const site = (s: string) => s.replaceAll("https://uttarakhand.cab", SITE);
+  const tags = live.meta.map(([a, k, v]) => `<meta ${a}="${k}" content="${site(v)}" />`)
+    .concat(live.ld.map((j) => `<script type="application/ld+json">${site(j).replace(/</g, "\\u003c")}</script>`));
+  html = html.replace("</head>", tags.join("\n") + "\n</head>");
+  // links the old page had that this page doesn't show yet: same targets, same anchor text, so no link equity is lost
+  const have = new Set([...html.matchAll(/href="([^"#?]+)/g)].map((m) => m[1].replace(/(.)\/$/, "$1")));
+  const more = (live.links || []).filter(([h]) => !have.has(h) && PAGE_SET.has(h));
+  if (more.length && html.includes('<section class="night"')) html = html.replace('<section class="night"', `<nav class="morelinks wrap" aria-label="More on this topic"><p class="kicker">Keep exploring</p><ul>${more.map(([h, t]) => `<li><a href="${h}">${t.replace(/</g, "&lt;")}</a></li>`).join("")}</ul></nav>\n<section class="night"`);
+  return html;
+}
+
+/** the hand-designed pages (/, /about, /fleet) also carry every word of their live page, in the "Good to know" block */
+const OWN_LIVE: Record<string, string> = { "/": "index", "/about": "about", "/fleet": "fleet" };
+const SKIP_SEC = /^(Request a Quote|Book Your Taxi Today|Your Next Journey|Ready to Travel|Still Deciding)/i;
+function liveSeo(route: string) {
+  const f = OWN_LIVE[route] && resolve(root, "content/site-own", OWN_LIVE[route] + ".json");
+  if (!f || !existsSync(f)) return renderSeo(route);
+  const p = JSON.parse(readFileSync(f, "utf8")) as { lead: string; sections: { heading: string; kicker: string; html: string; faq: boolean }[]; faqs: [string, string][] };
+  const secs = p.sections.filter((s) => !s.faq && s.html && !SKIP_SEC.test(s.heading));
+  const faq = p.faqs.map(([q, a], i) => `
+      <details class="faq"${i === 0 ? " open" : ""}><summary><h3>${q.replace(/</g, "&lt;")}</h3><span aria-hidden="true"></span></summary><div class="faq__a">${a}</div></details>`).join("");
+  return `
+  <section class="seo seo--live" aria-label="Good to know">
+    <div class="wrap seo__wrap">
+      <div class="seo__main">
+        <p class="kicker">Good to know</p>
+        ${p.lead ? `<p class="seo__lead">${p.lead}</p>` : ""}
+        ${secs.map((s) => `<div class="seo__part">${s.kicker ? `<p class="kicker">${s.kicker}</p>` : ""}<h2 class="seo__h">${s.heading}</h2>${s.html}</div>`).join("\n")}
+      </div>
+      ${faq ? `<div class="seo__faq"><h2 class="seo__sub">Frequently asked questions</h2>${faq}</div>` : ""}
+    </div>
+  </section>`;
+}
+
 /** canonical + social preview tags for every page, plus sitemap.xml and robots.txt at build time */
 function seo(): Plugin {
   const attr = (html: string, re: RegExp) => html.match(re)?.[1] ?? "";
@@ -91,10 +138,10 @@ function seo(): Plugin {
         `<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="${ogImg ? 630 : 800}" />`,
         `<meta name="twitter:image" content="${SITE}${ogImg || "/img/gen/paper-himalaya-og.jpg"}" />`,
       ].filter(Boolean).join("\n");
-      return html
-        .replace("<!-- @seo -->", renderSeo(route))
+      return liveHead(html
+        .replace("<!-- @seo -->", liveSeo(route))
         .replace(/(property="og:image" content=")\//, `$1${SITE}/`)
-        .replace("</head>", `${tags}\n</head>`);
+        .replace("</head>", `${tags}\n</head>`), route);
     },
     generateBundle() {
       const routes = Object.keys(pages()).filter((k) => k !== "404" && k !== "pay/index" && k !== "pay/booking/index").map((k) => ("/" + k.replace(/(^|\/)index$/, "")).replace(/(.)\/$/, "$1")).sort((a, b) => a.length - b.length);
@@ -108,8 +155,23 @@ function seo(): Plugin {
       };
       const urls = routes.map((r) => `  <url><loc>${SITE}${r}</loc><lastmod>${postDay(r)}</lastmod><priority>${r === "/" ? "1.0" : r.startsWith("/blog") && r !== "/blog" ? "0.6" : "0.8"}</priority></url>`).join("\n");
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
-      this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxt(SITE) });
-      this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` });
+      // the old site's own llms.txt / llms-full.txt (content/data), else the generated one
+      for (const name of ["llms.txt", "llms-full.txt"]) {
+        const f = resolve(root, "content/data", name);
+        if (existsSync(f)) this.emitFile({ type: "asset", fileName: name, source: readFileSync(f, "utf8").replaceAll("https://uttarakhand.cab", SITE) });
+        else if (name === "llms.txt") this.emitFile({ type: "asset", fileName: name, source: llmsTxt(SITE) });
+      }
+      // same rules as the old site's robots.txt (Cloudflare adds its managed AI-crawler block in front when the domain is proxied)
+      const hide = ["/api/", "/developers", "/cli", "/mcp", "/duties"];
+      const agents = ["Googlebot", "Bingbot", "OAI-SearchBot", "OAI-AdsBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "Claude-User", "Claude-SearchBot", "DuckAssistBot", "Amazonbot", "Meta-ExternalFetcher"];
+      const blocked = ["Applebot-Extended", "GPTBot", "ClaudeBot", "CCBot", "Google-Extended", "Bytespider", "Meta-ExternalAgent"];
+      const robots = [
+        ["User-Agent: *", "Allow: /", "Disallow: /api/", "Disallow: /_next/", "Disallow: /admin/", "Disallow: /private/", "Disallow: /duties", "Disallow: /developers", "Disallow: /cli", "Disallow: /mcp", "Disallow: /pay/booking/", "Disallow: /*.json$"].join("\n"),
+        ...agents.map((a) => [`User-Agent: ${a}`, "Allow: /", ...hide.map((h) => `Disallow: ${h}`)].join("\n")),
+        ...blocked.map((a) => `User-Agent: ${a}\nDisallow: /`),
+        `Sitemap: ${SITE}/sitemap.xml`,
+      ].join("\n\n");
+      this.emitFile({ type: "asset", fileName: "robots.txt", source: robots + "\n" });
     },
   };
 }

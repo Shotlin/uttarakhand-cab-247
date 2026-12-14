@@ -73,3 +73,18 @@ Not pages: ~42 misspelled `/blog/...` URLs Google picked up from bad links (they
 5. Distance guide, route planner.
 6. URL check: every sitemap URL returns 200 with the right title/H1/canonical; every redirect returns 308 to the right place.
 7. Ship.
+
+## Parity audit (2026-12-14)
+
+Checked every one of the 198 live pages against the build (live raw HTML from the Firecrawl scrape vs `dist/`):
+
+- Structured data: each page now carries the live page's JSON-LD verbatim (`content/data/live-head.json`, from `scripts/import-head.mjs`), so all 27 schema types the old site used are present on the same pages.
+- Meta: keywords, robots, googlebot, facebook-domain-verification, Open Graph, Twitter and article dates copied per page. Social images still point at `/api/og`, which the middleware forwards to the old deployment.
+- Internal links: the footer and header carry the live link sets with the same anchor text; links a page body had that the new layout doesn't show are added in a "Keep exploring" strip. Average unique internal links per page: live 38.9, new 42.9.
+- Text: the importer no longer stops at the first booking box (it dropped later sections on pages like /char-dham and /kedarnath); the hidden package-answer block on /tour-packages is kept; blog posts get the live quick-answer box, itinerary blueprints, plan links, FAQs and the same related guides (`content/blog-live`, from `scripts/import-blog-live.mjs`); the home, about and fleet pages show the live page text in their "Good to know" block (`content/site-own`). Total words: live 254,903, new 300,649.
+- robots.txt, llms.txt and llms-full.txt match the live files; images the schema and meta reference are served at the same paths.
+- Dashboards and APIs: `middleware.js` forwards /cab-admin, /duties, /mcp, /api/mcp, /api/vendor-portal/*, /api/chat*, /api/agent/*, /api/og, /developers/*, /cli and /_next/* to `LEGACY_ORIGIN`.
+
+Re-run `npm run import:live` after a fresh scrape to pick up new live content.
+
+Before moving the uttarakhand.cab domain here: set `LEGACY_ORIGIN` to the old Next.js deployment's own address (its *.vercel.app URL), not https://uttarakhand.cab, or the proxy would loop back to this site.

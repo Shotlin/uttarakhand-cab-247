@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "node scripts/blog.mjs && node scripts/site.mjs && vite",
     "build": "node scripts/blog.mjs && node scripts/site.mjs && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "import:live": "node scripts/import-site.mjs && node scripts/import-head.mjs && node scripts/import-blog-live.mjs"
   },
   "type": "module",
   "dependencies": {

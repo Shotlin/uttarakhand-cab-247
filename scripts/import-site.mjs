@@ -14,7 +14,9 @@ const items = raw.data || raw.results || raw;
 // pages this site already builds in the new design, or builds from other content
 // the old interactive widget is replaced by the new tool, so its scraped labels are dropped
 const TOOL_PAGES = new Set(["/toll-calculator", "/road-conditions"]);
-const OWN = new Set(["/", "/about", "/fleet", "/blog", "/privacy-policy", "/terms-of-service", "/cancellation-policy"]);
+const OWN = new Set(["/blog", "/privacy-policy", "/terms-of-service", "/cancellation-policy"]);
+// hand-designed pages: their live text goes to content/site-own and is shown inside the new design's "Good to know" block
+const DESIGNED = { "/": "index", "/about": "about", "/fleet": "fleet" };
 
 const decode = (s = "") => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ");
 const text = (html = "") => decode(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
@@ -22,7 +24,7 @@ const tidy = (s) => s.replace(/\s{2,}/g, " ").trim();
 const rel = (u) => u.replace(/^https?:\/\/(www\.)?uttarakhand\.cab(?=\/|$)/, "") || "/";
 
 let n = 0;
-const out = resolve(root, "content/site");
+const out = process.env.OUT || resolve(root, "content/site");
 mkdirSync(out, { recursive: true });
 for (const it of items) {
   const meta = it.metadata || {};
@@ -49,13 +51,17 @@ for (const it of items) {
   /* ---- body: markdown after the H1, split into sections at ## ---- */
   const lines = md.split("\n");
   const h1i = lines.findIndex((l) => /^#\s/.test(l));
+  // answers the live page keeps visually hidden for assistants and screen readers (class="sr-only"), before the H1
+  const pre = h1i > 0 && /class="sr-only"[^>]*aria-label="[^"]*answers"/i.test(html)
+    ? lines.slice(0, h1i).filter((l) => !/^!\[/.test(l.trim())).join("\n").replace(/\n[^\n]{0,60}\n*$/, "") : "";
   const kicker = h1i > 0 ? lines.slice(0, h1i).map((l) => l.trim()).filter(Boolean).pop() || "" : "";
   let rest = lines.slice(h1i + 1)
     .filter((l) => !/^\s*(\[[^\]]*\]\([^)]*\)\s*)+$/.test(l))          // button rows (call / WhatsApp)
     .filter((l) => !/^!\[[^\]]*\]\([^)]*\)\s*$/.test(l))                // decorative images
     .join("\n");
-  // stop at the closing booking box, it is replaced by the site's own booking ticket
-  rest = rest.split(/\n(?=Secure Booking\n|### Book Your )/)[0];
+  // booking boxes are replaced by the site's own booking ticket: drop each one up to the next section, keep what follows
+  rest = rest.replace(/\n(?:Secure Booking\n|### Book Your )[\s\S]*?(?=\n## |$)/g, "\n");
+  rest = rest.split(/\nTrip Assistant \[Call\]/)[0];
 
   const blocks = rest.split(/\n(?=## )/);
   let intro = blocks.shift() || "";
@@ -100,9 +106,10 @@ for (const it of items) {
     lead: kv(relinkAll(marked.parseInline(lead || ""))), intro: kv(relinkAll(marked.parse(intro || ""))),
     sections: sections.map((s) => ({ ...s, heading: kv(s.heading), kicker: kv(s.kicker), html: kv(relinkAll(s.html)) })).filter((s) => s.html || s.faq),
     faqs, schemaTypes: types,
+    pre: pre ? relinkAll(marked.parse(pre)) : "",
     ogImage: rel(decode(html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]*)"/)?.[1] || "")),
   };
-  const file = resolve(out, (path === "/" ? "index" : path.slice(1)) + ".json");
+  const file = DESIGNED[path] ? resolve(process.env.OUT_OWN || resolve(root, "content/site-own"), DESIGNED[path] + ".json") : resolve(out, path.slice(1) + ".json");
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(page, null, 1) + "\n");
   n++;

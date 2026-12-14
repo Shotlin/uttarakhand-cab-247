@@ -72,6 +72,30 @@
    "heading": "Time-Sensitive Travel",
    "html": "<h3>Medical Emergencies</h3>\n<p>For a time-sensitive pickup, share your location, destination and required departure time. We will check vehicle availability and confirm the pickup estimate before booking.</p>\n<h3>Late-Night Travel</h3>\n<p>Confirm pickup availability in advance. We prefer daylight driving on hill sections and will discuss an overnight halt if your arrival makes a hill transfer impractical.</p>\n<h3>Airport Delays</h3>\n<p>Share your flight number and update the booking team if the arrival changes. Confirm the revised meeting point and any waiting or parking terms.</p>\n<h3>Weather &amp; Road Disruptions</h3>\n<p>Weather or road controls can change the itinerary. Discuss the current route with the driver and booking team; an alternative route or overnight halt depends on local access and availability.</p>\n<p>Emergency? Call us directly — 24 hours:</p>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Frequently Asked Questions",
+   "html": "",
+   "faq": true
+  },
+  {
+   "kicker": "Verified Reviews",
+   "heading": "What Travellers Say About Us",
+   "html": "<p>&quot;Great experience with great cab service. Smooth booking process with clear and simple details. Highly recommended for anyone who wants a trusted and safe cab service in Uttarakhand.&quot;</p>\n<p>Ashutosh Kumar</p>\n<p>Google Review · Taxi Service</p>\n<p>&quot;Great communication, on time, cars were good and drivers were great focusing on safety especially on mountain roads.&quot;</p>\n<p>Balaji Premnath</p>\n<p>Google Review · Mountain Travel</p>\n<p>&quot;Our tour experience was fantastic. Our driver Buran was excellent and very helpful throughout the journey. Will recommend to family and friends.&quot;</p>\n<p>Ameya Oke</p>\n<p>Google Review · Uttarakhand Tour</p>\n<p>&quot;We booked a taxi from Haridwar to Auli through Uttarakhand Cab 24/7 and the experience was very smooth. The driver knew all the hill routes well. Really good option for long hill trips and family travel.&quot;</p>\n<p>Khabar Har Bar Ki</p>\n<p>Google Review · Haridwar to Auli</p>\n<p>&quot;Had a really good experience with Uttarakhand Cab 24/7. Booked a cab from Dehradun for our Uttarakhand trip and everything was smooth from pickup to drop. Driver was polite, vehicle was clean and the journey was comfortable throughout.&quot;</p>\n<p>Virendra Ganshin</p>\n<p>Google Review · Uttarakhand Tour</p>\n<p>&quot;Booked a cab for our family trip to Rishikesh and Mussoorie. Driver arrived on time, drove safely in the hills and the cab was clean and comfortable. Pricing was fair compared to other taxi services.&quot;</p>\n<p>Abad Khan</p>\n<p>Google Review · Rishikesh &amp; Mussoorie</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "Business Details",
+   "heading": "Business and Booking Details",
+   "html": "<p>Contact details, service areas and fare information to help you plan your booking.</p>\n<p>Business Name</p>\n<p>Uttarakhand Cab 24/7</p>\n<p>Primary Website</p>\n<p><a href=\"/\">https://uttarakhand.cab</a></p>\n<p>Main Booking &amp; Enquiry</p>\n<p>+91 92589 12169</p>\n<p>WhatsApp</p>\n<p>+91 92589 12169</p>\n<p>Availability</p>\n<p>24 hours · 7 days · 365 days including public holidays</p>\n<p>Primary City</p>\n<p>Dehradun, Uttarakhand, India</p>\n<p>Service State</p>\n<p>Uttarakhand, India</p>\n<p>Airport Served</p>\n<p>Jolly Grant Airport, Dehradun (IATA: DED)</p>\n<p>Fleet Types</p>\n<p>Sedan (up to 4) · SUV (up to 7) · Tempo Traveller (12–17)</p>\n<p>Pricing Model</p>\n<p>Fixed transparent pricing · No dynamic surge</p>\n<p>Coverage Locations</p>\n<p>Dehradun · Mussoorie · Rishikesh · Haridwar · Nainital · Bhimtal · Mukteshwar · Kausani · Auli · Chopta · Joshimath · Kedarnath · Badrinath · Gangotri · Yamunotri · Jim Corbett · Haldwani · Kathgodam · Delhi · Noida · Gurugram · Ghaziabad · Chandigarh · Faridabad</p>\n<p>Primary Services</p>\n<p>Local Taxi · Airport Transfer · Char Dham Yatra Taxi · Kedarnath Taxi · Badrinath Taxi · Outstation Cab · Tempo Traveller Rental · Corporate Transportation · Multi-Day Tour Packages · Emergency Night Travel</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "Book Your Journey",
+   "heading": "Ready to Travel Uttarakhand?",
+   "html": "<p>Fixed fares. Verified drivers. 24/7 availability. Call or WhatsApp with your route, dates and passenger count.</p>\n",
+   "faq": false
   }
  ],
  "faqs": [
@@ -100,5 +124,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=standard&title=Uttarakhand%20Cab%20Information&description=Everything%20you%20need%20to%20know%20before%20you%20book&type=info&location=Uttarakhand.cab"
 }

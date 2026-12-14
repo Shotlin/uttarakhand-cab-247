@@ -30,6 +30,12 @@
    "heading": "The Route to Mussoorie",
    "html": "<p>The drive from Jolly Grant is beautiful. Your taxi will bypass the heavy city traffic by taking the Thano forest road or the standard highway into Dehradun city, cruising past the upscale cafes of Rajpur Road, before beginning the winding, scenic ascent up to Mussoorie. On a clear day, you can see the entire Doon Valley sprawling below as you climb.</p>\n<p>Driver&#39;s Insider Tips</p>\n<ul>\n<li>1Turn on your phone as soon as you land. Your assigned driver will message you on WhatsApp with their exact parking location outside the terminal.</li>\n<li>2If you suffer from motion sickness, ask the driver to stop for 5 minutes at the Maggi point in Shiv Mandir before the steep climb to Mussoorie begins.</li>\n<li>3Mall Road in Mussoorie has strict vehicle entry restrictions. Your driver will drop you as close to your hotel as legally permitted, or directly at the hotel if they have private parking.</li>\n<li>4ATMs in Mussoorie are concentrated around the Library and Kulri Bazaar area on Mall Road — withdraw what you need at the airport or in Dehradun if your hotel is elsewhere in town.</li>\n<li>5Network coverage is fine for most of the climb but can dip briefly on the steepest hairpin stretches right before Mussoorie — nothing to worry about, just don&#39;t expect a call to hold the whole way up.</li>\n<li>6During monsoon, the Dehradun-Mussoorie road sees occasional landslide-related slowdowns on the upper stretches — build in 30-45 minutes of buffer if you&#39;re travelling June–September.</li>\n</ul>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Airport Transfer FAQs",
+   "html": "",
+   "faq": true
   }
  ],
  "faqs": [
@@ -73,5 +79,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=Jolly%20Grant%20Airport%20to%20Mussoorie&description=60%20km%20direct%20transfer%2C%20flight-tracked%20pickup&type=route&location=Airport%20to%20Mussoorie&img=mussoorie&price=%E2%82%B93%2C000"
 }

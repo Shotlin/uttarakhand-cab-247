@@ -24,6 +24,18 @@
    "heading": "Sedan vs SUV — Which to Choose?",
    "html": "<p>For the Delhi–Dehradun route, both Sedan and SUV are excellent choices on the 6-lane expressway. A Sedan (Swift Dzire, Honda Amaze) is the most economical for 1-3 passengers. An SUV (Innova Crysta, Ertiga) is recommended for families with luggage or groups of 4-6 planning to continue to Mussoorie, Rishikesh, or Kedarnath directly from Dehradun.</p>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Delhi to Dehradun FAQs",
+   "html": "",
+   "faq": true
+  },
+  {
+   "kicker": "",
+   "heading": "Delhi ↔ Dehradun: Expressway, Airport Pickup & Toll Planning",
+   "html": "<p>A useful taxi page should explain more than a fare. These are the practical route facts our dispatch team uses when planning Delhi, IGI Airport and Dehradun duties, with official corridor facts separated from traffic-dependent operating decisions.</p>\n<p>Official corridor length</p>\n<p>213 km</p>\n<p>Government of India / PIB describes the six-lane access-controlled Delhi–Dehradun Economic Corridor as 213 km end to end.</p>\n<p>Corridor travel-time benchmark</p>\n<p>About 2.5 hours</p>\n<p>The official project benchmark is around 2.5 hours between Delhi and Dehradun in normal expressway conditions. Airport pickup, Delhi traffic and city-side drop time are additional.</p>\n<p>Delhi-side start</p>\n<p>Akshardham side</p>\n<p>The corridor starts from the Akshardham side of Delhi and runs through the Baghpat–Baraut–Shamli/Muzaffarnagar–Saharanpur belt before entering Dehradun.</p>\n<p>Wildlife-sensitive section</p>\n<p>Elevated corridor</p>\n<p>The Ganeshpur–Dehradun section includes a long elevated wildlife corridor through the Rajaji/Shivalik ecological zone.</p>\n<h3>IGI Airport → Dehradun pickup workflow</h3>\n<ol>\n<li>1Confirm the exact IGI terminal from the flight number before dispatch. Terminal allocation can change, so the driver should not assume T1, T2 or T3 from airline name alone.</li>\n<li>2For airport pickup, share the passenger name, flight number and landing time. The driver should coordinate after baggage collection rather than waiting unnecessarily in a paid pickup/parking area.</li>\n<li>3Delhi Airport parking and pickup charges are separate airport operating charges and can vary by terminal, parking area and duration. We treat them as actuals rather than hard-coding a stale universal amount into the route fare.</li>\n<li>4For airport drop, plan additional buffer for Delhi approach traffic, terminal entry and airline check-in time; the expressway travel-time benchmark does not include these airport-side steps.</li>\n</ol>\n<h3>How toll should be quoted</h3>\n<p>The Government’s original corridor design uses a closed-toll concept: road users pay for the highway extent used rather than a single city-to-city sticker price. Because notified toll rates can change, current user fee should be checked from NHAI instead of relying on old blog figures.</p>\n<h3>What an experienced operator checks before dispatch</h3>\n<h4>Use the expressway when it suits the pickup point</h4>\n<p>For East, Central and many North Delhi pickups, the Akshardham-side approach is usually the logical corridor entry. For IGI Airport, Dwarka, Gurugram or far-west pickups, the driver should compare the airport-side approach and ring-road traffic before committing to a single route.</p>\n<h4>Do not quote one fixed toll number forever</h4>\n<p>The corridor uses access-controlled tolling and applicable user fee depends on the section actually travelled. Toll rates can be revised. For current FASTag/user-fee information, the authoritative reference is NHAI’s Rajmargyatra system; our published cab fare already includes applicable route toll taxes unless a quotation says otherwise.</p>\n<h4>Keep the old highway as an operational fallback</h4>\n<p>A professional driver still needs to know the older Meerut–Muzaffarnagar–Roorkee / Saharanpur-side alternatives. Diversions, incidents, maintenance or pickup geography can make a fallback route more practical even when the expressway is open.</p>\n<h4>Dehradun is often not the final stop</h4>\n<p>Many Delhi passengers continue directly to Mussoorie, Rishikesh, Haridwar, Jolly Grant Airport or Char Dham routes. The correct cab plan should be based on the final drop and luggage, not merely “Delhi to Dehradun”.</p>\n<h3>Official references used for these corridor facts</h3>\n<p>Corridor length, inauguration date, alignment and travel-time benchmark are based on Government of India / Press Information Bureau releases for the Delhi–Dehradun Economic Corridor. Toll-rate lookup guidance points to NHAI’s Rajmargyatra service.</p>\n",
+   "faq": false
   }
  ],
  "faqs": [
@@ -95,5 +107,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=Delhi%20to%20Dehradun%20Taxi&description=Via%20Expressway%2C%20travel%20time%20varies&type=route&location=Delhi%20to%20Dehradun&img=expressway&price=%E2%82%B94%2C000"
 }

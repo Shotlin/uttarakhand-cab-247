@@ -40,7 +40,7 @@
   {
    "kicker": "",
    "heading": "Book Your Char Dham Taxi",
-   "html": "<p>Complete 10-day circuit with an experienced local driver. WhatsApp us your travel date and group size for the current package quote.</p>\n<p>Char Dham RouteDistances <a href=\"https://wa.me/919258912169?text=Hi%2C%20I%20am%20planning%20Char%20Dham%20Yatra.%20Please%20help%20me%20with%20the%20route%2C%20package%20fare%20and%20availability.\">Get Package</a></p>\n<p>Trip Assistant <a href=\"tel:+919258912169\">Call</a> <a href=\"https://wa.me/919258912169?text=Hi%2C%20I%20need%20a%20fixed-fare%20taxi%20quote%20from%20Uttarakhand%20Cab%2024%2F7.\">WhatsApp</a></p>\n",
+   "html": "<p>Complete 10-day circuit with an experienced local driver. WhatsApp us your travel date and group size for the current package quote.</p>\n<p>Char Dham RouteDistances <a href=\"https://wa.me/919258912169?text=Hi%2C%20I%20am%20planning%20Char%20Dham%20Yatra.%20Please%20help%20me%20with%20the%20route%2C%20package%20fare%20and%20availability.\">Get Package</a></p>\n",
    "faq": false
   }
  ],
@@ -90,5 +90,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/"
 }

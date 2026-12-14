@@ -36,6 +36,12 @@
    "heading": "Vehicle Recommendation: Sedan vs SUV",
    "html": "<p>While a Sedan (like a Swift Dzire) is perfectly capable of completing the journey and is economical for 2-3 passengers, we highly recommend booking an SUV (Innova Crysta or Ertiga) for the Kedarnath route. The higher ground clearance handles rough mountain patches better, and the extra cabin space prevents cramping during the long mountain drive.</p>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Haridwar to Kedarnath FAQs",
+   "html": "",
+   "faq": true
   }
  ],
  "faqs": [
@@ -75,5 +81,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=Haridwar%20to%20Kedarnath%20Taxi&description=Via%20Devprayag%2C%20240%20km%2C%20fixed%20fare&type=route&location=Haridwar%20to%20Kedarnath&img=kedarnath&price=%E2%82%B98%2C500"
 }

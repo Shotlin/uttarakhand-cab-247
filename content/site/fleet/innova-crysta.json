@@ -36,6 +36,12 @@
    "heading": "Innova Crysta Pricing",
    "html": "<p>Regular / High Season₹6,500/day</p>\n<p>Off Season₹5,500/day</p>\n<p>May–June PeakLive quote</p>\n<p>Daily rental pricing and fixed route pricing are separate. Verified point-to-point Crysta fares remain visible on route pages. <a href=\"/taxi-rates\">See the complete 2026 rate card.</a></p>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Innova Crysta FAQs",
+   "html": "",
+   "faq": true
   }
  ],
  "faqs": [
@@ -78,5 +84,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=Toyota%20Innova%20Crysta&description=Char%20Dham%20preferred%2C%207S%20and%208S%20seating%2C%20high%20clearance&type=fleet&location=Uttarakhand%20Cab%2024%2F7&img=innova"
 }

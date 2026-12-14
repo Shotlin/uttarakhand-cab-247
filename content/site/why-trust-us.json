@@ -58,7 +58,7 @@
   {
    "kicker": "Ready When You Are",
    "heading": "Plan your journey with confidence.",
-   "html": "<p>Verified drivers. Fixed fares. Local expertise. Available 24×7 across Uttarakhand.</p>\n<p>Uttarakhand Cab 24/7 · Dehradun · uttarakhand.cab</p>\n<p>Trip Assistant <a href=\"tel:+919258912169\">Call</a> <a href=\"https://wa.me/919258912169?text=Hi%2C%20I%20need%20a%20fixed-fare%20taxi%20quote%20from%20Uttarakhand%20Cab%2024%2F7.\">WhatsApp</a></p>\n",
+   "html": "<p>Verified drivers. Fixed fares. Local expertise. Available 24×7 across Uttarakhand.</p>\n<p>Uttarakhand Cab 24/7 · Dehradun · uttarakhand.cab</p>\n",
    "faq": false
   }
  ],
@@ -83,5 +83,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=standard&title=Why%2010%2C000%2B%20Customers%20Choose%20Us&description=Mountain-trained%20drivers%2C%20zero%20hidden%20fees%2C%2024/7&type=about&location=Uttarakhand.cab"
 }

@@ -58,7 +58,7 @@
   {
    "kicker": "",
    "heading": "Travelling with a fixed-fare, verified driver helps too",
-   "html": "<p>Our drivers know these routes and carry their own contingency plans for road closures and altitude issues.</p>\n<p>Trip Assistant <a href=\"tel:+919258912169\">Call</a> <a href=\"https://wa.me/919258912169?text=Hi%2C%20I%20need%20a%20fixed-fare%20taxi%20quote%20from%20Uttarakhand%20Cab%2024%2F7.\">WhatsApp</a></p>\n",
+   "html": "<p>Our drivers know these routes and carry their own contingency plans for road closures and altitude issues.</p>\n",
    "faq": false
   }
  ],
@@ -96,5 +96,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=standard&title=Char%20Dham%20Travel%20Kit&description=Emergency%20numbers%2C%20checklist%2C%20route%20facilities&type=guide&location=Char%20Dham%20Yatra"
 }

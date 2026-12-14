@@ -30,6 +30,12 @@
    "heading": "Sedan vs SUV — Which to Choose?",
    "html": "<p>For the Dehradun–Haridwar route, a Sedan (Swift Dzire or Honda Amaze) is perfectly comfortable and the most economical choice. The 55 km flat highway drive does not require an SUV unless you are carrying heavy luggage or 5+ passengers, in which case an Ertiga or Innova Crysta is recommended.</p>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Dehradun to Haridwar FAQs",
+   "html": "",
+   "faq": true
   }
  ],
  "faqs": [
@@ -69,5 +75,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=Dehradun%20to%20Haridwar%20Taxi&description=Via%20NH334%2C%2055%20km%2C%201.5%20hours%2C%20fixed%20fare&type=route&location=Dehradun%20to%20Haridwar&img=haridwar&price=%E2%82%B92%2C200"
 }

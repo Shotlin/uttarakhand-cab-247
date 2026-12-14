@@ -30,6 +30,12 @@
    "heading": "Sedan vs SUV — Which to Choose?",
    "html": "<p>For the Rishikesh–Kedarnath road approach, we strongly recommend an SUV (Innova Crysta or Ertiga). The long mountain drive involves steep climbs and sharp bends before Sonprayag. SUVs provide better ground clearance, luggage space for yatra gear, and more comfort for the journey. Sedans remain available for suitable group sizes and road conditions.</p>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Rishikesh to Kedarnath FAQs",
+   "html": "",
+   "faq": true
   }
  ],
  "faqs": [
@@ -73,5 +79,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=Rishikesh%20to%20Kedarnath%20Taxi&description=Via%20Rudraprayag%2C%20220%20km%2C%20Yatra%20specialist%20driver&type=route&location=Rishikesh%20to%20Kedarnath&img=kedarnath&price=%E2%82%B98%2C500"
 }

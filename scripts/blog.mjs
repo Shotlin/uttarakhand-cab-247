@@ -46,9 +46,43 @@ ${body}
 `;
 }
 
+// what the live page showed around the post's own text (scripts/import-blog-live.mjs): quick answer, plan links, FAQs, related guides
+const liveFor = (slug) => { const f = resolve(root, "content/blog-live", slug + ".json"); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; };
+function answerBox(a) {
+  if (!a) return "";
+  return `
+      <aside class="qa" data-paper aria-labelledby="qa-h">
+        <p class="kicker">Quick answer</p>
+        <h2 class="qa__h" id="qa-h">${esc(a.q)}</h2>
+        <div class="qa__a">${a.html}</div>
+        ${a.facts.length ? `<dl class="qa__facts">${a.facts.map(([k, v], i) => `<div style="--r:${[-1.2, 0.8, -0.6, 1.1, -0.9][i % 5]}deg"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+        ${a.note ? `<p class="qa__note">${esc(a.note)}</p>` : ""}
+      </aside>`;
+}
+function extras(live) {
+  if (!live) return "";
+  const plan = live.plan.length ? `
+      <section class="prose__sec plan" id="plan" data-mile>
+        <p class="kicker">Plan the journey</p>
+        <h2>Turn this guide into a real trip</h2>
+        <p>Check the relevant taxi service or published fares for your route, then message us with your dates for availability.</p>
+        <div class="plan__grid">${live.plan.map((x) => `<a class="plan__card" href="${x.href}"><b>${esc(x.title)}</b><span>${esc(x.desc)}</span><i aria-hidden="true">→</i></a>`).join("")}</div>
+      </section>` : "";
+  const faqs = live.faqs.length ? `
+      <section class="prose__sec" id="faq" data-mile>
+        <h2>Common Uttarakhand Travel Queries</h2>
+        <div class="faqs">${live.faqs.map(([q, a], j) => `<details class="faq"${j === 0 ? " open" : ""}><summary><h3>${esc(q)}</h3><span aria-hidden="true"></span></summary><div class="faq__a"><p>${esc(a)}</p></div></details>`).join("")}</div>
+      </section>` : "";
+  return plan + faqs;
+}
+
 /* ---------- one page per post ---------- */
-for (const p of posts) {
-  const related = posts.filter((q) => q.slug !== p.slug && q.category === p.category).slice(0, 3);
+for (const post of posts) {
+  const live = liveFor(post.slug);
+  // the live page's text for each section (same words, plus its itinerary blueprints and route notes)
+  const p = live ? { ...post, sections: post.sections.map((s) => ({ ...s, body: live.bodies[s.heading.trim()] || s.body })) } : post;
+  const related = (live?.related || []).map((s) => posts.find((q) => q.slug === s)).filter(Boolean).slice(0, 3);
+  for (const q of posts) if (related.length < 3 && q.slug !== p.slug && q.category === p.category && !related.includes(q)) related.push(q);
   for (const q of posts) if (related.length < 3 && q.slug !== p.slug && !related.includes(q)) related.push(q);
   const n = p.sections.length;
   const flags = p.sections.map((s, i) => `<i style="left:${((i + 0.5) / n * 100).toFixed(2)}%" data-flag="s${i + 1}" title="${esc(s.heading)}"></i>`).join("");
@@ -102,7 +136,7 @@ for (const p of posts) {
             </div>
           </div>
         </aside>
-        <article class="prose">${articleBody(p, known)}
+        <article class="prose">${articleBody(p, known, answerBox(live?.answer), extras(live))}
         </article>
       </div>
     </div>
@@ -110,8 +144,8 @@ for (const p of posts) {
       <div class="dz" data-doodles="pin,bag,chai,spark"></div>
       <div class="wrap">
         <div class="sec__head">
-          <p class="kicker">Keep reading</p>
-          <h2 class="h2 split" id="rel-h">More from the <em>logbook.</em></h2>
+          <p class="kicker">Continue planning</p>
+          <h2 class="h2 split" id="rel-h">Related <em>guides.</em></h2>
         </div>
         <div class="tgrid tgrid--3">${related.map((q, i) => card(q, i)).join("")}</div>
         <div class="related__foot"><a class="btn btn--ink magnetic" href="/blog">All ${posts.length} travel guides</a></div>

@@ -143,7 +143,7 @@ html.menu-open .burger i:last-child { transform: translateY(-4.5px) rotate(-45de
 html.menu-open .menu { pointer-events: auto; visibility: visible; }
 html.menu-open .menu__paper { transform: none; }
 .menu__links { display: grid; gap: 2px; }
-.menu__links a { font-weight: 800; font-size: clamp(36px, 9vw, 64px); letter-spacing: -0.04em; line-height: 1.05; }
+.menu__links a { font-weight: 800; font-size: clamp(30px, 7.4vw, 56px); letter-spacing: -0.04em; line-height: 1.05; }
 .menu__foot { display: flex; gap: 22px; margin-top: 28px; font: 600 15px var(--mono); }
 .menu__st { position: absolute; width: 130px; }
 .menu__st--a { right: 6%; bottom: 10%; rotate: -8deg; }
@@ -225,7 +225,8 @@ html.reduced .nx-glint, html.reduced .nx-smoke i, html.reduced .night__mist i, h
 /* ---------- footer ---------- */
 .foot { position: relative; background: var(--ink); color: var(--paper); padding-top: 40px; overflow: hidden; }
 .foot__ridge { position: absolute; top: -118px; left: 0; width: 100%; height: 120px; fill: var(--ink); }
-.foot__in { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; padding: 40px 0 60px; }
+.foot__in { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 36px; padding: 40px 0 60px; }
+.foot__col a { font-size: 15px; }
 .foot__brand img { width: 110px; margin-bottom: 18px; }
 .foot__brand p { color: #f4ebdcaa; max-width: 34ch; }
 .foot__stickers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -247,13 +248,15 @@ html.reduced .nx-glint, html.reduced .nx-smoke i, html.reduced .night__mist i, h
   .nav__links, .nav__call { display: none; }
   .burger { display: block; }
   .foot__in { grid-template-columns: 1fr 1fr; }
+  .foot__brand { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .nav { top: 10px; }
   .nav__brand i { display: none; }
   .nav__cta .btn { display: none; }
-  .foot__in { grid-template-columns: 1fr; }
+  .foot__in { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+  .foot__col a { font-size: 14px; }
   .wa-fab span { display: none; }
   .wa-fab { padding: 12px; }
 
@@ -306,8 +309,33 @@ html.reduced *, html.reduced *::before, html.reduced *::after { animation-durati
 .faq summary span::after { rotate: 90deg; }
 .faq[open] summary span { rotate: 135deg; }
 .faq p { padding: 0 18px 18px; color: var(--ink-2); font-size: 16px; }
+.faq__a { padding: 0 18px 18px; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
+.faq__a p { padding: 0; margin: 0 0 10px; } .faq__a p:last-child { margin: 0; }
+.faq__a ul, .faq__a ol { padding-left: 20px; }
 
 @media (max-width: 960px) { .seo__wrap { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .seo th, .seo td { padding: 10px 14px; } .seo__chips { grid-template-columns: 1fr 1fr; } .seo__chips a { grid-template-columns: 1fr; } .seo__chips b { grid-row: auto; } }
 @media (max-width: 420px) { .hero .kicker { letter-spacing: 0.06em; font-size: 12px; } }
 .foot__legal a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #f4ebdc55; } .foot__legal a:hover { text-decoration-color: var(--saffron); }
+
+/* text for screen readers and assistants only (same as the old site's answer blocks) */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* the live page's own text on the hand-designed pages: readable article parts, sticky FAQ beside them */
+.seo--live .seo__part { display: grid; gap: 12px; padding: 22px 0 6px; border-top: 2px dashed #16120e30; }
+.seo--live .seo__part:first-of-type { border-top: 0; padding-top: 4px; }
+.seo--live .seo__part .seo__h { font-size: clamp(24px, 2.6vw, 34px); }
+.seo--live .seo__part p, .seo--live .seo__part li { font-size: 16.5px; line-height: 1.65; color: var(--ink-2); }
+.seo--live .seo__part h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; margin-top: 8px; }
+.seo--live .seo__part ul { padding-left: 20px; display: grid; gap: 6px; }
+.seo--live .seo__part a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.seo--live .seo__part table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.seo--live .seo__part th, .seo--live .seo__part td { padding: 8px 10px; border-bottom: 1.5px solid #16120e22; text-align: left; }
+.seo--live .seo__faq { position: sticky; top: 100px; display: grid; gap: 12px; }
+@media (max-width: 900px) { .seo--live .seo__faq { position: static; } }
+
+/* links the old page carried that the new layout doesn't show elsewhere */
+.morelinks { padding: clamp(28px, 4vw, 48px) 0; }
+.morelinks ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.morelinks a { display: inline-block; padding: 8px 14px; font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: none; background: var(--card); border: 2px solid var(--ink); border-radius: 999px; transition: translate 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.2s; }
+.morelinks a:hover { translate: -2px -2px; box-shadow: 3px 3px 0 var(--ink); background: var(--saffron); }

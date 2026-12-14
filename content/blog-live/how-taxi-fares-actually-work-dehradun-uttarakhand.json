@@ -1,0 +1,59 @@
+{
+ "answer": null,
+ "bodies": {
+  "Why \"Dehradun to Mussoorie\" Isn’t One Price": "<p>A taxi quote depends on the actual trip: pickup point, destination, vehicle category, dates, sightseeing and duration. A city-to-city drop and an airport pickup with added sightseeing are different bookings.</p>\n<p>Use the <a href=\"/taxi-rates\">published rate card</a> as a starting point, then confirm the complete route and inclusions in writing. Once the trip is agreed, the written quote is the reference for your fare.</p>\n",
+  "The Six Factors That Actually Move a Fare": "<p><strong>Vehicle category:</strong> A sedan and an Innova Crysta aren’t the same cost to run — fuel efficiency, maintenance, and per-km rate all differ.</p>\n<p><strong>One-way vs. round-trip:</strong> A one-way drop means the driver returns without a paying passenger, which factors into the rate structure.</p>\n<p><strong>Date of travel:</strong> Saturdays and peak season carry genuinely higher demand than a mid-week trip — this isn’t surge pricing in the app-based sense, it’s the same seasonal reality every local business in a hill-tourism economy deals with.</p>\n<p><strong>Pickup location:</strong> An airport pickup involves flight-tracking coordination and potential wait time that a standard hotel pickup doesn’t.</p>\n<p><strong>Waiting time and added stops:</strong> A sightseeing stop like Bhatta Falls adds real hours to a driver’s day, not just kilometres.</p>\n<p><strong>Group size and luggage:</strong> More passengers and bags is the difference between a sedan and a 7-seater — a different vehicle class entirely.</p>\n",
+  "What \"Fixed Fare\" Should Actually Mean": "<p>Before confirming a taxi, check the vehicle category, pickup and drop points, dates, sightseeing stops and inclusions. Parking is extra at actuals unless your written quote includes it.</p>\n<p>For published route fares, see our <a href=\"/taxi-rates\">Taxi Rates page</a>. Send your actual trip details on WhatsApp for a written quote.</p>\n"
+ },
+ "plan": [
+  {
+   "title": "View the taxi rate list",
+   "desc": "Use the canonical fare table for current route pricing.",
+   "href": "/taxi-rates"
+  },
+  {
+   "title": "Dehradun taxi service",
+   "desc": "See local, airport, station and outstation taxi options in Dehradun.",
+   "href": "/dehradun"
+  }
+ ],
+ "related": [
+  "no-hidden-charges-fixed-fare-taxi-dehradun",
+  "what-happens-when-your-driver-cant-make-it",
+  "uttarakhand-taxi-booking-2026-definitive-guide"
+ ],
+ "faqs": [
+  [
+   "What is the best time to hire a cab for Char Dham Yatra?",
+   "The Char Dham Yatra season runs late April to mid-November, when the temples are open. Within that window, May–June and September–October are the most reliable months for driving — clear weather and (mostly) open roads. July and August fall in monsoon season, when landslides can close specific stretches like Rudraprayag–Joshimath for several hours at a time, so trips still run but with less predictable timing. If your dates are flexible, avoid the first two weeks after Yatra opening (late April), when road repair work from the winter closure is often still underway."
+  ],
+  [
+   "What safety protocols should I follow for mountain travel in Uttarakhand?",
+   "Wear a seatbelt at all times — hill roads have frequent hairpin bends. Avoid night travel on narrow mountain stretches (Rudraprayag–Joshimath, Ukhimath–Chopta) where visibility and phone signal are both limited; our drivers plan departure times specifically to avoid this. Carry a government-issued photo ID, since several checkposts along the Char Dham route request it. If you have altitude sensitivity, note that Kedarnath (3,583 m) and Badrinath (3,133 m) sit well above sea level — pace yourself on arrival and stay hydrated."
+  ],
+  [
+   "Do I need to register in advance for Char Dham Yatra?",
+   "Yes. Biometric registration is mandatory for all four dhams and is done online at registrationandtouristcare.uk.gov.in before you travel, or in person at registration counters in Haridwar and Rishikesh. Carry a printed or digital copy of your registration slip — it&apos;s checked at multiple points along the route. We can share the current registration link and counter locations when you book with us."
+  ],
+  [
+   "What vehicle is best for hill routes in Uttarakhand?",
+   "A Sedan is comfortable for well-paved routes like Dehradun–Mussoorie or Dehradun–Rishikesh. For narrower, higher-altitude routes — Kedarnath (Gaurikund), Badrinath, Chopta, or any Char Dham leg — an SUV (Innova Crysta) is strongly recommended for its ground clearance and stability on switchbacks, and is what our drivers default to for these routes."
+  ],
+  [
+   "Are Uttarakhand roads safe to drive during monsoon season (July–August)?",
+   "Generally yes, with more caution and flexibility built into the schedule. Landslide-prone stretches — particularly Rudraprayag to Joshimath on the Badrinath route, and sections of the Kedarnath approach road — see periodic closures for debris clearing, sometimes lasting a few hours. Our drivers check road-status updates before departure and build in buffer time; if a stretch is closed when you&apos;re en route, we wait it out rather than attempt a bypass."
+  ],
+  [
+   "Can I book a one-way taxi in Uttarakhand, or only round trips?",
+   "One-way bookings are available on all our routes — you don&apos;t need to book a round trip or pay for a return leg you won&apos;t use. This applies to airport transfers, city-to-city routes, and pilgrimage routes alike."
+  ],
+  [
+   "What is the best time to visit Uttarakhand hill stations overall?",
+   "March to June and September to November are the most popular windows — clear skies, moderate temperatures, and (outside of major holiday weekends) manageable traffic on hill roads. July–August brings monsoon rain and occasional road disruption. December–February is cold with snowfall likely above ~2,000 m (Mussoorie, Auli, Chopta), which some travellers specifically seek out, but it does mean slower mountain driving and occasional chain requirements on the highest stretches."
+  ],
+  [
+   "How much luggage can I carry in a cab for a hill trip?",
+   "A Sedan comfortably fits 2–3 medium suitcases plus cabin bags for up to 4 passengers. For larger groups or more luggage — especially for multi-day Char Dham or trekking trips — an SUV or Tempo Traveller gives significantly more boot space and is worth requesting when you book."
+  ]
+ ]
+}

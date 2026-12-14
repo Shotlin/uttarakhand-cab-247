@@ -36,6 +36,12 @@
    "heading": "Sedan Pricing",
    "html": "<p>Regular / High Season₹4,000/day</p>\n<p>Off Season₹3,500/day</p>\n<p>May–June PeakLive quote</p>\n<p>These are whole-vehicle daily rental references. Fixed route fares and local sightseeing packages remain separate products. <a href=\"/taxi-rates\">See the complete 2026 rate card.</a></p>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Sedan Taxi FAQs",
+   "html": "",
+   "faq": true
   }
  ],
  "faqs": [
@@ -95,5 +101,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=Economy%20Sedan%20Taxi&description=Swift%20Dzire%2C%20Honda%20Amaze%2C%204-seater%2C%20fixed%20fare&type=fleet&location=Uttarakhand%20Cab%2024%2F7&img=sedan&price=from%20%E2%82%B92%2C000"
 }

@@ -128,6 +128,7 @@ for (const p of pages) {
   <!-- @include chrome.html -->
   <div class="readbar" aria-hidden="true"><div class="readbar__road"><span class="readbar__fill"></span>${secs.map((s, i) => `<i style="left:${((i + 0.5) / Math.max(secs.length, 1) * 100).toFixed(2)}%" data-flag="s${i + 1}"></i>`).join("")}<span class="readbar__cab">${CAB}</span></div></div>
   <main id="main">
+    ${p.pre ? `<section class="sr-only" aria-label="Package knowledge answers">${p.pre}</section>` : ""}
     <header class="ph site__hero${r ? " site__hero--route" : ""}">
       <div class="dz" data-doodles="${r ? "pin,car,sign,peak" : "sun,peak,compass,squig"}"></div>
       <svg class="site__road" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true"><path class="site__roadpath" d="${ROAD}"/><path class="site__dash" d="${ROAD}"/></svg>

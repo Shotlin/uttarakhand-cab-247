@@ -4,10 +4,11 @@
 //    The static index.html would otherwise win over a plain rewrite.
 // 2. The client's existing dashboards and APIs keep working: when LEGACY_ORIGIN is set (the hostname of the
 //    original Next.js deployment, e.g. https://xxxx.vercel.app), these paths are forwarded to it unchanged:
-//      /cab-admin, /duties, /mcp, /api/vendor-portal/*, /api/chat*, /api/agent/*, /_next/*
+//      /cab-admin, /duties, /mcp, /api/mcp, /api/vendor-portal/*, /api/chat*, /api/agent/*, /api/og (social images),
+//      /developers/*, /cli and /_next/* (the dashboards' scripts and the old optimised images)
 //    Without LEGACY_ORIGIN nothing is proxied and those paths simply 404, as before.
 export const config = {
-  matcher: ["/", "/cab-admin/:path*", "/duties/:path*", "/mcp/:path*", "/api/vendor-portal/:path*", "/api/chat/:path*", "/api/chat", "/api/agent/:path*", "/_next/:path*"],
+  matcher: ["/", "/cab-admin/:path*", "/duties/:path*", "/mcp/:path*", "/api/mcp/:path*", "/api/vendor-portal/:path*", "/api/chat/:path*", "/api/agent/:path*", "/api/og/:path*", "/developers/:path*", "/cli/:path*", "/_next/:path*"],
 };
 
 const HOP = new Set(["host", "connection", "content-length", "transfer-encoding", "keep-alive", "upgrade", "te", "trailer", "proxy-authorization", "x-forwarded-host"]);

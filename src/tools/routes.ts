@@ -128,8 +128,53 @@ export function mountDistance(host: HTMLElement) {
 }
 
 /* ---------- /plan-trip ---------- */
+/* the old site's AI trip assistant: same /api/chat contract (messages, conversationId, sourcePage, context) */
+const STARTERS = ["Plan a 5-day Char Dham itinerary", "Best time to visit Rishikesh?", "What's the fare for a Nainital family trip?", "How to reach Chopta from Dehradun?"];
+type Msg = { role: "user" | "assistant"; content: string };
+function chat(box: HTMLElement) {
+  box.innerHTML = `<div class="tool chat">
+    <div class="tool__head"><p class="kicker">AI trip assistant</p><h2 class="tool__h">Ask anything about your trip.</h2></div>
+    <ol class="chat__log" aria-live="polite"><li class="chat__m chat__m--a"><p>Ask about an itinerary, a route fare, or the best time to visit somewhere. Try one:</p></li></ol>
+    <div class="chat__chips">${STARTERS.map((t) => `<button type="button" class="chip chat__chip">${esc(t)}</button>`).join("")}</div>
+    <form class="chat__form"><label class="sr-only" for="chat-in">Your question</label><input id="chat-in" maxlength="2500" autocomplete="off" placeholder="e.g. Dehradun to Kedarnath for 4 people in May" /><button class="btn magnetic" type="submit">Ask</button></form>
+    <p class="tool__fine">Answers use our real fares. For a confirmed booking, <a href="${WA}" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+  </div>`;
+  const log = $(".chat__log", box), form = $<HTMLFormElement>(".chat__form", box), input = $<HTMLInputElement>("#chat-in", box), btn = $<HTMLButtonElement>("button[type=submit]", box);
+  const msgs: Msg[] = [];
+  let conversationId = "", context: unknown, busy = false;
+  const fmt = (t: string) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(https?:\/\/[^\s<]+|\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)(?=[\s).,]|$)/g, (u) => `<a href="${u}">${u}</a>`).split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+  const add = (cls: string, html: string) => { const li = document.createElement("li"); li.className = "chat__m " + cls; li.innerHTML = html; log.append(li); log.scrollTop = log.scrollHeight; if (!reduced) gsap.from(li, { y: 16, autoAlpha: 0, duration: 0.45, ease: "back.out(1.6)" }); return li; };
+  const fail = (msg: string, text: string) => add("chat__m--a chat__m--err", `<p>${esc(msg)}</p><p><a class="btn btn--wa btn--sm" href="${wa(`Hi, ${text}`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></p>`);
+  async function ask(text: string) {
+    text = text.trim();
+    if (!text || busy) return;
+    busy = true; btn.disabled = true; input.value = "";
+    msgs.push({ role: "user", content: text });
+    add("chat__m--u", `<p>${esc(text)}</p>`);
+    const wait = add("chat__m--a chat__m--wait", "<p><i></i><i></i><i></i></p>");
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(65000),
+        body: JSON.stringify({ messages: msgs.slice(-32), conversationId: conversationId || undefined, sourcePage: location.pathname, ...(context ? { context } : {}) }) });
+      const d = await r.json().catch(() => ({}));
+      if (d.conversationId) conversationId = d.conversationId;
+      if (d.updatedContext) context = d.updatedContext;
+      wait.hidden = true;
+      if (!r.ok || !d.reply) { msgs.length -= 1; fail(d.error || "The assistant is unavailable right now.", text); return; }
+      const reply = String(d.reply).replace(/<!--LEAD:\{[\s\S]*?\}-->/, "").trim();
+      msgs.push({ role: "assistant", content: reply });
+      add("chat__m--a", fmt(reply));
+    } catch { wait.hidden = true; msgs.length -= 1; fail("The assistant didn’t answer in time.", text); }
+    finally { busy = false; btn.disabled = false; }
+  }
+  form.addEventListener("submit", (e) => { e.preventDefault(); void ask(input.value); });
+  $$(".chat__chip", box).forEach((c) => c.addEventListener("click", () => void ask(c.textContent || "")));
+}
+
 export function mountTrip(host: HTMLElement) {
   const days = [1, 2, 3, 4, 5, 6, 7, 10];
+  const chatBox = document.createElement("div");
+  host.before(chatBox);
+  chat(chatBox);
   host.innerHTML = `<div class="tool">
     <div class="tool__head"><p class="kicker">Trip builder</p><h2 class="tool__h">Tell us the trip, get a quote.</h2></div>
     <div class="tool__row">

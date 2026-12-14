@@ -54,6 +54,24 @@
    "heading": "Pre-Booked Taxi vs App Cab at the Airport",
    "html": "<p>App cabs at Jolly Grant Airport are unreliable during peak season — long wait times, surge pricing, and drivers unfamiliar with hill routes. A pre-booked fixed-fare taxi is always the smarter choice.</p>\n<h4>Jolly Grant Airport to Dehradun: How to Travel</h4>\n<table>\n<thead>\n<tr>\n<th>Transport Option</th>\n<th>Est. Fare</th>\n<th>Time</th>\n<th>Best For</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Shared Bus</td>\n<td>No direct bus</td>\n<td>Not available</td>\n<td>Solo Budget</td>\n</tr>\n<tr>\n<td></td>\n<td>Private Taxi</td>\n<td>₹1,200 Fixed</td>\n<td>45–60 min</td>\n</tr>\n</tbody></table>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Dehradun Airport Taxi FAQs",
+   "html": "",
+   "faq": true
+  },
+  {
+   "kicker": "From Jolly Grant Airport",
+   "heading": "All Airport Transfer Guides",
+   "html": "<p>[Full Guide<br><br>Jolly Grant Airport Taxi Guide<br><br>Terminal layout, exit points, pre-paid booths, and how to find your driver.](<a href=\"/blog/jolly-grant-airport-taxi-guide-2026\">https://uttarakhand.cab/blog/jolly-grant-airport-taxi-guide-2026</a>) [Transfer<br><br>Airport to Mussoorie<br><br>Approximately 60 km — allow 2–2.5 hours, with extra time for traffic and the hotel approach.](<a href=\"/jolly-grant-airport-to-mussoorie\">https://uttarakhand.cab/jolly-grant-airport-to-mussoorie</a>) [Transfer<br><br>Airport to Rishikesh<br><br>21 km — shortest airport transfer on the site. ₹2,000 fixed.](<a href=\"/blog/dehradun-airport-to-rishikesh-taxi-fare\">https://uttarakhand.cab/blog/dehradun-airport-to-rishikesh-taxi-fare</a>) [Route<br><br>Dehradun to Rishikesh<br><br>50 km from Dehradun city — via Rishikesh road or Haridwar bypass.](<a href=\"/dehradun-to-rishikesh\">https://uttarakhand.cab/dehradun-to-rishikesh</a>)</p>\n",
+   "faq": false
+  },
+  {
+   "kicker": "Official airport operating detail",
+   "heading": "Jolly Grant Airport pickup, parking & driver rules",
+   "html": "<p>Dehradun Airport charges are not one single “parking fee”. The Airports Authority of India (AAI) publishes separate rules for airport entry-to-exit time, commercial-vehicle pickup/excess fees and designated parking. For a commercial cab that is <strong>not an AAI authorised licensee</strong>, AAI lists a <strong>₹345 pickup/excess-time fee</strong>. AAI also states that there is <strong>no excess fee for drop</strong>.</p>\n<p>Entry → exit window</p>\n<p>13 minutes</p>\n<p>Inclusive of pickup/drop movement.</p>\n<p>Non-licensee commercial pickup</p>\n<p>₹345</p>\n<p>AAI-listed pickup/excess fee category.</p>\n<p>Drop excess fee</p>\n<p>₹0</p>\n<p>AAI says no excess fee for drop.</p>\n<p>Lane overstay</p>\n<p>₹500 penalty</p>\n<p>AAI warns against overstaying in the pickup/drop lane.</p>\n<table>\n<thead>\n<tr>\n<th>Vehicle category</th>\n<th>Pickup / excess rule</th>\n<th>Parking up to 30 min</th>\n<th>Parking 30–120 min</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Commercial car — not an AAI authorised licensee</td>\n<td>₹345</td>\n<td>₹276</td>\n<td>₹326</td>\n</tr>\n<tr>\n<td>Commercial car — AAI authorised licensee</td>\n<td>₹0</td>\n<td>₹20</td>\n<td>₹35</td>\n</tr>\n<tr>\n<td>Private car / SUV up to 7 seats</td>\n<td>₹0 within 13 min</td>\n<td>₹30</td>\n<td>₹40</td>\n</tr>\n<tr>\n<td>SUV / mini bus / tempo over 7 seats</td>\n<td>₹0 within 13 min</td>\n<td>₹60</td>\n<td>₹80</td>\n</tr>\n</tbody></table>\n<p><strong>Why this matters for your quote:</strong> airport pickup charges are operational airport fees, separate from the route fare. The exact amount applicable to a vehicle depends on its commercial category, AAI-licensee status, whether it enters designated parking, and how long it remains inside the airport. We confirm the applicable airport charge at booking rather than hiding it inside the taxi fare.</p>\n<p>Source: Airports Authority of India, Dehradun Airport “Park &amp; Fly” tariff, last updated 8 May 2026. Airport tariffs can change; the airport’s current schedule prevails. <a href=\"https://www.aai.aero/en/airports/passenger-info/dehradun/Park-%26-Fly\">View the AAI tariff</a>.</p>\n",
+   "faq": false
   }
  ],
  "faqs": [
@@ -122,5 +140,6 @@
   "SiteNavigationElement",
   "WebPage"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=Jolly%20Grant%20Airport%20Taxi%2024%2F7&description=Flight%20tracking%2C%20name-board%20pickup%2C%20fixed%20fare&type=airport&location=Jolly%20Grant%20Airport&img=airport"
 }

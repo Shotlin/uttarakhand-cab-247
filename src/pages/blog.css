@@ -222,3 +222,30 @@ html.reduced .readbar__cab.is-moving svg { animation: none; }
 .doc__intro ul { padding-left: 20px; margin: 0; font-size: 17px; }
 .doc__more { display: flex; flex-wrap: wrap; gap: 8px; }
 .doc__more .chip:hover { background: var(--saffron); }
+
+/* ---------- carried over from the live posts: quick answer, itinerary blueprints, plan links ---------- */
+.qa { position: relative; margin: 0 0 clamp(36px, 5vw, 60px); padding: clamp(22px, 3vw, 34px); background: var(--saffron); border: 3px solid var(--ink); border-radius: 26px; box-shadow: 9px 9px 0 var(--ink); rotate: -0.4deg; }
+.qa::after { content: "?"; position: absolute; right: 18px; top: -26px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); font: 800 28px var(--display); rotate: 10deg; }
+.qa .kicker { color: var(--ink); }
+.qa__h { margin: 6px 0 12px !important; font-size: clamp(24px, 2.6vw, 34px) !important; line-height: 1.08; letter-spacing: -0.03em; }
+.qa__a p { margin: 0; font-size: 18px; line-height: 1.6; }
+.qa__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0 0; }
+.qa__facts div { padding: 12px 14px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; rotate: var(--r); transition: rotate 0.35s var(--ease), translate 0.35s var(--ease); }
+.qa__facts div:hover { rotate: 0deg; translate: 0 -3px; }
+.qa__facts dt { font: 700 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.qa__facts dd { margin: 4px 0 0; font: 800 19px/1.15 var(--display); letter-spacing: -0.02em; }
+.qa__note { margin: 14px 0 0 !important; font-size: 14px !important; color: var(--ink-2); }
+
+/* itinerary blueprints: each day is a stop on a dashed road */
+.prose h4.itin__day { position: relative; display: flex; align-items: center; gap: 12px; margin: 28px 0 8px; padding-left: 4px; font-size: 19px; }
+.prose h4.itin__day span { flex: none; padding: 4px 12px; font: 800 13px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; background: var(--orange); color: #fff; border: 2.5px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); }
+.prose h4.itin__day + p, .prose h4.itin__day + ul, .prose h4.itin__day + p + ul { margin-left: 26px; padding-left: 26px; border-left: 4px dashed #16120e40; }
+.prose h4.itin__day + p { font: 600 13.5px var(--mono); color: var(--ink-2); margin-bottom: 0; padding-bottom: 8px; }
+
+.plan__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
+.plan__card { position: relative; display: grid; gap: 6px; padding: 18px 46px 18px 20px; background: var(--card); color: inherit; text-decoration: none !important; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); transition: translate 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.25s; }
+.plan__card:hover { translate: -3px -3px; box-shadow: 9px 9px 0 var(--ink); background: var(--saffron); }
+.plan__card b { font: 800 19px var(--display); letter-spacing: -0.02em; }
+.plan__card span { font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+.plan__card i { position: absolute; right: 18px; top: 50%; translate: 0 -50%; font-style: normal; font-weight: 800; font-size: 22px; transition: translate 0.35s var(--ease); }
+.plan__card:hover i { translate: 6px -50%; }

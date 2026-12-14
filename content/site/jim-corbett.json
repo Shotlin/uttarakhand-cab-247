@@ -48,6 +48,12 @@
    "heading": "Best Time to Visit Jim Corbett",
    "html": "<p>Best Season</p>\n<h3>Nov – Feb</h3>\n<p>Peak Wildlife Season</p>\n<p>Dry grasslands, animals near water, excellent tiger sightings. Cool and comfortable weather.</p>\n<p>Good Season</p>\n<h3>Mar – Jun</h3>\n<p>Hot but Rewarding</p>\n<p>Vegetation thins, animals visible near waterholes. April–May is best for tiger sightings. Hot days, cool mornings.</p>\n<p>Limited Access</p>\n<h3>Jul – Oct</h3>\n<p>Monsoon Season</p>\n<p>Most zones close. Only Jhirna and Dhela zones open year-round. Dense greenery, fewer tourists.</p>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Jim Corbett Taxi FAQs",
+   "html": "",
+   "faq": true
   }
  ],
  "faqs": [
@@ -104,5 +110,6 @@
   "SiteNavigationElement",
   "WebPage"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=Jim%20Corbett%20Taxi%20Service&description=Safari%20transfers%20from%20Dehradun%2C%20Delhi%2C%20Rishikesh&type=destination&location=Jim%20Corbett&img=corbett&price=%E2%82%B94%2C000"
 }

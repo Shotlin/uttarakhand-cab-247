@@ -28,7 +28,7 @@
   {
    "kicker": "Last Chance 2026",
    "heading": "Book Your October Yatra Now",
-   "html": "<p>All four dhams close November 10–16. The final days of the Yatra are approaching — book your private taxi early to secure your preferred dates.</p>\n<p>Trip Assistant <a href=\"tel:+919258912169\">Call</a> <a href=\"https://wa.me/919258912169?text=Hi%2C%20I%20need%20a%20fixed-fare%20taxi%20quote%20from%20Uttarakhand%20Cab%2024%2F7.\">WhatsApp</a></p>\n",
+   "html": "<p>All four dhams close November 10–16. The final days of the Yatra are approaching — book your private taxi early to secure your preferred dates.</p>\n",
    "faq": false
   }
  ],
@@ -66,5 +66,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/"
 }

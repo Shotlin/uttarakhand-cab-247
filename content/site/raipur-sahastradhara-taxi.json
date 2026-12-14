@@ -30,6 +30,12 @@
    "heading": "Combining Sahastradhara With the Rest of Dehradun",
    "html": "<p>Sahastradhara is rarely a standalone trip — most bookings combine it with 3-4 other stops in one day, like Robber&#39;s Cave, the Forest Research Institute, or the Buddha Temple in Clement Town. Our 8-hour/80 km local sightseeing package, starting at ₹3,000 for a hatchback, is built for exactly this kind of multi-stop day rather than booking each leg separately.</p>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "Raipur & Sahastradhara Taxi FAQs",
+   "html": "",
+   "faq": true
   }
  ],
  "faqs": [
@@ -66,5 +72,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=Raipur%20to%20Sahastradhara%20Taxi&description=Local%20Dehradun%20sightseeing%20transfer%2C%20fixed%20fare&type=route&location=Dehradun&img=dehradun"
 }

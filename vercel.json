@@ -463,9 +463,17 @@
       "source": "/why-choose-us",
       "destination": "/why-trust-us",
       "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
     }
   ],
   "rewrites": [
-    { "source": "/pay/booking/:token", "destination": "/pay/booking" }
+    {
+      "source": "/pay/booking/:token",
+      "destination": "/pay/booking"
+    }
   ]
 }

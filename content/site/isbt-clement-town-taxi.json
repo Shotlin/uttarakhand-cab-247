@@ -30,6 +30,12 @@
    "heading": "Where Bookings From This Area Usually Go",
    "html": "<p>Most trips starting in ISBT, Clement Town or Majra fall into three groups: airport drop/pickup at Jolly Grant, onward travel toward Haridwar and Rishikesh along the Saharanpur Road corridor, and highway trips to Delhi via the expressway from Asharodi. A smaller share are local sightseeing bookings — the Mindrolling Monastery in Clement Town, followed by a loop through central Dehradun landmarks like the Forest Research Institute or Robber&#39;s Cave.</p>\n",
    "faq": false
+  },
+  {
+   "kicker": "",
+   "heading": "ISBT & Clement Town Taxi FAQs",
+   "html": "",
+   "faq": true
   }
  ],
  "faqs": [
@@ -66,5 +72,6 @@
   "Organization",
   "SiteNavigationElement"
  ],
+ "pre": "",
  "ogImage": "/api/og?layout=twoup&title=ISBT%20to%20Clement%20Town%20Taxi&description=Local%20Dehradun%20transfer%2C%20fixed%20fare%2C%20quick%20pickup&type=route&location=Dehradun&img=dehradun"
 }

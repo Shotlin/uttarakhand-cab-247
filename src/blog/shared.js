@@ -55,7 +55,7 @@ const fmtDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-IN"
 export { fmtDate };
 
 /** the readable article (shared by the static page and the editor's live preview) */
-export function articleBody(post, known) {
+export function articleBody(post, known, before = "", between = "") {
   const secs = post.sections.map((s, i) => `
       <section class="prose__sec" id="${"s" + (i + 1)}" data-mile>
         <h2><span class="prose__n">${String(i + 1).padStart(2, "0")}</span>${esc(s.heading)}</h2>
@@ -76,7 +76,7 @@ export function articleBody(post, known) {
         </div>
         <span class="ticket__stamp" data-slap aria-hidden="true">24/7</span>
       </aside>` : "";
-  return secs + cta;
+  return before + secs + between + cta;
 }
 
 export function toc(post) {
