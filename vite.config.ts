@@ -51,7 +51,7 @@ function seo(): Plugin {
     name: "uk-seo",
     transformIndexHtml(html, ctx) {
       const route = ctx.path.replace(/index\.html$/, "").replace(/\.html$/, "");
-      if (route === "/404") return html.replace("</head>", '<meta name="robots" content="noindex" />\n</head>');
+      if (route === "/404" || route === "/pay/") return html.replace("</head>", '<meta name="robots" content="noindex" />\n</head>');
       const url = SITE + route;
       const title = attr(html, /<title>([^<]*)<\/title>/);
       const desc = attr(html, /<meta name="description" content="([^"]*)"/);
@@ -73,7 +73,7 @@ function seo(): Plugin {
         .replace("</head>", `${tags}\n</head>`);
     },
     generateBundle() {
-      const routes = Object.keys(pages()).filter((k) => k !== "404").map((k) => "/" + k.replace(/(^|\/)index$/, "$1")).sort((a, b) => a.length - b.length);
+      const routes = Object.keys(pages()).filter((k) => k !== "404" && k !== "pay/index").map((k) => "/" + k.replace(/(^|\/)index$/, "$1")).sort((a, b) => a.length - b.length);
       const day = new Date().toISOString().slice(0, 10);
       const urls = routes.map((r) => `  <url><loc>${SITE}${r}</loc><lastmod>${day}</lastmod><priority>${r === "/" ? "1.0" : "0.8"}</priority></url>`).join("\n");
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
