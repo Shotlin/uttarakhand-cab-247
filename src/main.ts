@@ -37,6 +37,7 @@ const loaders: Record<string, () => Promise<{ default: Setup }>> = {
   about: () => import("./pages/about"),
   book: () => import("./pages/book"),
   pay: () => import("./pages/pay"),
+  paybooking: () => import("./pages/paybooking"),
   doc: () => import("./pages/doc"),
   site: () => import("./pages/site"),
   blog: () => import("./pages/blog"),

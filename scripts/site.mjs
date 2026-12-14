@@ -27,7 +27,7 @@ const CAB = `<svg viewBox="0 0 64 40" aria-hidden="true"><rect x="4" y="10" widt
 const ROAD = "M-40 300 C 180 250, 260 110, 520 150 S 880 330, 1080 200 S 1330 70, 1500 110";
 const ldjson = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const crumbName = (seg) => seg.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-const toolFor = (path) => ({ "/toll-calculator": "toll", "/road-conditions": "roads" })[path];
+const toolFor = (path) => ({ "/toll-calculator": "toll", "/road-conditions": "roads", "/taxi-rates": "fares", "/route-planner": "planner", "/distance-guide": "distance", "/plan-trip": "trip" })[path];
 
 function head(p) {
   const segs = p.path.split("/").filter(Boolean);
@@ -74,6 +74,26 @@ function related(p) {
         <div class="sec__head"><p class="kicker">More fixed-fare routes</p><h2 class="h2 split" id="rr-h">Where else <em>we drive.</em></h2></div>
         <div class="rlinks">${same.map((x) => `<a class="rlink" href="/taxi/${x.slug}"><span>${esc(x.origin)}</span><i aria-hidden="true">→</i><span>${esc(x.destination)}</span><b>${x.fare.sedan ? "from " + inr(x.fare.sedan) : "Quote"}</b></a>`).join("")}</div>
         ${[[`/taxi/from/${r.originKey}`, `All taxis from ${r.origin}`, "btn--ink magnetic"], [`/taxi/to/${r.destinationKey}`, `All taxis to ${r.destination}`, "btn--ghost"]].filter(([h]) => exists.has(h)).map(([h, t, c]) => `<a class="btn ${c}" href="${h}">${esc(t)}</a>`).join(" ").replace(/^(.+)$/, '<div class="related__foot">$1</div>')}
+      </div>
+    </section>`;
+}
+
+// /taxi/from/<city> and /taxi/to/<city>: a card for every fixed-fare route that starts or ends there
+function hub(p) {
+  const m = p.path.match(/^\/taxi\/(from|to)\/([^/]+)$/);
+  if (!m) return "";
+  const [, dir, key] = m;
+  const list = pricing.buildable.filter((x) => (dir === "from" ? x.originKey : x.destinationKey) === key && exists.has("/taxi/" + x.slug)).sort((a, b) => (a.fare.sedan ?? 1e9) - (b.fare.sedan ?? 1e9));
+  if (!list.length) return "";
+  return `
+    <section class="hub" aria-label="Fixed-fare routes">
+      <div class="wrap">
+        <div class="hub__grid">${list.map((x, i) => `<a class="hcard" href="/taxi/${x.slug}" style="--r:${[-1.5, 1, -0.5, 1.5][i % 4]}deg" data-cursor="Open">
+          <span class="hcard__road" aria-hidden="true"><svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 28 C 40 4, 80 38, 120 18 S 180 6, 200 14"/></svg><i></i></span>
+          <span class="hcard__r"><b>${esc(x.origin)}</b><em aria-hidden="true">→</em><b>${esc(x.destination)}</b></span>
+          <span class="hcard__m">${x.distanceKm} km · ${esc(x.travelTime)}</span>
+          <span class="hcard__p">${x.fare.sedan ? `from ${inr(x.fare.sedan)}` : "Ask for a quote"}</span>
+        </a>`).join("")}</div>
       </div>
     </section>`;
 }
@@ -126,6 +146,7 @@ for (const p of pages) {
       </div>
     </header>
     ${r ? fares(r) : ""}
+    ${hub(p)}
     ${tool ? `<section class="site__tool"><div class="wrap"><div data-tool="${tool}"></div></div></section>` : ""}
     <div class="post__body">
       <div class="wrap post__grid${toc ? "" : " post__grid--solo"}">

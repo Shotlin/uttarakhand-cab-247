@@ -42,3 +42,7 @@
   .pay-ticket-head { font-size: 18px; padding-block: 15px; }
   .pay-ticket-body { padding-block: 22px; }
 }
+
+/* booking payment link: the amount is fixed by our team, so it is shown, not typed */
+.pay-amt { margin: 14px 0 8px; font: 800 clamp(40px, 5vw, 64px)/1 var(--display); letter-spacing: -0.04em; }
+.pay-amt:empty { display: none; }

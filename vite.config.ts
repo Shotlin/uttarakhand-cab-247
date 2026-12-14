@@ -69,7 +69,7 @@ function seo(): Plugin {
     name: "uk-seo",
     transformIndexHtml(html, ctx) {
       const route = ctx.path.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/(.)\/$/, "$1");
-      if (route === "/404" || route === "/pay") return html.replace("</head>", '<meta name="robots" content="noindex" />\n</head>');
+      if (route === "/404" || route === "/pay" || route.startsWith("/pay/booking")) return html.replace("</head>", '<meta name="robots" content="noindex" />\n</head>');
       const url = SITE + route;
       // blog pages carry their own cover image and article type
       const ogImg = attr(html, /<meta name="x-og-image" content="([^"]*)"/);
@@ -97,7 +97,7 @@ function seo(): Plugin {
         .replace("</head>", `${tags}\n</head>`);
     },
     generateBundle() {
-      const routes = Object.keys(pages()).filter((k) => k !== "404" && k !== "pay/index").map((k) => ("/" + k.replace(/(^|\/)index$/, "")).replace(/(.)\/$/, "$1")).sort((a, b) => a.length - b.length);
+      const routes = Object.keys(pages()).filter((k) => k !== "404" && k !== "pay/index" && k !== "pay/booking/index").map((k) => ("/" + k.replace(/(^|\/)index$/, "")).replace(/(.)\/$/, "$1")).sort((a, b) => a.length - b.length);
       const day = new Date().toISOString().slice(0, 10);
             // a post's lastmod is the date it was written or last updated, so crawlers revisit only what changed
       const postDay = (r: string) => {
@@ -135,6 +135,12 @@ export default defineConfig({
       }
       const { default: payment } = await import("./api/payment.js");
       server.middlewares.use("/api/payment", payment);
+      server.middlewares.use("/api/create-order", (await import("./api/create-order.js")).default);
+      server.middlewares.use("/api/verify-payment", (await import("./api/verify-payment.js")).default);
+      server.middlewares.use("/api/payment-request", (await import("./api/payment-request.js")).default);
+      server.middlewares.use("/api/payment-proof-key", (await import("./api/payment-proof-key.js")).default);
+      // /pay/booking/<token> is one page for every token
+      server.middlewares.use((req, _res, next) => { if (/^\/pay\/booking\/[^/?]+/.test(req.url || "")) req.url = "/pay/booking/"; next(); });
     },
   }],
   build: { rollupOptions: { input: pages() } },

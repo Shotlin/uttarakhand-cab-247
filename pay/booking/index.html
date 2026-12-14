@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <!-- @include head.html -->
+  <title>Pay Your Booking · Uttarakhand Cab 24/7</title>
+  <meta name="description" content="Secure payment link for a confirmed Uttarakhand Cab 24/7 booking." />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body data-page="paybooking">
+  <!-- @include chrome.html -->
+  <main id="main" class="pay wrap">
+    <div class="pay-intro">
+      <p class="kicker">Your booking</p>
+      <h1 class="h1" data-h1>Pay for<br />your <em>ride.</em></h1>
+      <p class="lead">This link was sent by our team for one confirmed booking. The amount is set by us and cannot be changed here.</p>
+      <div class="pay-scene" aria-hidden="true">
+        <img src="/img/gen/st-peak.webp" alt="" />
+        <img src="/img/gen/st-innova.webp" alt="" />
+        <img src="/img/gen/st-pines.webp" alt="" />
+      </div>
+    </div>
+    <div class="pay-panel">
+      <div class="pay-ticket" id="bk">
+        <div class="pay-ticket-head">
+          <span>Uttarakhand Cab 24/7</span>
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        </div>
+        <div class="pay-ticket-body">
+          <p class="h3" id="route">Loading your booking…</p>
+          <p class="pay-amt" id="amt" aria-live="polite"></p>
+          <p id="error" role="alert"></p>
+          <button class="btn" id="go" type="button" disabled>Pay with Razorpay →</button>
+          <p class="pay-status" role="status"></p>
+          <p class="pay-methods">UPI · Cards · Netbanking</p>
+        </div>
+        <div class="pay-ticket-stub">Need help? <a href="tel:{{tel}}">Call {{phone}}</a></div>
+      </div>
+    </div>
+  </main>
+  <!-- @include footer.html -->
+</body>
+</html>
