@@ -32,14 +32,14 @@ export const lenis = new Lenis({ lerp: 0.1, smoothWheel: !reduced, touchMultipli
 lenis.on("scroll", ScrollTrigger.update);
 gsap.ticker.add((t) => lenis.raf(t * 1000));
 gsap.ticker.lagSmoothing(0);
-lenis.stop();
 
 $$<HTMLAnchorElement>('a[href^="#"]').forEach((a) =>
   a.addEventListener("click", (e) => {
-    const el = document.querySelector(a.getAttribute("href")!);
+    const el = document.getElementById(a.hash.slice(1));
     if (!el) return;
     e.preventDefault();
-    lenis.scrollTo(el as HTMLElement, { offset: -90, duration: 1.4 });
+    history.pushState(null, "", a.hash);
+    lenis.scrollTo(el, { offset: -104, immediate: reduced, duration: 0.7 });
   })
 );
 

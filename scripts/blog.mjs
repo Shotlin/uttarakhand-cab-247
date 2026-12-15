@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { guideTip } from "./guide-tips.mjs";
 import { esc, strip, articleBody, toc, card, fmtDate, readTime, md } from "../src/blog/shared.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -136,7 +137,11 @@ for (const post of posts) {
             </div>
           </div>
         </aside>
-        <article class="prose">${articleBody(p, known, answerBox(live?.answer), extras(live))}
+        <article class="prose"><div class="reader-tools">
+          <button type="button" data-reader aria-pressed="false">Focus reading</button>
+          <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+          <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+        </div>${articleBody(p, known, answerBox(live?.answer) + guideTip(p.slug), extras(live))}
         </article>
       </div>
     </div>
@@ -226,7 +231,7 @@ const index = `
           </div>
           <label class="search"><span class="sr">Search guides</span><input type="search" placeholder="Search: Kedarnath, airport, fare…" data-search autocomplete="off" /></label>
         </div>
-        <div class="tgrid" data-grid>${rest.map((p, i) => card(p, i)).join("")}</div>
+        <div class="tgrid" data-grid>${posts.map((p, i) => card(p, i)).join("")}</div>
         <p class="blogx__empty" data-empty hidden>No guide on that yet. <a href="https://wa.me/919258912169?text=${encodeURIComponent("Hi, I have a travel question:")}" target="_blank" rel="noopener">Ask us on WhatsApp</a>, we reply 24/7.</p>
       </div>
     </section>
@@ -255,7 +260,7 @@ for (const d of docs) {
       <div class="dz" data-doodles="compass,pin,chai"></div>
       <div class="wrap doc__in">
         <nav class="crumbs" aria-label="Breadcrumb" data-up><a href="/">Home</a><span>/</span><span>Legal</span></nav>
-        <h1 class="post__title" data-up>${esc(d.title)}</h1>
+        <h1 class="post__title" data-up>${esc(d.heading || d.title)}</h1>
         ${d.updated ? `<p class="post__meta" data-up><span class="post__cat">Last updated</span><span>${esc(d.updated)}</span></p>` : ""}
         ${d.intro ? `<div class="lead doc__intro" data-up>${md(d.intro)}</div>` : ""}
         <div class="doc__more" data-up>${others}</div>

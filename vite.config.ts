@@ -2,7 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderSeo, schemaFor, llmsTxt } from "./src/seo/content";
+import { renderSeo, schemaFor, llmsTxt } from "./src/seo/content.ts";
 import { card, type BlogPost } from "./src/blog/shared.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
@@ -68,7 +68,18 @@ const LIVE: Record<string, LiveHead> = existsSync(resolve(root, "content/data/li
 /** a carried-over page says exactly what the old page said to search engines: its JSON-LD and meta tags replace ours */
 /** every address this site serves, so carried-over links never point at a 404 */
 const PAGE_SET = new Set(Object.keys(pages()).map((k) => ("/" + k.replace(/(^|\/)index$/, "")).replace(/(.)\/$/, "$1")));
+const extraLinks: Record<string, string[]> = JSON.parse(readFileSync(resolve(root, "content/data/related-links.json"), "utf8"));
+const redirects = new Map<string, string>(JSON.parse(readFileSync(resolve(root, "vercel.json"), "utf8")).redirects
+  .filter((r: { source: string }) => !r.source.includes(":"))
+  .map((r: { source: string; destination: string }) => [r.source, r.destination]));
 function liveHead(html: string, route: string) {
+  // Some archived Markdown cards were wrapped around an auto-linked URL.
+  html = html.replace(/\[([^\[\]]+)\]\(<a href="(\/[^"]+)">https:\/\/uttarakhand\.cab[^<]*<\/a>\)/g,
+    (_, label, href) => `<a class="route-choice" href="${href}">${label.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(<br>){2,}/g, "<br>").replace(/(\d)View$/, "$1")}</a>`)
+    .replace(/src="https:\/\/uttarakhand\.cab\/_next\/image\?url=([^&"]+)[^"]*"/g, (match, value) => {
+      const src = decodeURIComponent(value);
+      return src.startsWith("/") && existsSync(resolve(root, "public", decodeURIComponent(src.slice(1)))) ? `src="${src}"` : match;
+    }).replaceAll("undefined/km", "Quote on request");
   const live = LIVE[route];
   if (!live) return html;
   const keys = new Set(live.meta.map(([, k]) => k));
@@ -81,9 +92,11 @@ function liveHead(html: string, route: string) {
   html = html.replace("</head>", tags.join("\n") + "\n</head>");
   // links the old page had that this page doesn't show yet: same targets, same anchor text, so no link equity is lost
   const have = new Set([...html.matchAll(/href="([^"#?]+)/g)].map((m) => m[1].replace(/(.)\/$/, "$1")));
-  const more = (live.links || []).filter(([h]) => !have.has(h) && PAGE_SET.has(h));
+  const extras: [string, string][] = (extraLinks[route] || []).map(path => [path, path.split("/").pop()!.replaceAll("-", " ").replace(/\b[a-z]/g, s => s.toUpperCase())]);
+  const more = [...(live.links || []), ...extras].filter(([h]) => !have.has(h) && PAGE_SET.has(h));
   if (more.length && html.includes('<section class="night"')) html = html.replace('<section class="night"', `<nav class="morelinks wrap" aria-label="More on this topic"><p class="kicker">Keep exploring</p><ul>${more.map(([h, t]) => `<li><a href="${h}">${t.replace(/</g, "&lt;")}</a></li>`).join("")}</ul></nav>\n<section class="night"`);
-  return html;
+  return html.replace(/(<a\b[^>]*?\shref=")(\/[^"#?]+)"/g, (tag, start, path) =>
+    redirects.has(path) ? start + redirects.get(path) + '"' : tag);
 }
 
 /** the hand-designed pages (/, /about, /fleet) also carry every word of their live page, in the "Good to know" block */
@@ -110,6 +123,18 @@ function liveSeo(route: string) {
 }
 
 /** canonical + social preview tags for every page, plus sitemap.xml and robots.txt at build time */
+function searchIndex() {
+  const urls = Object.keys(pages()).filter(k => k !== "404" && !k.startsWith("pay/"));
+  const decode = (v: string) => v.replaceAll("&amp;", "&").replaceAll("&#39;", "'").replaceAll("&quot;", '"');
+  return JSON.stringify(urls.map(k => {
+    const page = readFileSync(resolve(root, k + ".html"), "utf8");
+    const path = ("/" + k.replace(/(^|\/)index$/, "")).replace(/(.)\/$/, "$1");
+    const title = decode(page.match(/<title>([^<]+)/)?.[1] || path);
+    const description = decode(page.match(/name="description" content="([^"]+)/)?.[1] || "");
+    return { path, title, description };
+  }));
+}
+
 function seo(): Plugin {
   const attr = (html: string, re: RegExp) => html.match(re)?.[1] ?? "";
   return {
@@ -143,17 +168,24 @@ function seo(): Plugin {
         .replace(/(property="og:image" content=")\//, `$1${SITE}/`)
         .replace("</head>", `${tags}\n</head>`), route);
     },
+    configureServer(server) {
+      server.middlewares.use("/search-index.json", (_req, res) => {
+        res.setHeader("Content-Type", "application/json");
+        res.end(searchIndex());
+      });
+    },
     generateBundle() {
+      this.emitFile({ type: "asset", fileName: "search-index.json", source: searchIndex() });
       const routes = Object.keys(pages()).filter((k) => k !== "404" && k !== "pay/index" && k !== "pay/booking/index").map((k) => ("/" + k.replace(/(^|\/)index$/, "")).replace(/(.)\/$/, "$1")).sort((a, b) => a.length - b.length);
-      const day = new Date().toISOString().slice(0, 10);
-            // a post's lastmod is the date it was written or last updated, so crawlers revisit only what changed
+
+      // a post's lastmod is the date it was written or last updated, so crawlers revisit only what changed
       const postDay = (r: string) => {
         const f = resolve(root, "content/blog", r.slice(6) + ".json");
-        if (!r.startsWith("/blog/") || !existsSync(f)) return day;
+        if (!r.startsWith("/blog/") || !existsSync(f)) return "";
         const p = JSON.parse(readFileSync(f, "utf8"));
-        return p.updatedDateISO || p.dateISO || day;
+        return p.updatedDateISO || p.dateISO || "";
       };
-      const urls = routes.map((r) => `  <url><loc>${SITE}${r}</loc><lastmod>${postDay(r)}</lastmod><priority>${r === "/" ? "1.0" : r.startsWith("/blog") && r !== "/blog" ? "0.6" : "0.8"}</priority></url>`).join("\n");
+      const urls = routes.map((r) => `  <url><loc>${SITE}${r}</loc>${postDay(r) ? `<lastmod>${postDay(r)}</lastmod>` : ""}<priority>${r === "/" ? "1.0" : r.startsWith("/blog") && r !== "/blog" ? "0.6" : "0.8"}</priority></url>`).join("\n");
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
       // the old site's own llms.txt / llms-full.txt (content/data), else the generated one
       for (const name of ["llms.txt", "llms-full.txt"]) {

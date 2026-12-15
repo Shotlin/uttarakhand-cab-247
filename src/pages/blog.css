@@ -249,3 +249,11 @@ html.reduced .readbar__cab.is-moving svg { animation: none; }
 .plan__card span { font-size: 15px; color: var(--ink-2); line-height: 1.45; }
 .plan__card i { position: absolute; right: 18px; top: 50%; translate: 0 -50%; font-style: normal; font-weight: 800; font-size: 22px; transition: translate 0.35s var(--ease); }
 .plan__card:hover i { translate: 6px -50%; }
+
+.reader-tools { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+.reader-tools button { font:600 15px var(--display); color:var(--ink); background:var(--card); border:2px solid; padding:9px 14px; border-radius:30px; }
+.reader-tools button[aria-pressed=true] { background:var(--saffron); }
+.focus-reading .post__grid { grid-template-columns:minmax(0,720px); }
+.focus-reading :is(.toc,.readbar,.wa-fab,.dz) { display:none; }
+.focus-reading .prose { line-height:1.9; }
+.focus-reading .reader-tools { position:sticky; top:95px; z-index:5; padding:8px; background:var(--paper); border-radius:20px; }

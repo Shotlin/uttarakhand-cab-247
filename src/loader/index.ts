@@ -3,8 +3,8 @@ import { roadScene } from "./road";
 import { smooth } from "./landscape";
 import "./style.css";
 
-const firstDriveMs = 2850;
-const continuationMs = 1650;
+const firstDriveMs = 550;
+const continuationMs = 460;
 const metresPerMs = .019;
 
 const labels: Record<string, [string, string]> = {
@@ -84,6 +84,8 @@ export function createVeil(reduced: boolean, lite: boolean, unlock: () => void) 
   function hide() {
     clearTimeout(watchdog);
     removeEventListener("keydown", skip);
+    removeEventListener("wheel", skipIntro);
+    removeEventListener("touchstart", skipIntro);
     gsap.ticker.remove(drive);
     overlay.classList.add("is-gone");
     scene?.dispose();
@@ -146,10 +148,19 @@ export function createVeil(reduced: boolean, lite: boolean, unlock: () => void) 
     if (ready && (event.key === "Escape" || event.key === "Tab")) release();
   }
 
-  start(location.pathname, carried);
-  addEventListener("keydown", skip);
+  // Enter search landing pages immediately. Keep the illustrated drive for
+  // intentional page transitions and optional replays, never lock native scroll.
+  if (carried || location.search.includes("intro=1")) {
+    start(location.pathname, carried);
+    addEventListener("wheel", skipIntro, { passive: true, once: true });
+    addEventListener("touchstart", skipIntro, { passive: true, once: true });
+  } else {
+    overlay.classList.add("is-gone");
+  }
+  function skipIntro() { if (scene && !leaving) release(); }
+  if (scene) addEventListener("keydown", skip);
   // If a page module or font fails to settle, never strand visitors behind the overlay.
-  watchdog = window.setTimeout(release, 8000);
+  if (scene) watchdog = window.setTimeout(release, 1600);
   addEventListener("pageshow", event => { if (event.persisted) release(); });
 
   async function openVeil(onReveal?: () => void) {
@@ -171,7 +182,7 @@ export function createVeil(reduced: boolean, lite: boolean, unlock: () => void) 
     gsap.set([sheet, camera, brand, meter], { clearProps: "transform,opacity,transformOrigin" });
     start(new URL(url).pathname, 0);
     animation = gsap.fromTo(overlay, { clipPath: `circle(0% at ${x}px ${y}px)` }, {
-      clipPath: `circle(150% at ${x}px ${y}px)`, duration: .52, ease: "expo.inOut",
+      clipPath: `circle(150% at ${x}px ${y}px)`, duration: .27, ease: "expo.inOut",
       onComplete: () => {
         gsap.ticker.remove(drive);
         try { sessionStorage.setItem("uk-trip", String(progress)); } catch { /* private browsing */ }

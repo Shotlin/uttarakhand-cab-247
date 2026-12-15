@@ -1,0 +1,41 @@
+{
+  "/auli-skiing-guide": [
+    "/uttarakhand-winter-travel-guide"
+  ],
+  "/blog/best-time-to-visit-nainital": [
+    "/blog/kathgodam-to-nainital-taxi-guide-2026"
+  ],
+  "/blog/dehradun-to-chakrata-taxi-guide": [
+    "/taxi/dehradun-to-chakrata"
+  ],
+  "/blog/dehradun-to-chopta-taxi-fare-and-travel-guide": [
+    "/blog/rishikesh-to-chopta-tungnath-trek-guide-2026"
+  ],
+  "/blog/how-to-reach-chopta-complete-guide": [
+    "/blog/rishikesh-to-chopta-tungnath-trek-guide-2026",
+    "/taxi/dehradun-to-chopta"
+  ],
+  "/blog/how-to-reach-govindghat-valley-of-flowers-base": [
+    "/services/rishikesh-to-govindghat-taxi",
+    "/valley-of-flowers"
+  ],
+  "/blog/rishikesh-to-chopta-tungnath-trek-guide-2026": [
+    "/blog/how-to-reach-chopta-complete-guide"
+  ],
+  "/about": [
+    "/info"
+  ],
+  "/nainital": [
+    "/services/nainital-to-jim-corbett-taxi",
+    "/services/delhi-to-kumaon-circuit-taxi"
+  ],
+  "/taxi": [
+    "/route-planner",
+    "/distance-guide"
+  ],
+  "/travel-guide": [
+    "/plan-trip",
+    "/toll-calculator",
+    "/road-conditions"
+  ]
+}

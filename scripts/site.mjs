@@ -98,18 +98,72 @@ function hub(p) {
     </section>`;
 }
 
+const anchors = JSON.parse(readFileSync(resolve(root, "content/data/section-anchors.json"), "utf8"));
+const deepLinks = {
+  "/tour-packages": {
+    "Mussoorie - Rishikesh - Haridwar Tour": "mussoorie-rishikesh-haridwar-5d",
+    "Mussoorie - Rishikesh - Haridwar - Jim Corbett - Nainital Tour": "uttarakhand-grand-circuit-7d",
+    "Mussoorie Tour Package from Dehradun": "mussoorie-dehradun-3d",
+    "Nainital - Bhimtal - Kainchi Dham Tour from Dehradun": "nainital-bhimtal-kainchi-dham-4d",
+    "Auli - Joshimath - Badrinath Tour from Dehradun": "auli-joshimath-badrinath-5d",
+  },
+  "/uttarakhand-itineraries": {
+    "3-Day Nainital–Kainchi Dham–Ranikhet Plan": "nainital-kainchi-ranikhet-3day",
+  },
+};
+function linkedSection(path, html) {
+  for (const [heading, id] of Object.entries(deepLinks[path] || {}))
+    html = html.replace("<h3>" + heading + "</h3>", `<h3 id="${id}">${heading}</h3>`);
+  return relink(html);
+}
 const written = [];
 for (const p of pages) {
   const { crumbs, schema } = head(p);
   const r = routeBy.get(p.path.replace(/^\/taxi\//, ""));
   const tool = toolFor(p.path);
-  const secs = p.sections;
+  // Imported forms can contain flattened select options. Render working controls instead.
+  const secs = p.sections.filter((s, i) => s.heading !== "Request a Quote" ||
+    p.sections.findIndex(t => t.heading === s.heading) === i);
+  for (const s of secs) {
+    if (s.heading === "Check your travel season")
+      s.html = `<p>Check 2026 daily rental rates. For 2027, peak periods and trips across seasons, request a written quotation.</p>
+        <div data-season><div class="quick-quote">
+        <label>Travel start date<input type="date" min="2026-01-01" max="2027-12-31" id="rental-start-date"></label>
+        <label>End date (optional)<input type="date" min="2026-01-01" max="2027-12-31" id="rental-end-date"></label></div>
+        <output aria-live="polite">Choose a start date.</output></div><a href="/book">Ask for a trip quote</a>`;
+    if (s.heading === "Start Your Char Dham Registration" || s.heading === "Send an Inquiry") {
+      const yatra = p.path === "/char-dham-registration";
+      s.html = `<p>${yatra ? "Request registration assistance. Only the official portal can confirm registration. Please leave out ID numbers." : "Tell us your route and any stops you need."} Review your message in WhatsApp before sending.</p>
+        <form data-quick="${yatra ? "Char Dham registration assistance" : "Taxi enquiry"}" class="quick-quote" method="dialog">
+          <label>Name<input name="Name" autocomplete="name" required maxlength="80"></label>
+          <label>Phone<input name="Phone" autocomplete="tel" type="tel" pattern="[+]?[0-9]{8,15}" placeholder="8 to 15 digits" required></label>
+          <label>Travel date<input type="date" name="date" ${yatra ? "required" : ""}></label>
+          ${yatra ? '<label>Pilgrims<input name="Pilgrims" type="number" min="1" required></label><label>Yatra<select name="Yatra"><option>All four Dhams</option><option>Kedarnath</option><option>Badrinath</option><option>Do Dham</option><option>Not sure yet</option></select></label>' : '<label>Route<input name="Route" required maxlength="120"></label>'}
+          <label>Notes<input name="Notes" maxlength="300"></label>
+          <button class="btn btn--wa" type="submit" disabled>Review in WhatsApp</button>
+        </form><noscript><a href="${WA}">Contact us on WhatsApp</a></noscript>`;
+    }
+    if (s.html.includes("Pickup PointSelect location") || s.html.includes("Drop destinationChoose destination"))
+      s.html = '<!-- @include quote.html --><p>Review the details in WhatsApp before sending. <a href="/taxi-rates">Check published fares</a> or <a href="/book">plan a detailed booking</a>.</p>';
+    if (p.path === "/taxi-rates" && s.heading === "Instant Fare Check")
+      s.html = s.html.split("<p>Pickup Location")[0] + '<p><a href="#checker">Choose a route and vehicle</a> · <a href="/char-dham-taxi-rates">Compare seasonal Char Dham rates</a></p>';
+    if (p.path === "/distance-guide" && s.heading === "Most-Checked Uttarakhand Road Distances")
+      s.html += '<p>Planning a multi-day drive? <a href="/book">Request a quote with your overnight stops</a>.</p>';
+    if (p.path === "/route-planner") s.html = s.html.split("<p>Pickup City")[0];
+    if (p.path === "/uttarakhand-itineraries" && s.heading.startsWith("Build the Plan"))
+      s.heading = "Local guides for each stop";
+  }
+  if (p.path === "/plan-trip") p.intro = "";
+  if (p.path === "/route-planner") p.intro = p.intro.replace("over 60 routes", "60 routes");
+  if (p.kicker.startsWith("![")) p.kicker = "";
+
   const toc = secs.length > 2 ? secs.map((s, i) => `<li><a href="#s${i + 1}" data-toc="s${i + 1}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(s.heading)}</a></li>`).join("") : "";
   const body = secs.map((s, i) => `
           <section class="prose__sec" id="s${i + 1}" data-mile>
             ${s.kicker ? `<p class="kicker">${esc(s.kicker)}</p>` : ""}
+            ${(anchors[p.path]?.[s.heading] || []).map(id => `<span class="section-anchor" id="${id}" aria-hidden="true"></span>`).join("")}
             <h2><span class="prose__n">${String(i + 1).padStart(2, "0")}</span>${esc(s.heading)}</h2>
-            ${s.faq ? `<div class="faqs">${p.faqs.map(([q, a], j) => `<details class="faq"${j === 0 ? " open" : ""}><summary><h3>${esc(q)}</h3><span aria-hidden="true"></span></summary><div class="faq__a">${relink(a)}</div></details>`).join("")}</div>` : relink(s.html)}
+            ${s.faq ? `<div class="faqs">${p.faqs.map(([q, a], j) => `<details class="faq"${j === 0 ? " open" : ""}><summary><h3>${esc(q)}</h3><span aria-hidden="true"></span></summary><div class="faq__a">${relink(a)}</div></details>`).join("")}</div>` : linkedSection(p.path, s.html)}
           </section>`).join("");
   const stats = r ? `<ul class="hstats" data-up>
           <li><b data-count="${r.distanceKm}">${r.distanceKm}</b><span>km</span></li>
@@ -128,7 +182,7 @@ for (const p of pages) {
   <!-- @include chrome.html -->
   <div class="readbar" aria-hidden="true"><div class="readbar__road"><span class="readbar__fill"></span>${secs.map((s, i) => `<i style="left:${((i + 0.5) / Math.max(secs.length, 1) * 100).toFixed(2)}%" data-flag="s${i + 1}"></i>`).join("")}<span class="readbar__cab">${CAB}</span></div></div>
   <main id="main">
-    ${p.pre ? `<section class="sr-only" aria-label="Package knowledge answers">${p.pre}</section>` : ""}
+
     <header class="ph site__hero${r ? " site__hero--route" : ""}">
       <div class="dz" data-doodles="${r ? "pin,car,sign,peak" : "sun,peak,compass,squig"}"></div>
       <svg class="site__road" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true"><path class="site__roadpath" d="${ROAD}"/><path class="site__dash" d="${ROAD}"/></svg>
@@ -148,12 +202,14 @@ for (const p of pages) {
     </header>
     ${r ? fares(r) : ""}
     ${hub(p)}
-    ${tool ? `<section class="site__tool"><div class="wrap"><div data-tool="${tool}"></div></div></section>` : ""}
+    ${tool ? `<section class="site__tool" id="checker"><div class="wrap"><div data-tool="${tool}">${tool === "roads" ? "<p>Road reports can be out of date. Verify your route before departure.</p>" : tool === "toll" ? "<p>Delhi to Dehradun by car, one way: allow ₹670–700 on the expressway or ₹210–230 on the old highway. These are estimates.</p>" : '<a href="/book">Request a taxi quote</a>'}</div></div></section>` : ""}
+    ${toc ? `<details class="wrap jump-nav"><summary>Jump to a section</summary><ol>${toc.replaceAll("data-toc=", "data-jump=")}</ol></details>` : ""}
     <div class="post__body">
       <div class="wrap post__grid${toc ? "" : " post__grid--solo"}">
         ${toc ? `<aside class="toc"><div class="toc__in"><p class="kicker">On this page</p><ol>${toc}</ol></div></aside>` : ""}
         <article class="prose">
           ${p.intro ? `<div class="prose__intro">${relink(p.intro)}</div>` : ""}${r ? body.replace(`<h3>${r.origin}${r.destination}</h3>`, `<h3>${esc(r.origin)} → ${esc(r.destination)}</h3>`) : body}
+          ${p.pre ? `<details class="package-notes"><summary>Package prices, vehicle choices and inclusions</summary>${p.pre}</details>` : ""}
           <aside class="ticket" data-paper>
             <span class="ticket__stub" aria-hidden="true">Uttarakhand Cab 24/7 · Admit one</span>
             <div class="ticket__body">

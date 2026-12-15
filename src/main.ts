@@ -11,6 +11,28 @@ import { $$, ScrollTrigger, initSplits, initReveals, initNumbers, marquee, bindC
 import { initDoodles } from "./doodles";
 import { initNight } from "./night";
 
+import { initMeasurement } from "./measurement";
+import { initSearch } from "./search";
+initSearch();
+initMeasurement();
+document.querySelectorAll<HTMLFormElement>("[data-quick]").forEach(form => {
+  // Submit locally to the WhatsApp draft without collecting personal details in analytics.
+  form.querySelector<HTMLButtonElement>("button")!.disabled = false;
+  const day = form.querySelector<HTMLInputElement>("[name=date]")!;
+  day.min = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+  if (location.pathname.startsWith("/dehradun-airport-taxi"))
+    form.querySelector<HTMLInputElement>("[name=from]")!.value = "Jolly Grant Airport";
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const message = form.dataset.quick
+      ? [form.dataset.quick, ...Array.from(data, ([key, value]) => value ? key + ": " + value : "")].filter(Boolean).join("\n")
+      : `Please quote ${data.get("from")} to ${data.get("to")} on ${data.get("date")} for ${data.get("pax")} travellers. Vehicle: ${data.get("vehicle")}. Please confirm availability and inclusions.`;
+    document.dispatchEvent(new Event("booking:whatsapp"));
+    window.open("https://wa.me/919258912169?text=" + encodeURIComponent(message), "_blank", "noopener");
+  });
+});
+
 const page = document.body.dataset.page || "";
 
 const shared = async () => {
@@ -56,5 +78,11 @@ const loaders: Record<string, () => Promise<{ default: Setup }>> = {
     onReveal?.();
     heroHeadline(.05);
   });
+  lenis.start();
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && scrollY < 1) lenis.scrollTo(target, { immediate: true, offset: -104 });
+}).catch(error => {
+  console.error("Page enhancements unavailable", error);
+  document.querySelector("[data-veil]")?.classList.add("is-gone");
   lenis.start();
 });

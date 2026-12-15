@@ -5,6 +5,25 @@ import { gsap, $, $$, reduced, ScrollTrigger, finePointer, lenis } from "../core
 export default function post() {
   const bar = $(".readbar"), cab = $(".readbar__cab"), fill = $(".readbar__fill");
   const article = $(".prose");
+  const reader = article.querySelector<HTMLButtonElement>("[data-reader]");
+  if (reader) {
+    const refresh = () => { lenis.resize(); ScrollTrigger.refresh(); };
+    reader.addEventListener("click", () => {
+      const active = document.body.classList.toggle("focus-reading");
+      reader.setAttribute("aria-pressed", String(active));
+      reader.textContent = active ? "Exit focus" : "Focus reading";
+      refresh();
+      lenis.scrollTo(reader, { offset: -110, immediate: true });
+    });
+    let size = parseFloat(getComputedStyle(article).fontSize);
+    $$<HTMLButtonElement>("[data-size]", article).forEach(button => {
+      button.addEventListener("click", () => {
+        size = Math.max(16, Math.min(26, size + Number(button.dataset.size)));
+        article.style.fontSize = size + "px";
+        refresh();
+      });
+    });
+  }
   const secs = $$("[data-mile]", article);
   const flags = $$("[data-flag]", bar);
   const links = $$<HTMLAnchorElement>("[data-toc]");
@@ -35,11 +54,12 @@ export default function post() {
     if (reduced) return;
     const n = $(".prose__n", sec);
     gsap.from(n, { scale: 2.4, rotate: -25, autoAlpha: 0, duration: 0.7, ease: "back.out(2)", scrollTrigger: { trigger: sec, start: "top 80%" } });
-    gsap.from($$(":scope > :not(h2)", sec).slice(0, 4), { y: 30, autoAlpha: 0, duration: 0.9, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: sec, start: "top 82%" } });
+    gsap.from($$(":scope > :not(h2, .section-anchor)", sec).slice(0, 4), { y: 18, opacity: 0.8, duration: 0.65, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: sec, start: "top 82%" } });
   });
 
   // contents links glide with the smooth scroller instead of jumping
   links.forEach((a) => a.addEventListener("click", (e) => {
+    if (e.defaultPrevented) return;
     e.preventDefault();
     lenis.scrollTo("#" + a.dataset.toc, { offset: -110, duration: 1.1 });
     history.replaceState(null, "", "#" + a.dataset.toc);

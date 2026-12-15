@@ -1,3 +1,4 @@
+import { directions, matchFare, slugOf } from "./published";
 import { gsap, $, $$, reduced } from "../core";
 import pricing from "../../content/data/pricing.json";
 
@@ -19,9 +20,17 @@ const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const wa = (msg: string) => `${WA}?text=${encodeURIComponent(msg)}`;
 const VEH: [keyof Fare, string, string][] = [["sedan", "Sedan", "Dzire / Aura · 4 seats"], ["suv", "SUV", "Ertiga · 6 seats"], ["innova", "Innova Crysta", "6–7 seats"], ["tempo", "Tempo Traveller", "10+ seats"]];
+const published = directions.map(p => {
+  const slug = slugOf(p.from, p.to);
+  const detail = routes.find(r => r.slug === slug);
+  return { slug, origin: p.from, destination: p.to, distanceKm: p.distance, travelTime: p.duration,
+    fare: { sedan: p.sedan, suv: p.suv, innova: p.innova, tempo: detail?.fare.tempo ?? null },
+    href: detail ? "/taxi/" + slug : "/taxi-rates?from=" + encodeURIComponent(p.from) + "&to=" + encodeURIComponent(p.to) };
+}).sort((a,b) => a.origin.localeCompare(b.origin) || a.destination.localeCompare(b.destination));
+
 const sorted = [...routes].sort((a, b) => a.origin.localeCompare(b.origin) || a.destination.localeCompare(b.destination));
 
-const routeSelect = (id = "rt") => `<label class="sel"><span>Route</span><select id="${id}">${sorted.map((r) => `<option value="${r.slug}">${esc(r.origin)} → ${esc(r.destination)}</option>`).join("")}</select></label>`;
+const routeSelect = (options = sorted as Pick<Route, "slug" | "origin" | "destination">[], id = "rt") => `<label class="sel"><span>Route</span><select id="${id}">${options.map((r) => `<option value="${r.slug}">${esc(r.origin)} → ${esc(r.destination)}</option>`).join("")}</select></label>`;
 const vehOpts = () => `<fieldset class="tool__grp"><legend>Vehicle</legend><div class="tool__opts">${VEH.map(([k, l, s], i) => `<label class="opt opt--sm"><input type="radio" name="veh" value="${k}" ${i ? "" : "checked"}/><span><b>${l}</b><small>${s}</small></span></label>`).join("")}</div></fieldset>`;
 
 /** a small animated road between two pins; the cab drives it whenever the route changes */
@@ -38,7 +47,7 @@ function drive(host: HTMLElement) {
   if (reduced) gsap.set(cab, m(1, 1));
   else gsap.fromTo(cab, m(0, 0), { ...m(0, 1), duration: 1.8, ease: "power2.inOut" });
 }
-const pins = (host: HTMLElement, r: Route) => { $(".toll__pin--a", host).textContent = r.origin; $(".toll__pin--b", host).textContent = r.destination; };
+const pins = (host: HTMLElement, r: Pick<Route, "origin" | "destination">) => { $(".toll__pin--a", host).textContent = r.origin; $(".toll__pin--b", host).textContent = r.destination; };
 const count = (el: Element, to: number) => {
   const o = { v: parseInt((el.textContent || "0").replace(/\D/g, "")) || 0 };
   if (reduced) { el.textContent = to.toLocaleString("en-IN"); return; }
@@ -52,23 +61,58 @@ export function mountFares(host: HTMLElement) {
   host.innerHTML = `<div class="tool">
     <div class="tool__head"><p class="kicker">Instant fare check</p><h2 class="tool__h">What does my route cost?</h2></div>
     ${roadSvg("From", "To")}
-    ${routeSelect()}${vehOpts()}
+    ${routeSelect(published)}
+    <button class="btn btn--ghost btn--sm" type="button" data-reverse>Swap direction</button>
+    ${vehOpts()}
     <output class="toll__out" aria-live="polite"><span class="toll__lbl"></span><span class="toll__amt">₹<b data-v>0</b></span><span class="toll__sub"></span></output>
     <p class="tool__note">Fixed, one-way, all-inclusive: fuel, tolls, driver allowance and state taxes. Parking is extra at actuals. A quoted fare never changes at pickup.</p>
     <a class="btn btn--wa btn--big tool__cta magnetic" target="_blank" rel="noopener" data-cursor="Chat">Book this fare on WhatsApp</a>
   </div>`;
   const sel = $<HTMLSelectElement>("#rt", host), cta = $<HTMLAnchorElement>(".tool__cta", host);
+  const params = new URLSearchParams(location.search);
+  const from = params.get("from")?.trim() || "";
+  const to = params.get("to")?.trim() || "";
+  const pair = matchFare(from, to);
+  const request = params.has("from") || params.has("to");
+  const slug = request ? (pair ? slugOf(pair.from, pair.to) : "") : fromHash() || "dehradun-to-mussoorie";
+  if (!slug) sel.prepend(new Option("Choose a published route", ""));
+  sel.value = slug;
   const render = (routeChanged = true) => {
-    const r = find(sel.value), k = $<HTMLInputElement>('input[name="veh"]:checked', host).value as keyof Fare;
+    const r = published.find(item => item.slug === sel.value);
+    $<HTMLButtonElement>("[data-reverse]", host).disabled = !r || !matchFare(r.destination, r.origin);
+    if (!r) {
+      $(".toll__lbl", host).textContent = "Route on request";
+      $(".toll__pin--a", host).textContent = "From";
+      $(".toll__pin--b", host).textContent = "To";
+      $(".toll__amt", host).textContent = "Ask us";
+      $(".toll__sub", host).textContent = [from || "Pickup", to || "Destination"].join(" → ") + " · Confirm the fare with our team.";
+      cta.textContent = "Request a quote";
+      cta.href = wa("Please confirm a taxi fare from " + (from || "my pickup") + " to " + (to || "my destination"));
+      return;
+    }
+    cta.textContent = "Book this fare on WhatsApp";
+    const k = $<HTMLInputElement>('input[name="veh"]:checked', host).value as keyof Fare;
     const name = VEH.find((x) => x[0] === k)![1], price = r.fare[k];
     $(".toll__lbl", host).textContent = price ? `${name} · one way` : `${name} · on request`;
     $(".toll__sub", host).textContent = `${r.origin} → ${r.destination} · ${r.distanceKm} km · ${r.travelTime}`;
     if (price) { $(".toll__amt", host).innerHTML = `₹<b data-v></b>`; count($("[data-v]", host), price); } else $(".toll__amt", host).innerHTML = `<b>Quote</b>`;
-    cta.href = wa(`Hi, I want to book a ${name} from ${r.origin} to ${r.destination}.`);
+    cta.href = wa(`Hi, I want to book a ${name} from ${r.origin} to ${r.destination}. ${price ? "Published fare " + inr(price) : "Please confirm the fare"}.`);
     if (routeChanged) { pins(host, r); drive(host); }
   };
   host.addEventListener("change", (e) => render((e.target as HTMLElement).id === "rt"));
-  sel.value = fromHash() || (routes.some((r) => r.slug === "delhi-to-haridwar") ? "delhi-to-haridwar" : sel.value);
+  $("[data-reverse]", host).addEventListener("click", () => {
+    const r = published.find(item => item.slug === sel.value);
+    if (!r || !matchFare(r.destination, r.origin)) return;
+    sel.value = slugOf(r.destination, r.origin);
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  sel.addEventListener("change", () => {
+    const r = published.find(item => item.slug === sel.value);
+    if (!r) return;
+    params.set("from", r.origin);
+    params.set("to", r.destination);
+    history.replaceState(null, "", "?" + params);
+  });
   render();
 }
 
@@ -107,20 +151,20 @@ export function mountPlanner(host: HTMLElement) {
 
 /* ---------- /distance-guide ---------- */
 export function mountDistance(host: HTMLElement) {
-  const maxKm = Math.max(...routes.map((r) => r.distanceKm));
+  const maxKm = Math.max(...published.map((r) => r.distanceKm));
   host.innerHTML = `<div class="tool">
     <div class="tool__head"><p class="kicker">Distance chart</p><h2 class="tool__h">How far is it?</h2></div>
     <label class="sel"><span>Search a town</span><input type="search" id="dq" placeholder="Try Kedarnath, Nainital, Delhi…" autocomplete="off"/></label>
     <div class="tool__opts tool__opts--3" role="group" aria-label="Sort"><label class="opt opt--sm"><input type="radio" name="sort" value="name" checked/><span><b>A–Z</b></span></label><label class="opt opt--sm"><input type="radio" name="sort" value="near"/><span><b>Nearest first</b></span></label><label class="opt opt--sm"><input type="radio" name="sort" value="far"/><span><b>Farthest first</b></span></label></div>
     <ul class="dist" aria-live="polite"></ul>
-    <p class="tool__note" data-count></p>
+    <p class="tool__note" data-total></p>
   </div>`;
   const list = $(".dist", host), q = $<HTMLInputElement>("#dq", host);
   const render = () => {
     const t = q.value.trim().toLowerCase(), by = $<HTMLInputElement>('input[name="sort"]:checked', host).value;
-    const rows = sorted.filter((r) => !t || `${r.origin} ${r.destination}`.toLowerCase().includes(t)).sort((a, b) => by === "near" ? a.distanceKm - b.distanceKm : by === "far" ? b.distanceKm - a.distanceKm : 0);
-    list.innerHTML = rows.map((r) => `<li><a href="/taxi/${r.slug}"><span class="dist__n">${esc(r.origin)} <i>→</i> ${esc(r.destination)}</span><span class="dist__bar"><em style="--w:${(r.distanceKm / maxKm * 100).toFixed(1)}%"></em></span><b>${r.distanceKm} km</b><small>${esc(r.travelTime)}</small></a></li>`).join("") || `<li class="dist__none">No route matches “${esc(q.value)}”. Message us on WhatsApp for a custom quote.</li>`;
-    $("[data-count]", host).textContent = `${rows.length} of ${routes.length} fixed-fare routes. Distances are road kilometres; mountain drive times depend on traffic and weather.`;
+    const rows = published.filter((r) => !t || `${r.origin} ${r.destination}`.toLowerCase().includes(t)).sort((a, b) => by === "near" ? a.distanceKm - b.distanceKm : by === "far" ? b.distanceKm - a.distanceKm : 0);
+    list.innerHTML = rows.map((r) => `<li><a href="${esc(r.href)}"><span class="dist__n">${esc(r.origin)} <i>→</i> ${esc(r.destination)}</span><span class="dist__bar"><em style="--w:${(r.distanceKm / maxKm * 100).toFixed(1)}%"></em></span><b>${r.distanceKm} km</b><small>${esc(r.travelTime)}</small></a></li>`).join("") || `<li class="dist__none">No route matches “${esc(q.value)}”. Message us on WhatsApp for a custom quote.</li>`;
+    $("[data-total]", host).textContent = `${rows.length} of ${published.length} published directions. Distances are road kilometres; mountain drive times depend on traffic and weather.`;
     if (!reduced) gsap.fromTo($$(".dist__bar em", list), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015, transformOrigin: "left" });
   };
   host.addEventListener("input", render); host.addEventListener("change", render);
@@ -188,12 +232,12 @@ export function mountTrip(host: HTMLElement) {
   const out = $(".trip__out", host), cta = $<HTMLAnchorElement>(".tool__cta", host);
   const render = () => {
     const p = Math.max(1, Math.min(30, Number($<HTMLInputElement>("#pp", host).value) || 1)), d = Number($<HTMLSelectElement>("#dy", host).value);
-    const veh = p <= 4 ? "Sedan" : p <= 6 ? "SUV (Ertiga)" : p <= 7 ? "Innova Crysta" : "Tempo Traveller";
+    const veh = p <= 4 ? "Sedan" : p <= 6 ? "SUV (Ertiga)" : p <= 7 ? "Innova Crysta" : p <= 12 ? "Tempo Traveller" : "Group transport";
     const key = p <= 4 ? "sedan" : "suv";
     const fit = pkgs.filter((x) => d >= x.minDays && d <= x.maxDays).sort((a, b) => Math.abs(a.minDays - d) - Math.abs(b.minDays - d)).slice(0, 3);
     const alt = fit.length ? fit : [...pkgs].sort((a, b) => Math.abs(a.minDays - d) - Math.abs(b.minDays - d)).slice(0, 2);
-    out.innerHTML = `<p class="trip__veh"><span>Best fit</span><b>${veh}</b>${p > 7 ? "<small>Groups of 8+ travel in a Tempo Traveller; quote on request.</small>" : ""}</p>
-      <ul class="trip__pk">${alt.map((x) => { const lo = x[`${key}Min` as "sedanMin"], hi = x[`${key}Max` as "sedanMax"]; return `<li><b>${esc(x.name)}</b><span>${esc(x.duration)}</span><em>${lo === hi ? inr(lo) : inr(lo) + " – " + inr(hi)}</em></li>`; }).join("")}</ul>`;
+    out.innerHTML = `<p class="trip__veh"><span>Best fit</span><b>${veh}</b>${p > 7 ? "<small>Please confirm seating, luggage and the number of vehicles with our team.</small>" : ""}</p>
+      <ul class="trip__pk">${alt.map((x) => { const lo = x[`${key}Min` as "sedanMin"], hi = x[`${key}Max` as "sedanMax"]; return `<li><b>${esc(x.name)}</b><span>${esc(x.duration)}</span><em>${p > 6 || !lo || !hi ? "Quote on request" : lo === hi ? inr(lo) : inr(lo) + " – " + inr(hi)}</em></li>`; }).join("")}</ul>`;
     cta.href = wa(`Hi, I'm planning a ${d}-day Uttarakhand trip for ${p} traveller${p > 1 ? "s" : ""}. Suggested vehicle: ${veh}. Please share a fixed-fare quote.`);
     if (!reduced) gsap.from($$(".trip__pk li", out), { y: 24, autoAlpha: 0, rotate: (i) => (i % 2 ? 2 : -2), stagger: 0.08, duration: 0.6, ease: "back.out(1.8)" });
   };

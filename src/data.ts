@@ -1,4 +1,4 @@
-export { ROUTES } from "./routes.gen";
+export { ROUTES } from "./routes.gen.ts";
 
 export const PHONE = "+91 92589 12169";
 export const WA_NUMBER = "919258912169";

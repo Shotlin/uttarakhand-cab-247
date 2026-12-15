@@ -4,7 +4,7 @@
  * Every fact here comes from the site's own data (src/data.ts, src/routes.gen.ts) or the client's
  * published policies. Edit the data, not this file, when prices change.
  */
-import { ROUTES, FLEET, PACKAGES, DHAMS, PLACES } from "../data";
+import { ROUTES, FLEET, PACKAGES, DHAMS, PLACES } from "../data.ts";
 
 export const BIZ = {
   name: "Uttarakhand Cab 24/7",

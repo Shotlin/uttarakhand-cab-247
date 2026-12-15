@@ -9,10 +9,10 @@
 <meta property="og:image" content="/img/gen/paper-himalaya-og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
-  /* the loader is visible before any CSS or JS arrives; a timed fallback lifts it if scripts fail */
-  .veil{position:fixed;inset:0;z-index:130;background:#101935;overflow:hidden;animation:veilfail .5s 8s forwards}
+  /* only show the illustrated transition after its script starts */
+  .veil{position:fixed;inset:0;z-index:130;background:#101935;overflow:hidden;display:none}
   .veil__sheet{display:none}
-  @keyframes veilfail{to{opacity:0;visibility:hidden}}
+  .veil.is-running:not(.is-gone){display:block}
   html.reduced .veil{display:none}
 </style>
 <link rel="preload" as="image" href="/img/gen/paper-himalaya.webp" media="(prefers-reduced-motion: no-preference)" />

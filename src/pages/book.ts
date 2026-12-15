@@ -14,7 +14,7 @@ export default function book() {
   /* places for the datalist */
   $("[data-places]").innerHTML = [...new Set(ROUTES.flatMap((r) => [r[0], r[1]]))].sort().map((p) => `<option value="${p}"></option>`).join("");
   const date = $<HTMLInputElement>("[name=date]", form);
-  date.min = new Date().toISOString().slice(0, 10);
+  date.min = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
 
   /* passengers + vehicle suggestion */
   const out = $("[data-pax-n]"), vehs = $("[data-vehs]"), bags = $<HTMLInputElement>("[name=bags]", form);
@@ -48,6 +48,10 @@ export default function book() {
 
   const renderTicket = () => {
     const d = data();
+    const safe = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    d.from = safe(d.from);
+    d.to = safe(d.to);
+    d.name = safe(d.name);
     ticket.innerHTML = `
       <div class="ticket__main">
         <p class="ticket__brand">UTTARAKHAND CAB 24/7 · <span>boarding pass</span></p>
@@ -63,7 +67,7 @@ export default function book() {
     if (cur === 1) {
       if (!d.from) return "Where should we pick you up?";
       if (!d.to) return "Where are you headed?";
-      if (!d.date) return "Pick a travel date.";
+      if (!d.date || !date.validity.valid) return "Pick a travel date.";
     }
     if (cur === 3 && !d.name) return "What name should the driver ask for?";
     return "";
@@ -102,6 +106,7 @@ export default function book() {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (cur !== 3) { next.click(); return; }
     const er = validate();
     if (er) { err.textContent = er; return; }
     const d = data();
@@ -116,6 +121,7 @@ export default function book() {
       `• Name: ${d.name}`,
       d.notes ? `• Notes: ${d.notes}` : "",
     ].filter(Boolean).join("\n");
+    document.dispatchEvent(new Event("booking:whatsapp"));
     window.open(wa(msg), "_blank", "noopener");
     if (reduced) return;
     // sticker confetti burst from the button

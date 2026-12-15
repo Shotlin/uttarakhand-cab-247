@@ -4,9 +4,17 @@ Last updated 2026-12-15. Branch `main`. Preview: https://uttarakhand-cab-247.sho
 
 ## What this is
 
-A new, animated front end for the client's live site https://uttarakhand.cab (a Next.js site with ~198 indexed pages, 1M+ monthly impressions). The goal: **same URLs, titles, headings, schema, text and internal links; only the UI/UX is new.** Vite multi-page app (GSAP + Lenis), deployed on Vercel. The client's dashboards and APIs stay on his existing system and are proxied through.
+A new, animated front end for the client's live site https://uttarakhand.cab (a Next.js site with 198 sitemap pages and 793,018 Web impressions over 91 days). The goal: **same URLs, titles, headings, schema, text and internal links; only the UI/UX is new.** Vite multi-page app (GSAP + Lenis), deployed on Vercel. The client's dashboards and APIs stay on his existing system and are proxied through.
 
-## What is done
+## Local prelaunch update · 15 December
+
+The existing preview predates the following local work. Run `npm ci`, then `npm run check:launch` before staging. This compiles TypeScript, regenerates pages, builds and runs offline assertions. The proxy and payment checks use mocks. Real dashboard login, booking reconciliation and analytics delivery require separate staging tests.
+
+The old site's 85 published pairs are stored in `content/data/published-fares.json`. Update this snapshot alongside the route cards in `content/data/pricing.json` when prices change. The seasonal rules in `src/tools/seasonalRentalPricing.ts` only cover 2026. Keep 2027 on request until rates are approved. Update road reports with driver-confirmed notes and actual dates.
+
+The redesign includes site search, reader controls, inline quotes, contact and registration enquiries, guide tips, 180 restored image files, 63 additional redirects and original fragment aliases. Analytics is restricted to the canonical host outside payment paths. The Vercel header rule should noindex other hosts. Confirm it on a real preview and verify that production is indexable. The proxy now refuses the public domain as its upstream, so configure the original independent hostname before deploying. Keep the old deployment available.
+
+## Earlier preview findings
 
 **Pages and SEO (198 live pages, all present at the same address)**
 - 202 sitemap URLs return 200 (198 pages + a few of ours). No trailing slashes. Canonicals, titles, H1s and descriptions match live.
@@ -25,14 +33,14 @@ A new, animated front end for the client's live site https://uttarakhand.cab (a 
 
 **Payments (Razorpay)**
 - `/pay` (free amount) and `/pay/booking/<token>` (CRM payment link, noindexed). APIs in `api/` use the same contracts as the client's (create-order, verify-payment, payment-request, payment-proof-key).
-- Test keys are in Vercel env only. A live test order was created successfully. A full checkout-to-CRM-confirmation run with a real CRM link has not been done.
+- Test keys are in Vercel env only. An earlier handoff reported a successful order test. A full checkout-to-CRM-confirmation run with a real CRM link has not been done.
 
 **Dashboards and APIs**
 - `middleware.js` forwards `/cab-admin`, `/duties`, `/mcp`, `/api/mcp`, `/api/vendor-portal/*`, `/api/chat*`, `/api/agent/*`, `/api/og`, `/developers/*`, `/cli`, `/_next/*` to `LEGACY_ORIGIN`. `/cab-admin` login screen verified through the preview domain.
 
 ## What is left
 
-1. **Set `LEGACY_ORIGIN` to the old deployment's own address before moving the domain.** It is currently `https://uttarakhand.cab`, which works only while the old site lives there. After the DNS move it would loop to this site and the dashboards would stop loading. Needs the old project's `*.vercel.app` address from the client's Vercel account. Change it in Vercel env (Production + Preview) and redeploy.
+1. **Set `LEGACY_ORIGIN` to the old deployment's own address before moving the domain.** The earlier handoff reported `https://uttarakhand.cab`. The local proxy rejects that value. After the DNS move it would loop to this site and the dashboards would stop loading. Needs the old project's `*.vercel.app` address from the client's Vercel account. Change it in Vercel env (Production + Preview) and redeploy.
 2. **AI chat on `/plan-trip`:** our box calls `/api/chat` correctly, but the old site's own chat API returns "temporarily unavailable" (its `NVIDIA_API_KEY` is missing or invalid on his side). Fix there; our page then works unchanged.
 3. **Real Razorpay end-to-end test:** pay a test amount through `/pay`, and pay a real CRM booking link on `/pay/booking/<token>`, confirm the booking shows as paid in his CRM. Then swap to live keys (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` in Vercel env) when the client approves.
 4. **Domain cutover checklist:** compare our sitemap with live one more time; keep Cloudflare in front; submit the sitemap in Search Console; watch Coverage and Performance for two weeks; keep the old site reachable for the proxy.

@@ -1,6 +1,7 @@
 import { gsap, ScrollTrigger, $, $$, reduced, odometer } from "../core";
 import { Flip } from "gsap/Flip";
 gsap.registerPlugin(Flip);
+import { directions } from "../tools/published";
 import { ROUTES, wa, inr } from "../data";
 
 type R = (typeof ROUTES)[number];
@@ -21,8 +22,7 @@ export default function fares() {
   const from = $<HTMLSelectElement>("[data-from]"), to = $<HTMLSelectElement>("[data-to]");
   const out = $("[data-fare-out]"), name = $("[data-route-name]"), km = $("[data-km]"), time = $("[data-time]"), book = $<HTMLAnchorElement>("[data-book]");
   const path = $<SVGPathElement>("#fr-path"), car = $("[data-fcar]");
-  // routes work both ways
-  const both: R[] = [...ROUTES, ...ROUTES.map((r) => [r[1], r[0], ...r.slice(2)] as unknown as R)];
+  const both: R[] = directions.map(p => [p.from, p.to, p.distance, p.duration, p.sedan, p.suv, p.innova]);
   const places = [...new Set(both.map((r) => r[0]))].sort();
   from.innerHTML = places.map((p) => `<option>${p}</option>`).join("");
   let veh = 0;

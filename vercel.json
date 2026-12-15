@@ -63,6 +63,21 @@
           "value": "camera=(), microphone=(), geolocation=(), payment=(), accelerometer=(self), gyroscope=(self)"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "uttarakhand.cab"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -467,6 +482,321 @@
     {
       "source": "/privacy",
       "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/toll-charges",
+      "destination": "/toll-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/toll-channels",
+      "destination": "/toll-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/best-vehicle-for-chardham-yatra",
+      "destination": "/best-vehicle-for-char-dham-yatra",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mussoorie-initinerary-sightseeing-guide",
+      "destination": "/blog/mussoorie-itinerary-sightseeing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/sonprayag-gaurikund",
+      "destination": "/sonprayag-to-gaurikund",
+      "permanent": true
+    },
+    {
+      "source": "/dehradun-airport-to-mussoorie",
+      "destination": "/jolly-grant-airport-to-mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/kedarnath-badrinath-dodham",
+      "destination": "/kedarnath-badrinath-do-dham",
+      "permanent": true
+    },
+    {
+      "source": "/haridwar/haridwar-to-kedarnath",
+      "destination": "/haridwar-to-kedarnath",
+      "permanent": true
+    },
+    {
+      "source": "/taxi/dehradun-pauri",
+      "destination": "/taxi/dehradun-to-pauri",
+      "permanent": true
+    },
+    {
+      "source": "/jolly-grant-airport-to-mussoorie-taxi",
+      "destination": "/jolly-grant-airport-to-mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dehradun-to-chopta-distance-route-time-taxi-guide-2026",
+      "destination": "/blog/dehradun-to-chopta-taxi-fare-and-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dehradun-to-chopta-distance-route-time-taxiguide",
+      "destination": "/blog/dehradun-to-chopta-taxi-fare-and-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dehradun-to-tungnath-taxi-fare-and-travel-guide",
+      "destination": "/blog/dehradun-to-chopta-taxi-fare-and-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kathgodam-nainital-taxi-guide-2026",
+      "destination": "/blog/kathgodam-to-nainital-taxi-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kathgodam-to-nainital",
+      "destination": "/blog/kathgodam-to-nainital-taxi-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kathgodam-to-nainital-distance-35-km-time-route-2026",
+      "destination": "/blog/kathgodam-to-nainital-taxi-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kathgodam-to-nainital-distance-taxi-guide-2026",
+      "destination": "/blog/kathgodam-to-nainital-taxi-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kathgodam-to-nainital-distance-time-route-2026",
+      "destination": "/blog/kathgodam-to-nainital-taxi-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/haridwar/haridwar-to-kedarnath-taxi",
+      "destination": "/haridwar-to-kedarnath",
+      "permanent": true
+    },
+    {
+      "source": "/haridwar-to-kedarnath-cab.php",
+      "destination": "/haridwar-to-kedarnath",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rishikesh-to-chopta-tungnath-tirck-guide-2026",
+      "destination": "/blog/rishikesh-to-chopta-tungnath-trek-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rishikesh-chopta-tungnath-trek-guide-2026",
+      "destination": "/blog/rishikesh-to-chopta-tungnath-trek-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rishikesh-down-to-chopta-tungnath-trek-guide-2026",
+      "destination": "/blog/rishikesh-to-chopta-tungnath-trek-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rishikesh-to-chopta-distance-guide-2026",
+      "destination": "/blog/rishikesh-to-chopta-tungnath-trek-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rishikesh-to-quota-tungnath-trek-guide-2026",
+      "destination": "/blog/rishikesh-to-chopta-tungnath-trek-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/risikesh-to-chopta-tungnath-trek-guide-2026",
+      "destination": "/blog/rishikesh-to-chopta-tungnath-trek-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rishikesh-badrinath-taxi-guide-2026",
+      "destination": "/blog/rishikesh-to-badrinath-taxi-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rishikesh-to-padrinath-taxi-guide-2026",
+      "destination": "/blog/rishikesh-to-badrinath-taxi-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/haridwar-rishikesh-taxi-fare-ashram-drop-guide",
+      "destination": "/blog/haridwar-to-rishikesh-taxi-fare-ashram-drop-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/haridwar-to-rishikesh-distance-taxi-fare-ashram-drop-guide",
+      "destination": "/blog/haridwar-to-rishikesh-taxi-fare-ashram-drop-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-reach-gaurikund",
+      "destination": "/blog/how-to-reach-gaurikund-kedarnath-base-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-reach-gaurikund-gaurikund-kedarnath-base-guide",
+      "destination": "/blog/how-to-reach-gaurikund-kedarnath-base-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-reach-gaurikund-kedarnath-base",
+      "destination": "/blog/how-to-reach-gaurikund-kedarnath-base-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/uttarakhand-cab-vs-ola-dehradun",
+      "destination": "/blog/uttarakhand-cab-vs-uber-ola-dehradun",
+      "permanent": true
+    },
+    {
+      "source": "/blog/uttarakhand-cab-vs-urge-ola-dehradun",
+      "destination": "/blog/uttarakhand-cab-vs-uber-ola-dehradun",
+      "permanent": true
+    },
+    {
+      "source": "/taxi/rishikesh-to-badrinath-taxi",
+      "destination": "/taxi/rishikesh-to-badrinath",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dehradun-airport-to-rishikesh-taxi",
+      "destination": "/blog/dehradun-airport-to-rishikesh-taxi-fare",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dehrad0un-airport-to-rishikesh-taxi-fare",
+      "destination": "/blog/dehradun-airport-to-rishikesh-taxi-fare",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dehradun-airport-to-rishikesh",
+      "destination": "/blog/dehradun-airport-to-rishikesh-taxi-fare",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dehrad0un-to-mussoorie-taxi-fare",
+      "destination": "/blog/dehradun-to-mussoorie-taxi-fare",
+      "permanent": true
+    },
+    {
+      "source": "/dehradun-to-mussoorie-taxi",
+      "destination": "/mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/best-char-dham-package",
+      "destination": "/blog/char-dham-yatra-taxi-package-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-time-to-visit-mussoorie-season-guide",
+      "destination": "/blog/best-time-to-visit-mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-type-to-visit-badrinath",
+      "destination": "/blog/best-time-to-visit-badrinath",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-type-to-visit-haridwar",
+      "destination": "/blog/best-time-to-visit-haridwar",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dehradun-airport-taxi-guide-2026",
+      "destination": "/blog/jolly-grant-airport-taxi-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/jolly-grant-airport-taxi-guide-2026-fares-wait-times-insider-tips",
+      "destination": "/blog/jolly-grant-airport-taxi-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/delhi-to-jim-corbett",
+      "destination": "/blog/delhi-to-jim-corbett-taxi-trip-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/delhi-uttarakhand-tour-package-7-days",
+      "destination": "/blog/delhi-to-uttarakhand-tour-package-7-days",
+      "permanent": true
+    },
+    {
+      "source": "/blog/haridwar-to-badrinath-distance-route-time",
+      "destination": "/blog/haridwar-to-badrinath-taxi-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-reach-choptaukhimath-complete-guide",
+      "destination": "/blog/how-to-reach-chopta-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kedarnath-trek-preparation-guide-2026-2026",
+      "destination": "/blog/kedarnath-trek-preparation-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mussoorie-winter-line-and-local-taxi-restrictions",
+      "destination": "/blog/mussoorie-winter-line-and-taxi-restrictions",
+      "permanent": true
+    },
+    {
+      "source": "/blog/things-to-day-rishikesh-3-day-itinerary",
+      "destination": "/blog/things-to-do-in-rishikesh-3-day-itinerary",
+      "permanent": true
+    },
+    {
+      "source": "/dehradun-airport-to-mussoorie-taxi-fixed-fare",
+      "destination": "/jolly-grant-airport-to-mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/jolly-grant-airport-to-mussoorie-taxi-fixed-fare",
+      "destination": "/jolly-grant-airport-to-mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/mussoorie-taxi-service-dehradun-airport-cab-booking",
+      "destination": "/jolly-grant-airport-to-mussoorie",
+      "permanent": true
+    },
+    {
+      "source": "/delhi-to-delhi-dehradun-taxi",
+      "destination": "/delhi-to-dehradun",
+      "permanent": true
+    },
+    {
+      "source": "/delhi-to-delhi-expressway-toll-2026-taxi-fare-guide",
+      "destination": "/toll-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/services/mussoorie-dehradun-taxi",
+      "destination": "/services/mussoorie-to-dehradun-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/sonprayag-to-gaurikund-shuttle-2026-distance-fare-timing",
+      "destination": "/sonprayag-to-gaurikund",
+      "permanent": true
+    },
+    {
+      "source": "/taxi/dehradun-to-amritsar-taxi",
+      "destination": "/taxi/dehradun-to-amritsar",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-to-visit-tungnath",
+      "destination": "/blog/best-time-to-visit-tungnath",
       "permanent": true
     }
   ],

@@ -6,6 +6,8 @@ import post from "./post";
 /** every page carried over from the original site: the article behaviour of a blog post, plus a wavy road hero */
 export default function site() {
   post();
+  const season = document.querySelector<HTMLElement>("[data-season]");
+  if (season) import("../tools/season").then(m => m.mountSeason(season));
   const tool = $("[data-tool]");
   if (tool) {
     const kind = tool.dataset.tool;
