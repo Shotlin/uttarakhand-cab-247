@@ -257,3 +257,9 @@ html.reduced .readbar__cab.is-moving svg { animation: none; }
 .focus-reading :is(.toc,.readbar,.wa-fab,.dz) { display:none; }
 .focus-reading .prose { line-height:1.9; }
 .focus-reading .reader-tools { position:sticky; top:95px; z-index:5; padding:8px; background:var(--paper); border-radius:20px; }
+
+.travel-months { display:flex; flex-wrap:wrap; gap:8px; margin-block:22px; }
+.prose .travel-months a { padding:8px 12px; background:var(--glacier); border:2px solid var(--ink); border-radius:16px; color:var(--ink); font-size:16px; }
+.prose .travel-months a:is(:focus-visible,:hover) { background:var(--card); }
+.prose [data-seasonal] h3[id], #travel-month { scroll-margin-top:100px; }
+.prose aside[data-seasonal] h2 { font-size:clamp(22px,3vw,32px); margin:0 0 12px; }

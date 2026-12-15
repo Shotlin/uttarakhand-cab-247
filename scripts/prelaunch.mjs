@@ -30,6 +30,16 @@ for (const [path,html] of pages) {
     assert(/content="noindex/.test(html));
     continue;
   }
+  assert(!/&lt;br\s*\/?&gt;/i.test(html.split("<body").at(-1)), path+" has visible line break markup");
+  if (["/taxi-rates","/tour-packages"].includes(path)) assert.equal(html.match(/class="trip"/g)?.length,11,path);
+  if (path==="/taxi-rates") assert.equal(html.match(/class="fare-link"/g)?.length,85,path);
+  if (path === "/") {
+    for (const [name,count] of [["guide-route",8],["guide-review",8],["guide-car",3]]) {
+      assert.equal(html.split('class="'+name+'"').length - 1, count, name);
+    }
+    assert(!/RishikeshGovindghat|Founded2011|5Based on verified/.test(html));
+  }
+  if (path==="/fleet") assert.equal(html.match(/class="car-link"/g)?.length,5,path);
   assert(html.includes('<link rel="canonical" href="'+root+path+'"'),path);
   assert(!/name="robots" content="[^"]*noindex/.test(html),path);
   for(const tag of ["title","h1"]) assert.equal([...html.matchAll(new RegExp("<"+tag+"\\b","g"))].length,1,path);
@@ -78,3 +88,18 @@ assert(verified.body.verified && verified.body.booking_confirmed);
 assert.equal((await post(verifyPayment,payment)).statusCode,400);
 assert.equal(confirms,1);
 console.log("Mocked proxy, order, payment and booking confirmation checks passed");
+
+import { planner, seasonalPaths, reviewed } from "./seasonal.mjs";
+const calendar = pages.get(planner);
+const seasonal = json("dist/search-index.json").filter(row=>row.seasonal);
+assert.deepEqual(new Set(seasonal.map(row=>row.path)),seasonalPaths);
+assert(pages.get("/").includes(planner+"#travel-month"));
+for (const path of seasonalPaths) {
+  assert.equal(pages.get(path).split(" data-seasonal").length,2,path);
+  assert(read("dist/sitemap.xml").includes(root+path+"</loc><lastmod>"+reviewed+"</lastmod>"),path);
+}
+for (let i=0; i<12; i++) {
+  const month = new Date(2026,i,1).toLocaleString("en-IN",{month:"long"}).toLowerCase();
+  assert(calendar.includes('href="#trip-'+month+'"') && calendar.includes('id="trip-'+month+'"'),month);
+}
+console.log("All 12 months and",seasonalPaths.size,"seasonal pages passed");

@@ -6,6 +6,8 @@ import { resolve, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, strip, relink } from "../src/blog/shared.js";
 
+import { seasonalContent } from "./seasonal.mjs";
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = resolve(root, "content/site");
 const files = [];
@@ -208,6 +210,7 @@ for (const p of pages) {
       <div class="wrap post__grid${toc ? "" : " post__grid--solo"}">
         ${toc ? `<aside class="toc"><div class="toc__in"><p class="kicker">On this page</p><ol>${toc}</ol></div></aside>` : ""}
         <article class="prose">
+          ${seasonalContent(p.path)}
           ${p.intro ? `<div class="prose__intro">${relink(p.intro)}</div>` : ""}${r ? body.replace(`<h3>${r.origin}${r.destination}</h3>`, `<h3>${esc(r.origin)} → ${esc(r.destination)}</h3>`) : body}
           ${p.pre ? `<details class="package-notes"><summary>Package prices, vehicle choices and inclusions</summary>${p.pre}</details>` : ""}
           <aside class="ticket" data-paper>

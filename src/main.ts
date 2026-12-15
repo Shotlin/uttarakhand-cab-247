@@ -46,7 +46,7 @@ const shared = async () => {
   bindCursor();
   // opening an FAQ changes the page height: re-measure scroll scenes below it once it settles
   let t = 0;
-  $$("details.faq").forEach((d) => d.addEventListener("toggle", () => { clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 120); }));
+  $$("details.faq, details.guide-more").forEach((d) => d.addEventListener("toggle", () => { clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 120); }));
 };
 
 type Setup = () => void | (() => void) | Promise<() => void>;

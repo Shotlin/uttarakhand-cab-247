@@ -1,9 +1,13 @@
+import { homeGuide } from "./src/seo/homeGuide.ts";
+import { present } from "./scripts/presentation.mjs";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderSeo, schemaFor, llmsTxt } from "./src/seo/content.ts";
 import { card, type BlogPost } from "./src/blog/shared.js";
+
+import { seasonalPaths, reviewed, seasonalContent } from "./scripts/seasonal.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const SKIP = new Set(["node_modules", "dist", "public", "partials", "src", "research"]);
@@ -80,6 +84,7 @@ function liveHead(html: string, route: string) {
       const src = decodeURIComponent(value);
       return src.startsWith("/") && existsSync(resolve(root, "public", decodeURIComponent(src.slice(1)))) ? `src="${src}"` : match;
     }).replaceAll("undefined/km", "Quote on request");
+  html = present(route, html);
   const live = LIVE[route];
   if (!live) return html;
   const keys = new Set(live.meta.map(([, k]) => k));
@@ -115,7 +120,7 @@ function liveSeo(route: string) {
       <div class="seo__main">
         <p class="kicker">Good to know</p>
         ${p.lead ? `<p class="seo__lead">${p.lead}</p>` : ""}
-        ${secs.map((s) => `<div class="seo__part">${s.kicker ? `<p class="kicker">${s.kicker}</p>` : ""}<h2 class="seo__h">${s.heading}</h2>${s.html}</div>`).join("\n")}
+        ${secs.map((s) => route === "/" ? homeGuide(s) : `<div class="seo__part">${s.kicker ? `<p class="kicker">${s.kicker}</p>` : ""}<h2 class="seo__h">${s.heading}</h2>${s.html}</div>`).join("\n")}
       </div>
       ${faq ? `<div class="seo__faq"><h2 class="seo__sub">Frequently asked questions</h2>${faq}</div>` : ""}
     </div>
@@ -131,7 +136,8 @@ function searchIndex() {
     const path = ("/" + k.replace(/(^|\/)index$/, "")).replace(/(.)\/$/, "$1");
     const title = decode(page.match(/<title>([^<]+)/)?.[1] || path);
     const description = decode(page.match(/name="description" content="([^"]+)/)?.[1] || "");
-    return { path, title, description };
+    const seasonal = seasonalContent(path).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    return { path, title, description, ...(seasonal ? { seasonal } : {}) };
   }));
 }
 
@@ -180,6 +186,7 @@ function seo(): Plugin {
 
       // a post's lastmod is the date it was written or last updated, so crawlers revisit only what changed
       const postDay = (r: string) => {
+        if (seasonalPaths.has(r)) return reviewed;
         const f = resolve(root, "content/blog", r.slice(6) + ".json");
         if (!r.startsWith("/blog/") || !existsSync(f)) return "";
         const p = JSON.parse(readFileSync(f, "utf8"));

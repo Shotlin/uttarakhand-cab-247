@@ -1,0 +1,100 @@
+/* Travel comparisons share the article's paper, ink and ticket colours. */
+.trip, .season-box, .seo--live .seo__part a.car-link, .choice-list a.route-choice {
+  background:var(--card); border:2px solid var(--ink); border-radius:16px;
+  box-shadow:4px 4px var(--ink); color:var(--ink); line-height:1.45;
+  text-decoration:none; overflow:hidden;
+}
+.prose .trip { padding:clamp(16px,3vw,24px); margin:22px 0; display:grid; gap:14px; }
+.trip-top { display:flex; align-items:flex-start; gap:12px; justify-content:space-between; }
+.trip-type, .prices dt, .spec dt, .booking-step b {
+  display:block; font:700 12px/1.4 var(--mono); letter-spacing:.055em;
+  text-transform:uppercase; color:var(--ink-2);
+}
+.trip-type { margin-bottom:6px; }
+.trip-type::before { content:""; display:inline-block; background:var(--orange); width:22px; height:3px; margin-right:8px; vertical-align:middle; }
+.prose .trip h3, .prose .booking-step h3 { margin:0; font-size:1.22em; line-height:1.15; scroll-margin-top:120px; }
+.duration { flex:none; padding:5px 12px; background:var(--saffron); border:2px solid; border-radius:10px; font-weight:800; font-size:16px; }
+.stops { display:flex; flex-wrap:wrap; gap:4px 8px; font-size:.88em; color:var(--ink-2); }
+.stops span + span::before { content:"→"; margin-right:8px; font-weight:800; color:#a43d09; }
+.trip .prices, .specs { margin:0; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; border-radius:10px; background:#dcecf0; }
+.prices div, .spec { padding:12px 16px; }
+.prices div + div { border-left:1px dashed #16120e55; }
+.prices dd, .spec dd { margin:2px 0 0; font-weight:800; font-variant-numeric:tabular-nums; }
+.prices dd { font-size:1.22em; }
+.prose .trip p, .prose .season-box p, .prose .booking-step p { margin:0; font-size:.88em; line-height:1.5; color:var(--ink-2); }
+.trip summary { font-size:.86em; font-weight:700; cursor:pointer; }
+.trip details[open] summary { margin-bottom:8px; }
+.trip-row { display:grid; gap:4px; padding:12px 0; border-top:1px dashed #16120e55; line-height:1.4; }
+.trip-row span { font-size:.9em; }
+.season-list, .choice-list, .specs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); gap:16px; }
+.season-box { padding:18px; }
+.season-box strong { font-size:1.12em; }
+.season-box b { display:block; margin:8px 0; padding-left:10px; border-left:4px solid var(--saffron); font-size:.88em; }
+.prose .fare-grid { min-width:0; font-variant-numeric:tabular-nums; }
+.prose .fare-grid :is(td,th) { padding:12px 10px; vertical-align:middle; }
+.prose .fare-grid td { font-weight:600; }
+.prose a.fare-link { display:grid; gap:3px; background:none; text-decoration:none; }
+.fare-link strong { font-size:17px; }
+.fare-link span { font-size:14px; font-weight:400; color:var(--ink-2); }
+.fare-link b, .car-more { font-size:14px; text-decoration:underline 2px var(--saffron); text-underline-offset:3px; }
+.fare-link:hover b, .car-link:hover .car-more { text-decoration-color:var(--orange); }
+.prose__table { container-type:inline-size; }
+@container (max-width:690px) {
+  .prose .fare-grid, .fare-grid tbody { display:block; }
+  .fare-grid thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .fare-grid tr { display:grid; grid-template-columns:repeat(3,1fr); gap:10px 4px; padding:14px; }
+  .fare-grid.daily tr { grid-template-columns:repeat(2,1fr); }
+  .fare-grid tr + tr { border-top:2px solid var(--ink); }
+  .prose .fare-grid tbody tr td { border:none; padding:0; font-size:15px; }
+  .prose .fare-grid tbody td:first-child { grid-column:1/-1; font-size:17px; font-weight:800; }
+  .fare-grid td:not(:first-child)::before { content:attr(data-label); display:block; font:700 12px/1.6 var(--mono); color:var(--ink-2); }
+}
+.specs { grid-auto-flow:row; gap:1px; background:var(--paper-2); overflow:hidden; border:2px solid; border-radius:14px; }
+.spec { background:var(--card); }
+.seo--live .seo__part a.car-link { display:grid; grid-template-columns:38% 1fr; margin-bottom:10px; font-size:16px; }
+.car-link img { width:100%; height:100%; object-fit:cover; object-position:right center; margin:0; border-radius:0; }
+.car-info { display:grid; gap:7px; padding:18px; }
+.car-info .trip-type { margin:0; }
+.car-info strong { font-size:24px; line-height:1.1; }
+.car-cap { display:flex; flex-wrap:wrap; gap:5px; }
+.car-cap b { background:#dcecf0; padding:4px 9px; border-radius:6px; font-size:14px; }
+.car-price { font-weight:700; }
+.prose .booking-step { padding:14px 18px; border-left:5px solid var(--saffron); background:var(--card); margin-bottom:10px; display:grid; gap:5px; }
+.choice-list a.route-choice, .seo--live .seo__part .choice-list a.route-choice { padding:16px; font-size:15px; font-weight:400; text-decoration:none; }
+.choice-list a.route-choice strong { font-size:19px; }
+.choice-list a.route-choice strong::after { content:" ↗"; }
+.choice-list a.route-choice:hover, .seo--live .seo__part a.car-link:hover { box-shadow:4px 4px var(--orange); background:var(--card); }
+@media (max-width:600px) {
+  .trip-top { flex-direction:column-reverse; gap:9px; }
+  .trip .prices { grid-auto-flow:row; }
+  .prices div { display:flex; align-items:center; justify-content:space-between; padding:8px 12px; gap:6px; }
+  .prices div + div { border-left:0; border-top:1px dashed #16120e55; }
+  .prices dd { font-size:19px; }
+  .seo--live .seo__part a.car-link { grid-template-columns:1fr; }
+  .car-link img { aspect-ratio:2; height:auto; }
+}
+.seo--live .seo__part:has(.car-link) { min-width:0; grid-template-columns:minmax(0,1fr); }
+.seo--live .seo__part:has(.car-link) > p { min-width:0; }
+.prose .package-notes table { min-width:0; }
+.prose .package-notes :is(td,th) { padding:10px; }
+.prose .fare-grid tbody tr td:first-child { padding-left:16px; }
+@container (max-width:690px) {
+  .prose .fare-grid tbody tr td:first-child { padding-left:0; }
+  .prose .fare-grid.daily tbody tr td[data-label="Capacity"] { grid-column:1/-1; }
+}
+@container (max-width:340px) {
+  .prose .fare-grid.daily tr { grid-template-columns:1fr; }
+  .prose .fare-grid.daily tr td:not(:first-child) { display:flex; justify-content:space-between; }
+}
+/* The comparison lives in the Fleet sidebar layout, outside article tables. */
+.seo--live .seo__main:has(.car-link) { grid-template-columns:minmax(0,1fr); }
+.seo--live .seo__part:has(.fare-grid) { min-width:0; container-type:inline-size; }
+.seo--live .seo__part table.fare-grid { min-width:0; background:var(--card); }
+@container (max-width:580px) {
+  .seo--live .fare-grid, .seo--live .fare-grid tbody { display:block; }
+  .seo--live .fare-grid.daily tr { grid-template-columns:1fr; }
+  .seo--live .seo__part .fare-grid td { padding:0; border:0; }
+  .seo--live .fare-grid td:not(:first-child) { display:grid; grid-template-columns:74px 1fr; gap:6px; }
+  .seo--live .fare-grid td:first-child { font-size:18px; font-weight:800; }
+}
+.seo--live .fare-grid td { white-space:normal; overflow-wrap:anywhere; }

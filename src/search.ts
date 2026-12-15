@@ -1,6 +1,6 @@
 import { lenis } from "./core";
 
-type Page = { path: string; title: string; description: string };
+type Page = { path: string; title: string; description: string; seasonal?: string };
 const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 export function initSearch() {
@@ -13,7 +13,7 @@ export function initSearch() {
     const terms = words(input.value).split(" ").filter(t => !["to","from","in"].includes(t));
     const matches = pages.map(page => {
       const name = words(page.title + " " + page.path);
-      const full = name + " " + words(page.description);
+      const full = name + " " + words(page.description + " " + (page.seasonal || ""));
       const score = terms.every(t => full.includes(t)) ? terms.filter(t => name.includes(t)).length : -1;
       return { page, score };
     }).filter(m => m.score >= 0).sort((a,b) => b.score - a.score);
